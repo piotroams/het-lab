@@ -93,12 +93,12 @@ button {
 
 /* ---------- Bliep ---------- */
 .bliep-area { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.bliep { width: 170px; height: auto; display: block; }
+.bliep { width: 150px; height: auto; display: block; }
 .bliep.small { width: 96px; }
 .bubble {
   position: relative; background: var(--card); color: var(--ink);
   border-radius: 18px; padding: 12px 20px; font-size: 1.25rem; font-weight: 700;
-  text-align: center; max-width: 90%; min-height: 1.5em;
+  text-align: center; max-width: 90%; min-height: 1.5em; margin: 0;
 }
 .bubble::after {
   content: ""; position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%);
@@ -114,13 +114,13 @@ button {
 /* ---------- Thuisscherm: machines ---------- */
 .machines { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: auto; }
 .machine {
-  position: relative; min-height: 150px; border-radius: var(--radius);
-  background: var(--panel); padding: 14px 10px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  position: relative; min-height: 140px; border-radius: var(--radius);
+  background: var(--panel); padding: 10px 8px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
   box-shadow: 0 6px 0 #10264a; transition: transform 0.08s, box-shadow 0.08s;
 }
 .machine:active { transform: translateY(4px); box-shadow: 0 2px 0 #10264a; }
-.machine .icon { font-size: 3rem; line-height: 1; }
+.machine .icon { font-size: 2.6rem; line-height: 1; }
 .machine .name { font-size: 1.3rem; font-weight: 700; }
 .machine.ready { background: var(--teal); color: var(--ink); box-shadow: 0 6px 0 #2f8f88; }
 .machine.ready:active { box-shadow: 0 2px 0 #2f8f88; }
