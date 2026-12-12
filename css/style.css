@@ -154,6 +154,8 @@ button {
 .wf-stage .hint-tag {
   position: absolute; top: 10px; left: 14px; font-size: 0.9rem; color: #5b6f8f;
 }
+.wf-bliep-row { display: flex; align-items: center; gap: 10px; min-height: 100px; }
+.wf-bliep-row .wf-message { flex: 1; text-align: left; }
 .wf-message { text-align: center; font-size: 1.35rem; font-weight: 700; min-height: 1.6em; margin: 0; }
 
 .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }

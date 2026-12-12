@@ -1,10 +1,14 @@
 // Het Lab – start van de app en wisselen tussen schermen.
 import { renderHome } from './home.js';
+import { startWoordflits } from './woordflits.js';
+import { hasDutchVoice } from './speech.js';
 
 const screens = {
   home: document.getElementById('screen-home'),
   woordflits: document.getElementById('screen-woordflits'),
 };
+
+let parentNote = '';
 
 function show(name) {
   for (const [key, el] of Object.entries(screens)) {
@@ -15,13 +19,22 @@ function show(name) {
 }
 
 function goHome() {
-  renderHome(screens.home, { onOpen: openMachine });
+  renderHome(screens.home, { onOpen: openMachine, parentNote });
   show('home');
 }
 
 function openMachine(id) {
-  // Machines komen in de volgende stappen.
-  console.log('open', id);
+  if (id === 'woordflits') {
+    show('woordflits');
+    startWoordflits(screens.woordflits, { onExit: goHome });
+  }
 }
 
 goHome();
+
+// Voor ouders: melden als er geen Nederlandse stem is.
+hasDutchVoice().then(ok => {
+  if (ok) return;
+  parentNote = 'Voor ouders: geen Nederlandse stem gevonden op dit apparaat, dus voorlezen staat uit.';
+  if (!screens.home.hidden) goHome();
+});
