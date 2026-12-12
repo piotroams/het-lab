@@ -7,16 +7,18 @@ import { splitUnits } from './clusters.js';
 export const CURRENT_KERN = 6;
 
 // Welke letters en klanken in welke kern nieuw zijn.
-// LET OP: kern 6 is bevestigd. De rest is een SCHATTING en moet nog
-// vergeleken worden met het kernoverzicht van school.
+// Bron start + kern 1–4 en 6: overzicht voor ouders (babyhelp.nl), kern 6
+// klopt met wat school aangeeft. Kern 5 is afgeleid (de letters die nog over
+// zijn). Kern 7 en verder is een SCHATTING; nog controleren met school.
 export const KERN_UNITS = {
-  1: ['i', 'k', 'm', 's', 'aa', 'r', 'v', 'ee', 'n', 't'],
-  2: ['oo', 'p', 'e', 'd'],
-  3: ['z', 'oe', 'b', 'ie', 'h'],
+  1: ['i', 'k', 'm', 's',            // start
+      'p', 'aa', 'r', 'e', 'v'],     // kern 1
+  2: ['n', 't', 'ee', 'b', 'oo'],
+  3: ['d', 'oe', 'z', 'ij', 'h'],
   4: ['w', 'o', 'a', 'u', 'j'],
-  5: ['eu', 'l', 'ij', 'uu'],
-  6: ['ui', 'au', 'ei', 'f', 'g'],
-  7: ['ou', 'ch', 'ng'],
+  5: ['l', 'ie', 'eu', 'uu', 'ou'],  // afgeleid
+  6: ['g', 'au', 'ui', 'f', 'ei'],
+  7: ['ch', 'ng'],                   // schatting vanaf hier
   8: ['nk', 'sch'],
   9: ['uw', 'c', 'y'],
   10: ['eeuw', 'ieuw', 'aai', 'ooi', 'oei'],
@@ -24,28 +26,32 @@ export const KERN_UNITS = {
   // kern 12: geen nieuwe letters, langere woorden en zinnen.
 };
 
-// Starterset: 5 woorden per kern voor kern 1–6.
+// Starterset: minstens 5 woorden per kern voor kern 1–6.
 // word = het woord, emoji = het plaatje, kern = vanaf welke kern,
 // sounds = de klankclusters in het woord.
 export const WORDS = [
-  // kern 1
+  // kern 1 (met start)
   { word: 'vis',   emoji: '🐟', kern: 1, sounds: [] },
-  { word: 'maan',  emoji: '🌙', kern: 1, sounds: ['aa'] },
   { word: 'kaas',  emoji: '🧀', kern: 1, sounds: ['aa'] },
   { word: 'raam',  emoji: '🪟', kern: 1, sounds: ['aa'] },
-  { word: 'taart', emoji: '🎂', kern: 1, sounds: ['aa'] },
+  { word: 'aap',   emoji: '🐒', kern: 1, sounds: ['aa'] },
+  { word: 'kip',   emoji: '🐔', kern: 1, sounds: [] },
   // kern 2
+  { word: 'maan',  emoji: '🌙', kern: 2, sounds: ['aa'] },
+  { word: 'taart', emoji: '🎂', kern: 2, sounds: ['aa'] },
   { word: 'roos',  emoji: '🌹', kern: 2, sounds: ['oo'] },
   { word: 'oor',   emoji: '👂', kern: 2, sounds: ['oo'] },
   { word: 'peer',  emoji: '🍐', kern: 2, sounds: ['ee'] },
   { word: 'pet',   emoji: '🧢', kern: 2, sounds: [] },
   { word: 'pen',   emoji: '🖊️', kern: 2, sounds: [] },
+  { word: 'boot',  emoji: '⛵', kern: 2, sounds: ['oo'] },
+  { word: 'boom',  emoji: '🌳', kern: 2, sounds: ['oo'] },
   // kern 3
   { word: 'koe',   emoji: '🐄', kern: 3, sounds: ['oe'] },
-  { word: 'boot',  emoji: '⛵', kern: 3, sounds: ['oo'] },
-  { word: 'boom',  emoji: '🌳', kern: 3, sounds: ['oo'] },
   { word: 'bed',   emoji: '🛏️', kern: 3, sounds: [] },
   { word: 'hoed',  emoji: '👒', kern: 3, sounds: ['oe'] },
+  { word: 'ijs',   emoji: '🍦', kern: 3, sounds: ['ij'] },
+  { word: 'zeep',  emoji: '🧼', kern: 3, sounds: ['ee'] },
   // kern 4
   { word: 'kat',   emoji: '🐱', kern: 4, sounds: [] },
   { word: 'hond',  emoji: '🐶', kern: 4, sounds: [] },
@@ -56,8 +62,8 @@ export const WORDS = [
   { word: 'neus',  emoji: '👃', kern: 5, sounds: ['eu'] },
   { word: 'deur',  emoji: '🚪', kern: 5, sounds: ['eu'] },
   { word: 'vuur',  emoji: '🔥', kern: 5, sounds: ['uu'] },
-  { word: 'ijs',   emoji: '🍦', kern: 5, sounds: ['ij'] },
   { word: 'lamp',  emoji: '💡', kern: 5, sounds: [] },
+  { word: 'bel',   emoji: '🔔', kern: 5, sounds: [] },
   // kern 6
   { word: 'muis',  emoji: '🐭', kern: 6, sounds: ['ui'] },
   { word: 'ei',    emoji: '🥚', kern: 6, sounds: ['ei'] },
