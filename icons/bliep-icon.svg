@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#13294b"/>
+  <!-- antenna -->
+  <line x1="256" y1="150" x2="256" y2="92" stroke="#cfe8ff" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="256" cy="80" r="28" fill="#ffd93d"/>
+  <!-- ears -->
+  <rect x="92" y="230" width="40" height="80" rx="14" fill="#ff9f43"/>
+  <rect x="380" y="230" width="40" height="80" rx="14" fill="#ff9f43"/>
+  <!-- head -->
+  <rect x="120" y="146" width="272" height="230" rx="64" fill="#5ad1c8" stroke="#0b1b33" stroke-width="12"/>
+  <!-- eyes -->
+  <circle cx="204" cy="246" r="38" fill="#ffffff"/>
+  <circle cx="308" cy="246" r="38" fill="#ffffff"/>
+  <circle cx="210" cy="250" r="19" fill="#0b1b33"/>
+  <circle cx="314" cy="250" r="19" fill="#0b1b33"/>
+  <!-- cheeks -->
+  <circle cx="166" cy="310" r="15" fill="#ff8fab" opacity="0.8"/>
+  <circle cx="346" cy="310" r="15" fill="#ff8fab" opacity="0.8"/>
+  <!-- smile -->
+  <path d="M206 316 Q256 360 306 316" fill="none" stroke="#0b1b33" stroke-width="12" stroke-linecap="round"/>
+  <!-- bolt -->
+  <path d="M268 392 L232 452 H258 L244 500 L290 432 H262 L276 392 Z" fill="#ffd93d"/>
+</svg>
