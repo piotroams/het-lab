@@ -50,6 +50,7 @@ export function startTurbolijst(root, { onExit }) {
         }).join('')}
       </div>`;
     showBliep(root.querySelector('#tl-bliep'), { mood: 'blij', charge: dayCharge(), small: true });
+    speak('Lees elk woord hardop en tik het aan. Kies een lijst!');
     root.querySelector('#tl-back').addEventListener('click', exit);
     root.querySelectorAll('.tl-list').forEach(btn => {
       btn.addEventListener('click', () => ready(lists.find(l => l.id === btn.dataset.id)));
@@ -72,6 +73,7 @@ export function startTurbolijst(root, { onExit }) {
       </div>
       <div class="wf-actions"><button class="btn" id="tl-start">Start 🚀</button></div>`;
     showBliep(root.querySelector('#tl-bliep'), { mood: 'blij', charge: dayCharge(), small: true });
+    speak(root.querySelector('.wf-message').textContent);
     root.querySelector('#tl-back').addEventListener('click', chooseList);
     root.querySelector('#tl-start').addEventListener('click', () => run(list));
   }
@@ -141,13 +143,13 @@ export function startTurbolijst(root, { onExit }) {
       energy = ENERGY_DONE + (isRecord ? ENERGY_RECORD : 0);
       addEnergy(energy);
       if (isRecord && prevBest !== null) {
-        title = `Nieuw record! 🏆 ${seconds(ms)} sec`;
+        title = `Nieuw record! 🏆 ${seconds(ms)} seconden`;
         text = `Je oude record was ${seconds(prevBest)} seconden.`;
       } else if (isRecord) {
-        title = `Je eerste record! 🏆 ${seconds(ms)} sec`;
+        title = `Je eerste record! 🏆 ${seconds(ms)} seconden`;
         text = 'Volgende keer nog sneller?';
       } else {
-        title = `Goed gelezen! ${seconds(ms)} sec`;
+        title = `Goed gelezen! ${seconds(ms)} seconden`;
         text = `Je record is ${seconds(prevBest)} seconden. Zet hem op!`;
         mood = 'blij';
       }
@@ -165,6 +167,7 @@ export function startTurbolijst(root, { onExit }) {
       </div>`;
     showBliep(root.querySelector('#tl-end-bliep'), { mood, charge: dayCharge() }, mood === 'juicht' ? 'jump' : 'wiggle');
     if (energy) sparks(root.querySelector('#tl-end'), later);
+    speak(`${title} ${text}`);
     root.querySelector('#tl-again').addEventListener('click', () => ready(list));
     root.querySelector('#tl-other').addEventListener('click', chooseList);
     root.querySelector('#tl-home').addEventListener('click', exit);

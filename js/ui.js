@@ -1,7 +1,16 @@
 // Gedeelde schermonderdelen voor de machines.
 import { showBliep } from './bliep.js';
-import { dayCharge } from './storage.js';
+import { dayCharge, getName } from './storage.js';
 import { rand } from './rounds.js';
+import { speak, say } from './speech.js';
+
+// Bliep zegt iets: tekst in het element én hardop.
+// queue: achter het vorige aan zeggen in plaats van het te onderbreken.
+// spoken: andere tekst om hardop te zeggen (bv. zonder '+2 ⚡').
+export function tell(el, text, { queue = false, spoken = text } = {}) {
+  el.textContent = text;
+  (queue ? say : speak)(spoken);
+}
 
 export const PRAISE = ['Goed zo!', 'Super!', 'Knap gedaan!', 'Yes, energie!', 'Top!'];
 
@@ -32,6 +41,8 @@ export function renderRoundEnd(root, { energy, onAgain, onHome }) {
       <button class="btn secondary" id="end-home">Terug naar het lab</button>
     </div>`;
   showBliep(root.querySelector('#end-bliep'), { mood: 'juicht', charge: dayCharge() }, 'jump');
+  const name = getName();
+  say(`Super${name ? `, ${name}` : ''}! Je hebt ${energy} energie verdiend. Bliep is blij!`);
   root.querySelector('#end-again').addEventListener('click', onAgain);
   root.querySelector('#end-home').addEventListener('click', onHome);
 }

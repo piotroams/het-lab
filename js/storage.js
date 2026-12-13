@@ -3,15 +3,24 @@
 const KEY = 'hetlab.v1';
 export const DAY_GOAL = 25; // ⚡ waarmee Bliep's balk vandaag vol is
 
-function today() {
-  const d = new Date();
-  return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+const pad = n => String(n).padStart(2, '0');
+export function dateKey(d = new Date()) {
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+const today = () => dateKey();
+
+// Aantal dagen tussen twee datums ('2026-12-13').
+export function daysBetween(a, b) {
+  return Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
 }
 
 function fresh() {
   return {
+    profile: { name: '' },  // alleen op dit apparaat, nooit in de code
     energyTotal: 0,
     day: { date: today(), energy: 0 },
+    dayLog: {},         // per datum: verdiende ⚡ (laatste 90 dagen)
+    visits: [],         // datums waarop het lab open was (laatste 90)
     words: {},          // per woord: { seen, firstTry, hints, lastSeen, byMachine }
     sounds: {},         // per klank (bv. 'ui'): { seen, firstTry }
     turbo: {},          // per lijst: { best (ms), times: [{ ms, date }] }
@@ -29,6 +38,7 @@ function load() {
     const raw = localStorage.getItem(KEY);
     if (!raw) return fresh();
     const saved = { ...fresh(), ...JSON.parse(raw) };
+    saved.profile = { ...fresh().profile, ...saved.profile };
     // Oudere versie bewaarde één lijst voor Woordflits.
     if (saved.lastRound) {
       saved.lastRounds.woordflits ||= saved.lastRound;
@@ -48,6 +58,47 @@ function rollDay() {
   if (state.day.date !== today()) state.day = { date: today(), energy: 0 };
 }
 
+function trimLog() {
+  const keys = Object.keys(state.dayLog).sort();
+  for (const k of keys.slice(0, Math.max(0, keys.length - 90))) delete state.dayLog[k];
+}
+
+// ---------- Profiel en bezoeken ----------
+
+export function getName() {
+  return state.profile.name || '';
+}
+
+export function setName(name) {
+  state.profile.name = name;
+  save();
+}
+
+// Het lab gaat open: bezoek bijhouden. Geeft info voor Bliep's begroeting.
+export function recordVisit() {
+  rollDay();
+  const t = today();
+  const prev = state.visits.filter(d => d !== t).at(-1) || null;
+  const firstEver = state.visits.length === 0;
+  if (!state.visits.includes(t)) state.visits.push(t);
+  state.visits = state.visits.slice(-90);
+  save();
+
+  // Hoeveel dagen op rij (vandaag meegeteld)?
+  let streak = 1;
+  for (let i = state.visits.length - 2; i >= 0; i--) {
+    if (daysBetween(state.visits[i], state.visits[i + 1]) === 1) streak++;
+    else break;
+  }
+  return {
+    firstEver,
+    daysAway: prev ? daysBetween(prev, t) : null,
+    prevEnergy: prev ? state.dayLog[prev] || 0 : 0,
+    todayEnergy: state.day.energy,
+    streak,
+  };
+}
+
 export function getState() {
   rollDay();
   return state;
@@ -58,6 +109,8 @@ export function addEnergy(n = 1) {
   rollDay();
   state.energyTotal += n;
   state.day.energy += n;
+  state.dayLog[state.day.date] = state.day.energy;
+  trimLog();
   save();
 }
 

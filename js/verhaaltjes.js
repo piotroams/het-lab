@@ -3,9 +3,9 @@
 import { availableStories, tokens, isWord, wordInfo } from './stories.js';
 import { wordHTML } from './clusters.js';
 import { showBliep } from './bliep.js';
-import { speak, stopSpeaking } from './speech.js';
+import { speak, say, stopSpeaking } from './speech.js';
 import { rand, shuffle } from './rounds.js';
-import { PRAISE, sparks, renderRoundEnd, timerGroup } from './ui.js';
+import { PRAISE, sparks, renderRoundEnd, timerGroup, tell } from './ui.js';
 import {
   addEnergy, recordStory, storyReads, getLastRound, setLastRound,
 } from './storage.js';
@@ -79,6 +79,7 @@ export function startVerhaaltjes(root, { onExit }) {
     const bliep = (mood, anim) =>
       showBliep($('#vh-bliep'), { mood, charge: roundEnergy / (round.length * ENERGY), small: true }, anim);
     bliep('blij');
+    if (index === 0) speak(message.textContent);
     $('#vh-back').addEventListener('click', exit);
 
     // Een woord aantikken: Bliep zegt het. (onclick: zo is er altijd maar één.)
@@ -98,14 +99,14 @@ export function startVerhaaltjes(root, { onExit }) {
       wrong += 1;
       btn.classList.add('gone');
       if (wrong === 1) {
-        message.textContent = 'Probeer nog eens!';
+        tell(message, 'Probeer nog eens!');
         bliep('denkt', 'wiggle');
       } else {
         const line = root.querySelector(`.vh-line[data-line="${story.hintLine}"]`);
         line.classList.add('hint');
-        message.textContent = 'Kijk naar de gele zin. Welk plaatje past erbij?';
+        tell(message, 'Kijk naar de gele zin. Welk plaatje past erbij?');
         bliep('blij');
-        speak(story.lines[story.hintLine]);
+        say(story.lines[story.hintLine]);
       }
     });
 
@@ -117,7 +118,8 @@ export function startVerhaaltjes(root, { onExit }) {
       roundEnergy += ENERGY;
       $('#vh-energy').textContent = roundEnergy;
       recordStory(story.id, { firstTry: wrong === 0, hint: wrong >= 2, ms: performance.now() - shownAt });
-      message.textContent = `${PRAISE[rand(PRAISE.length)]} +${ENERGY} ⚡`;
+      const praise = PRAISE[rand(PRAISE.length)];
+      tell(message, `${praise} +${ENERGY} ⚡`, { spoken: praise });
       bliep('juicht', 'jump');
 
       const last = index === round.length - 1;

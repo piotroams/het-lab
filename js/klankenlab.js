@@ -3,9 +3,9 @@
 import { availableWords, knownUnits } from './words.js';
 import { splitUnits, isCluster } from './clusters.js';
 import { showBliep } from './bliep.js';
-import { speak, stopSpeaking } from './speech.js';
+import { speak, say, stopSpeaking } from './speech.js';
 import { rand, shuffle, pickRound } from './rounds.js';
-import { PRAISE, sparks, renderRoundEnd, timerGroup } from './ui.js';
+import { PRAISE, sparks, renderRoundEnd, timerGroup, tell } from './ui.js';
 import { getState, addEnergy, recordWord, getLastRound, setLastRound } from './storage.js';
 
 const ROUND_SIZE = 6;
@@ -108,10 +108,11 @@ export function startKlankenlab(root, { onExit }) {
 
     drawProgress();
     $('#kl-emoji').textContent = target.emoji;
-    message.textContent = index === 0 ? 'Luister goed en bouw het woord!' : 'Luister: welk woord is dit?';
+    if (index === 0) tell(message, 'Luister goed en bouw het woord met de tegels!');
+    else tell(message, 'Luister!');
     bliep('blij');
     draw();
-    later(() => speak(target.word), 300);
+    say(target.word);
   }
 
   $('#kl-listen').addEventListener('click', () => speak(target.word));
@@ -176,13 +177,13 @@ export function startKlankenlab(root, { onExit }) {
     // Alleen de verkeerde tegels gaan terug; de goede blijven staan.
     okPerSlot.forEach((ok, i) => { if (!ok) slots[i] = null; });
     if (checks === 1) {
-      message.textContent = 'Probeer nog eens!';
+      tell(message, 'Probeer nog eens!');
       bliep('denkt', 'wiggle');
     } else {
       hintOn = true;
-      message.textContent = 'Kijk, de letters staan er al een beetje. Maak het af!';
+      tell(message, 'Kijk, de letters staan er al een beetje. Maak het af!');
       bliep('blij');
-      speak(target.word);
+      say(target.word);
     }
     later(() => {
       draw();
@@ -206,7 +207,7 @@ export function startKlankenlab(root, { onExit }) {
       unitOk: firstUnitOk,
     });
 
-    message.textContent = PRAISE[rand(PRAISE.length)];
+    tell(message, PRAISE[rand(PRAISE.length)], { queue: true });
     bliep('juicht', 'jump');
 
     later(() => {

@@ -3,9 +3,9 @@
 import { availableWords } from './words.js';
 import { wordHTML, splitUnits } from './clusters.js';
 import { showBliep } from './bliep.js';
-import { speak, stopSpeaking } from './speech.js';
+import { speak, say, stopSpeaking } from './speech.js';
 import { rand, shuffle, pickRound } from './rounds.js';
-import { PRAISE, sparks, renderRoundEnd, timerGroup } from './ui.js';
+import { PRAISE, sparks, renderRoundEnd, timerGroup, tell } from './ui.js';
 import {
   getState, addEnergy, recordWord, setFlashMs, getLastRound, setLastRound,
 } from './storage.js';
@@ -92,7 +92,8 @@ export function startWoordflits(root, { onExit }) {
   function readyTurn() {
     drawProgress();
     stage.innerHTML = '<p class="placeholder">Klaar? Kijk goed!</p>';
-    message.textContent = index === 0 ? 'Het woord flitst maar heel even.' : 'Volgende woord!';
+    if (index === 0) tell(message, 'Het woord flitst maar heel even. Tik op Start!');
+    else message.textContent = 'Volgende woord!';
     choicesEl.innerHTML = '';
     bliep('blij');
     actions.innerHTML = '<button class="btn" id="wf-start">Start</button>';
@@ -127,7 +128,7 @@ export function startWoordflits(root, { onExit }) {
           wrong += 1;
           btn.classList.add('gone');
           if (wrong === 1) {
-            message.textContent = 'Probeer nog eens!';
+            tell(message, 'Probeer nog eens!');
             bliep('denkt', 'wiggle');
           } else {
             showHint(target);
@@ -140,9 +141,9 @@ export function startWoordflits(root, { onExit }) {
   function showHint(target) {
     stage.innerHTML = `<span class="hint-tag">Kijk, hier staat het:</span>${wordHTML(target.word)}`;
     stage.onclick = () => speak(target.word);
-    message.textContent = 'Lees het woord. Welk plaatje hoort erbij?';
+    tell(message, 'Kijk, hier staat het woord. Welk plaatje hoort erbij?');
     bliep('blij');
-    speak(target.word);
+    say(target.word);
   }
 
   function correct(btn, target, wrong) {
@@ -173,7 +174,7 @@ export function startWoordflits(root, { onExit }) {
     }
     setFlashMs(flashMs);
 
-    message.textContent = PRAISE[rand(PRAISE.length)];
+    tell(message, PRAISE[rand(PRAISE.length)], { queue: true });
     bliep('juicht', 'jump');
 
     later(() => {

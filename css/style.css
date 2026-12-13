@@ -111,6 +111,41 @@ button {
 .antenna-bulb { animation: glow 2.4s ease-in-out infinite; }
 @keyframes glow { 0%,100% { opacity: 1; } 50% { opacity: 0.55; } }
 
+.bliep-btn { background: none; padding: 0; border-radius: 24px; }
+.bliep-btn:focus-visible { outline: 3px solid var(--yellow); }
+.bliep-dance { animation: dance 0.9s ease; }
+.bliep-spin { animation: spin 0.8s ease; }
+@keyframes dance {
+  0%,100% { transform: translateX(0) rotate(0); }
+  20% { transform: translateX(-12px) rotate(-8deg); }
+  40% { transform: translateX(12px) rotate(8deg); }
+  60% { transform: translateX(-12px) rotate(-8deg); }
+  80% { transform: translateX(12px) rotate(8deg); }
+}
+@keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+.zzz { animation: zzz 2s ease-in-out infinite; }
+.zzz.z2 { animation-delay: 0.6s; }
+@keyframes zzz { 0%,100% { opacity: 0.2; } 50% { opacity: 1; } }
+
+/* ---------- Startscherm ---------- */
+.start {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 18px; text-align: center;
+}
+.start-title { margin: 0; font-size: 2.4rem; letter-spacing: 1px; }
+.start-bliep .bliep { width: 190px; }
+.start-sub { margin: 0; font-size: 1.3rem; color: var(--muted); }
+.start-btn { min-width: 80%; font-size: 1.6rem; min-height: 84px; }
+.name-form { display: flex; flex-direction: column; gap: 14px; width: 100%; align-items: center; }
+.name-input {
+  width: 85%; min-height: 72px; border-radius: var(--radius); border: 3px solid var(--teal);
+  background: var(--card); color: var(--ink); font: inherit; font-size: 1.8rem; font-weight: 700;
+  text-align: center; padding: 8px 16px;
+}
+.name-input:focus { outline: none; border-color: var(--yellow); }
+.name-form .btn { min-width: 60%; }
+.btn:disabled { opacity: 0.5; }
+
 /* ---------- Thuisscherm: machines ---------- */
 .machines { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: auto; }
 .machine {

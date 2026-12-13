@@ -1,25 +1,19 @@
 // Thuisscherm: het lab met Bliep en de vier machines.
 import { showBliep } from './bliep.js';
+import { speak } from './speech.js';
+import { tapLine } from './talk.js';
 import { getState, dayCharge } from './storage.js';
 
 const MACHINES = [
-  { id: 'woordflits', name: 'Woordflits', icon: '⚡', ready: true },
-  { id: 'klankenlab', name: 'Klankenlab', icon: '🔤', ready: true },
-  { id: 'turbolijst', name: 'Turbo-lijst', icon: '🏁', ready: true },
-  { id: 'verhaaltjes', name: 'Verhaaltjes', icon: '📖', ready: true },
+  { id: 'woordflits', name: 'Woordflits', icon: '⚡' },
+  { id: 'klankenlab', name: 'Klankenlab', icon: '🔤' },
+  { id: 'turbolijst', name: 'Turbo-lijst', icon: '🏁' },
+  { id: 'verhaaltjes', name: 'Verhaaltjes', icon: '📖' },
 ];
 
-const GREETINGS = [
-  'Hoi! Ik heb letterenergie nodig!',
-  'Welkom in het lab, uitvinder!',
-  'Zullen we een machine aanzetten?',
-];
-
-export function renderHome(root, { onOpen, parentNote = '' }) {
+// message: wat Bliep zegt (in het wolkje én hardop).
+export function renderHome(root, { onOpen, message, parentNote = '' }) {
   const { energyTotal } = getState();
-  const greeting = energyTotal === 0
-    ? GREETINGS[0]
-    : GREETINGS[Math.floor(Math.random() * GREETINGS.length)];
 
   root.innerHTML = `
     <header class="topbar">
@@ -27,15 +21,14 @@ export function renderHome(root, { onOpen, parentNote = '' }) {
       <span class="energy-chip" aria-label="${energyTotal} energie"><span class="bolt">⚡</span>${energyTotal}</span>
     </header>
     <div class="bliep-area">
-      <p class="bubble" id="home-bubble">${greeting}</p>
-      <div id="home-bliep"></div>
+      <p class="bubble" id="home-bubble"></p>
+      <button class="bliep-btn" id="home-bliep" aria-label="Tik op Bliep"></button>
     </div>
     <nav class="machines">
       ${MACHINES.map(m => `
-        <button class="machine ${m.ready ? 'ready' : ''}" data-id="${m.id}" data-ready="${m.ready}">
+        <button class="machine ready" data-id="${m.id}">
           <span class="icon" aria-hidden="true">${m.icon}</span>
           <span class="name">${m.name}</span>
-          ${m.ready ? '' : '<span class="soon">🧰 binnenkort</span>'}
         </button>`).join('')}
     </nav>
     ${parentNote ? `<p class="parent-note">${parentNote}</p>` : ''}
@@ -43,16 +36,20 @@ export function renderHome(root, { onOpen, parentNote = '' }) {
 
   const bliepEl = root.querySelector('#home-bliep');
   const bubble = root.querySelector('#home-bubble');
-  showBliep(bliepEl, { mood: 'blij', charge: dayCharge() });
+  const talk = (text, mood = 'blij', anim = 'jump') => {
+    bubble.textContent = text;
+    showBliep(bliepEl, { mood, charge: dayCharge() }, anim);
+    speak(text);
+  };
+  talk(message);
+
+  // Bliep aantikken: hij zegt of doet iets.
+  bliepEl.addEventListener('click', () => {
+    const t = tapLine();
+    talk(t.text, 'juicht', t.anim);
+  });
 
   root.querySelectorAll('.machine').forEach(btn => {
-    btn.addEventListener('click', () => {
-      if (btn.dataset.ready === 'true') {
-        onOpen(btn.dataset.id);
-      } else {
-        bubble.textContent = 'Die machine bouw ik nog!';
-        showBliep(bliepEl, { mood: 'blij', charge: dayCharge() }, 'wiggle');
-      }
-    });
+    btn.addEventListener('click', () => onOpen(btn.dataset.id));
   });
 }

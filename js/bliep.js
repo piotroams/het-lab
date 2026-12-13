@@ -9,11 +9,26 @@ function mouth(mood) {
     return `<path d="M80 98 Q100 126 120 98 Z" fill="${INK}"/>
             <path d="M90 108 Q100 116 110 108" fill="#ff6b81"/>`;
   }
+  if (mood === 'slaapt') {
+    return `<path d="M94 106 Q100 110 106 106" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`;
+  }
   if (mood === 'denkt') {
     // Klein, nieuwsgierig mondje (niet verdrietig).
     return `<circle cx="104" cy="106" r="5" fill="${INK}"/>`;
   }
   return `<path d="M80 100 Q100 118 120 100" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`;
+}
+
+function eyes(mood) {
+  if (mood === 'slaapt') {
+    return `<path d="M66 80 Q80 90 94 80" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
+            <path d="M106 80 Q120 90 134 80" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
+            <text class="zzz" x="150" y="40" font-size="22" font-weight="700" fill="#cfe8ff">z</text>
+            <text class="zzz z2" x="166" y="22" font-size="16" font-weight="700" fill="#cfe8ff">z</text>`;
+  }
+  return `<circle cx="80" cy="78" r="17" fill="#fff"/>
+          <circle cx="120" cy="78" r="17" fill="#fff"/>
+          ${pupils(mood)}`;
 }
 
 function pupils(mood) {
@@ -46,9 +61,7 @@ export function bliepSVG({ mood = 'blij', charge = 0.3, small = false } = {}) {
     <rect x="28" y="62" width="16" height="36" rx="6" fill="#ff9f43"/>
     <rect x="156" y="62" width="16" height="36" rx="6" fill="#ff9f43"/>
     <rect x="40" y="36" width="120" height="98" rx="30" fill="#5ad1c8" stroke="${INK}" stroke-width="5"/>
-    <circle cx="80" cy="78" r="17" fill="#fff"/>
-    <circle cx="120" cy="78" r="17" fill="#fff"/>
-    ${pupils(mood)}
+    ${eyes(mood)}
     <circle cx="60" cy="104" r="7" fill="#ff8fab" opacity="0.8"/>
     <circle cx="140" cy="104" r="7" fill="#ff8fab" opacity="0.8"/>
     ${mouth(mood)}
@@ -65,6 +78,6 @@ export function showBliep(el, opts, anim) {
   el.innerHTML = bliepSVG(opts);
   if (anim) {
     const svg = el.querySelector('svg');
-    svg.classList.add(anim === 'jump' ? 'bliep-jump' : 'bliep-wiggle');
+    svg.classList.add({ jump: 'bliep-jump', dance: 'bliep-dance', spin: 'bliep-spin' }[anim] || 'bliep-wiggle');
   }
 }
