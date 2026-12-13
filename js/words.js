@@ -70,11 +70,69 @@ export const WORDS = [
   { word: 'geit',  emoji: '🐐', kern: 6, sounds: ['ei'] },
   { word: 'fiets', emoji: '🚲', kern: 6, sounds: ['ie'] },
   { word: 'auto',  emoji: '🚗', kern: 6, sounds: ['au'] },
+
+  // ---- Leeswoorden zonder plaatje (voor Turbo-lijst en later Verhaaltjes) ----
+  // kern 1
+  { word: 'ik',    emoji: null, kern: 1, sounds: [] },
+  { word: 'is',    emoji: null, kern: 1, sounds: [] },
+  { word: 'maar',  emoji: null, kern: 1, sounds: ['aa'] },
+  { word: 'ver',   emoji: null, kern: 1, sounds: [] },
+  { word: 'rem',   emoji: null, kern: 1, sounds: [] },
+  // kern 2
+  { word: 'en',    emoji: null, kern: 2, sounds: [] },
+  { word: 'een',   emoji: null, kern: 2, sounds: ['ee'] },
+  { word: 'nee',   emoji: null, kern: 2, sounds: ['ee'] },
+  { word: 'ook',   emoji: null, kern: 2, sounds: ['oo'] },
+  { word: 'ster',  emoji: null, kern: 2, sounds: [] },
+  // kern 3
+  { word: 'de',    emoji: null, kern: 3, sounds: [] },
+  { word: 'het',   emoji: null, kern: 3, sounds: [] },
+  { word: 'hij',   emoji: null, kern: 3, sounds: ['ij'] },
+  { word: 'zij',   emoji: null, kern: 3, sounds: ['ij'] },
+  { word: 'kijk',  emoji: null, kern: 3, sounds: ['ij'] },
+  { word: 'mijn',  emoji: null, kern: 3, sounds: ['ij'] },
+  // kern 4
+  { word: 'wat',   emoji: null, kern: 4, sounds: [] },
+  { word: 'nu',    emoji: null, kern: 4, sounds: [] },
+  { word: 'ja',    emoji: null, kern: 4, sounds: [] },
+  { word: 'op',    emoji: null, kern: 4, sounds: [] },
+  { word: 'dat',   emoji: null, kern: 4, sounds: [] },
+  { word: 'wij',   emoji: null, kern: 4, sounds: ['ij'] },
+  // kern 5
+  { word: 'niet',  emoji: null, kern: 5, sounds: ['ie'] },
+  { word: 'leuk',  emoji: null, kern: 5, sounds: ['eu'] },
+  { word: 'hier',  emoji: null, kern: 5, sounds: ['ie'] },
+  { word: 'loop',  emoji: null, kern: 5, sounds: ['oo'] },
+  { word: 'kou',   emoji: null, kern: 5, sounds: ['ou'] },
+  // kern 6
+  { word: 'goed',  emoji: null, kern: 6, sounds: ['oe'] },
+  { word: 'gaan',  emoji: null, kern: 6, sounds: ['aa'] },
+  { word: 'uit',   emoji: null, kern: 6, sounds: ['ui'] },
+  { word: 'fijn',  emoji: null, kern: 6, sounds: ['ij'] },
+  { word: 'mag',   emoji: null, kern: 6, sounds: [] },
+  { word: 'nog',   emoji: null, kern: 6, sounds: [] },
 ];
 
-// Woorden die hij nu mag krijgen.
-export function availableWords(kern = CURRENT_KERN) {
-  return WORDS.filter(w => w.kern <= kern);
+// Turbo-lijst: vaste lijsten van 10 woorden, zodat records eerlijk te vergelijken zijn.
+// kern = de hoogste kern in de lijst; de lijst verschijnt zodra hij zover is.
+export const TURBO_LISTS = [
+  { id: 'lijst1', name: 'Lijst 1', label: 'kern 1–2', kern: 2,
+    words: ['ik', 'is', 'vis', 'maar', 'rem', 'en', 'een', 'ook', 'roos', 'maan'] },
+  { id: 'lijst2', name: 'Lijst 2', label: 'kern 3–4', kern: 4,
+    words: ['de', 'hij', 'zij', 'kijk', 'mijn', 'wat', 'nu', 'op', 'kat', 'hond'] },
+  { id: 'lijst3', name: 'Lijst 3', label: 'kern 5–6', kern: 6,
+    words: ['niet', 'leuk', 'hier', 'kou', 'goed', 'uit', 'fijn', 'muis', 'geit', 'deur'] },
+  { id: 'lijst4', name: 'Lijst 4', label: 'alles door elkaar', kern: 6,
+    words: ['ik', 'een', 'de', 'ja', 'niet', 'goed', 'boom', 'jas', 'neus', 'ei'] },
+];
+
+export function availableTurboLists(kern = CURRENT_KERN) {
+  return TURBO_LISTS.filter(l => l.kern <= kern);
+}
+
+// Woorden die hij nu mag krijgen. Standaard alleen woorden met een plaatje.
+export function availableWords(kern = CURRENT_KERN, { needsPicture = true } = {}) {
+  return WORDS.filter(w => w.kern <= kern && (!needsPicture || w.emoji));
 }
 
 // In welke kern elke letter/klank nieuw is: { i: 1, ..., ui: 6 }.
@@ -103,6 +161,19 @@ export function checkWordBank() {
     const clusters = units.filter(u => u.length > 1).sort().join(',');
     if (clusters !== [...w.sounds].sort().join(',')) {
       problems.push(`${w.word}: sounds [${w.sounds}] maar clusters [${clusters}]`);
+    }
+  }
+  const seen = new Set();
+  for (const w of WORDS) {
+    if (seen.has(w.word)) problems.push(`${w.word}: staat er dubbel in`);
+    seen.add(w.word);
+  }
+  for (const list of TURBO_LISTS) {
+    if (list.words.length !== 10) problems.push(`${list.id}: ${list.words.length} woorden in plaats van 10`);
+    for (const word of list.words) {
+      const w = WORDS.find(x => x.word === word);
+      if (!w) problems.push(`${list.id}: '${word}' staat niet in de woordenbank`);
+      else if (w.kern > list.kern) problems.push(`${list.id}: '${word}' is kern ${w.kern}, lijst is kern ${list.kern}`);
     }
   }
   return problems.length ? problems : 'Woordenbank klopt.';
