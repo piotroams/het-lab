@@ -14,7 +14,7 @@ function fresh() {
     day: { date: today(), energy: 0 },
     words: {},          // per woord: { seen, firstTry, hints, lastSeen }
     flashMs: 1500,      // Woordflits: hoe lang het woord zichtbaar is
-    lastRound: [],      // woorden uit de vorige Woordflits-ronde
+    lastRounds: {},     // per machine: woorden uit de vorige ronde
   };
 }
 
@@ -24,7 +24,13 @@ function load() {
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return fresh();
-    return { ...fresh(), ...JSON.parse(raw) };
+    const saved = { ...fresh(), ...JSON.parse(raw) };
+    // Oudere versie bewaarde één lijst voor Woordflits.
+    if (saved.lastRound) {
+      saved.lastRounds.woordflits ||= saved.lastRound;
+      delete saved.lastRound;
+    }
+    return saved;
   } catch {
     return fresh();
   }
@@ -68,4 +74,12 @@ export function recordWord(word, { firstTry, hint }) {
 }
 
 export function setFlashMs(ms) { state.flashMs = ms; save(); }
-export function setLastRound(words) { state.lastRound = words; save(); }
+
+// Elke machine onthoudt haar eigen vorige ronde.
+export function getLastRound(machine) {
+  return state.lastRounds[machine] || [];
+}
+export function setLastRound(machine, words) {
+  state.lastRounds[machine] = words;
+  save();
+}
