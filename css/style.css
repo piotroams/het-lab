@@ -246,6 +246,28 @@ button {
 .tl-word:disabled { cursor: default; }
 .tl-energy { font-size: 1.6rem; font-weight: 700; color: var(--yellow); margin: 0; }
 
+/* ---------- Verhaaltjes ---------- */
+.vh-story {
+  position: relative; overflow: hidden;
+  background: var(--card); color: var(--ink); border-radius: var(--radius);
+  padding: 14px 18px;
+}
+.vh-title { margin: 0 0 4px; padding: 0 6px; font-size: 1.35rem; }
+.vh-line { margin: 0; padding: 1px 6px; font-size: 1.35rem; line-height: 1.45; border-radius: 10px; }
+.vh-line.hint { background: #fff1a8; }
+.vh-word { cursor: pointer; }
+.vh-word .word { letter-spacing: 0.02em; font-weight: 700; white-space: normal; }
+.vh-question { margin: 0; font-size: 1.4rem; font-weight: 700; text-align: center; }
+.vh-question .word .cl { color: var(--yellow); border-color: var(--yellow); }
+#screen-verhaaltjes { gap: 12px; }
+#screen-verhaaltjes .choice { aspect-ratio: auto; height: 92px; font-size: 3.2rem; }
+#screen-verhaaltjes .wf-bliep-row { min-height: 0; }
+#screen-verhaaltjes .bliep.small { width: 76px; }
+@media (min-width: 700px) {
+  .vh-line, .vh-title { font-size: 1.5rem; }
+  #screen-verhaaltjes .choice { height: 130px; font-size: 4rem; }
+}
+
 .spark { position: absolute; font-size: 2rem; pointer-events: none; animation: spark 0.8s ease-out forwards; }
 @keyframes spark {
   from { opacity: 1; transform: translate(0, 0) scale(0.6); }

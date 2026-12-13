@@ -6,7 +6,7 @@ const MACHINES = [
   { id: 'woordflits', name: 'Woordflits', icon: '⚡', ready: true },
   { id: 'klankenlab', name: 'Klankenlab', icon: '🔤', ready: true },
   { id: 'turbolijst', name: 'Turbo-lijst', icon: '🏁', ready: true },
-  { id: 'verhaaltjes', name: 'Verhaaltjes', icon: '📖', ready: false },
+  { id: 'verhaaltjes', name: 'Verhaaltjes', icon: '📖', ready: true },
 ];
 
 const GREETINGS = [

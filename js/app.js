@@ -3,6 +3,7 @@ import { renderHome } from './home.js';
 import { startWoordflits } from './woordflits.js';
 import { startKlankenlab } from './klankenlab.js';
 import { startTurbolijst } from './turbolijst.js';
+import { startVerhaaltjes } from './verhaaltjes.js';
 import { hasDutchVoice } from './speech.js';
 
 const screens = {
@@ -10,12 +11,14 @@ const screens = {
   woordflits: document.getElementById('screen-woordflits'),
   klankenlab: document.getElementById('screen-klankenlab'),
   turbolijst: document.getElementById('screen-turbolijst'),
+  verhaaltjes: document.getElementById('screen-verhaaltjes'),
 };
 
 const MACHINES = {
   woordflits: startWoordflits,
   klankenlab: startKlankenlab,
   turbolijst: startTurbolijst,
+  verhaaltjes: startVerhaaltjes,
 };
 
 let parentNote = '';

@@ -16,6 +16,7 @@ function fresh() {
     sounds: {},         // per klank (bv. 'ui'): { seen, firstTry }
     turbo: {},          // per lijst: { best (ms), times: [{ ms, date }] }
     readTimes: {},      // per woord: { n, totalMs } – hoe lang hij erover leest
+    stories: {},        // per verhaal: { read, firstTry, hints, totalMs }
     flashMs: 1500,      // Woordflits: hoe lang het woord zichtbaar is
     lastRounds: {},     // per machine: woorden uit de vorige ronde
   };
@@ -95,6 +96,21 @@ export function recordWord(word, { machine, firstTry, hint, units = [], unitOk =
 }
 
 export function setFlashMs(ms) { state.flashMs = ms; save(); }
+
+// ---------- Verhaaltjes ----------
+
+export function storyReads(id) {
+  return state.stories[id]?.read ?? 0;
+}
+
+export function recordStory(id, { firstTry, hint, ms }) {
+  const s = state.stories[id] ||= { read: 0, firstTry: 0, hints: 0, totalMs: 0 };
+  s.read += 1;
+  if (firstTry) s.firstTry += 1;
+  if (hint) s.hints += 1;
+  s.totalMs += ms;
+  save();
+}
 
 // ---------- Turbo-lijst ----------
 
