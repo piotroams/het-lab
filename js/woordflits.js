@@ -176,7 +176,9 @@ export function startWoordflits(root, { onExit }) {
     addEnergy(1);
     roundEnergy += 1;
     $('#wf-energy').textContent = roundEnergy;
-    recordWord(target.word, { firstTry: wrong === 0, hint: wrong >= 2 });
+    recordWord(target.word, {
+      machine: 'woordflits', firstTry: wrong === 0, hint: wrong >= 2, units: splitUnits(target.word),
+    });
 
     // Flitstijd past zich rustig aan.
     if (wrong === 0) {

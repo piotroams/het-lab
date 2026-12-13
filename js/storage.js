@@ -12,7 +12,8 @@ function fresh() {
   return {
     energyTotal: 0,
     day: { date: today(), energy: 0 },
-    words: {},          // per woord: { seen, firstTry, hints, lastSeen }
+    words: {},          // per woord: { seen, firstTry, hints, lastSeen, byMachine }
+    sounds: {},         // per klank (bv. 'ui'): { seen, firstTry }
     flashMs: 1500,      // Woordflits: hoe lang het woord zichtbaar is
     lastRounds: {},     // per machine: woorden uit de vorige ronde
   };
@@ -62,14 +63,32 @@ export function dayCharge() {
   return Math.min(1, state.day.energy / DAY_GOAL);
 }
 
-export function recordWord(word, { firstTry, hint }) {
+// Resultaat van één woord bewaren.
+// machine: 'woordflits' | 'klankenlab' | ...
+// units: de klankeenheden van het woord; unitOk (optioneel): per eenheid of
+// die meteen goed was. Zonder unitOk telt het woordresultaat voor elke eenheid.
+export function recordWord(word, { machine, firstTry, hint, units = [], unitOk = null }) {
   const w = state.words[word] || { seen: 0, firstTry: 0, hints: 0, lastSeen: 0 };
   w.seen += 1;
   if (firstTry) w.firstTry += 1;
   if (hint) w.hints += 1;
   w.lastSeen = Date.now();
   w.lastFirstTry = !!firstTry;
+  if (machine) {
+    w.byMachine ||= {};
+    const m = w.byMachine[machine] ||= { seen: 0, firstTry: 0 };
+    m.seen += 1;
+    if (firstTry) m.firstTry += 1;
+  }
   state.words[word] = w;
+
+  // Per klank: hoe vaak geoefend en hoe vaak meteen goed (voor het oudergedeelte).
+  units.forEach((u, i) => {
+    const key = u.toLowerCase();
+    const s = state.sounds[key] ||= { seen: 0, firstTry: 0 };
+    s.seen += 1;
+    if (unitOk ? unitOk[i] : firstTry) s.firstTry += 1;
+  });
   save();
 }
 
