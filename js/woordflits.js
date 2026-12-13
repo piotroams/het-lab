@@ -5,8 +5,9 @@ import { wordHTML, splitUnits } from './clusters.js';
 import { showBliep } from './bliep.js';
 import { speak, stopSpeaking } from './speech.js';
 import { rand, shuffle, pickRound } from './rounds.js';
+import { PRAISE, sparks, renderRoundEnd, timerGroup } from './ui.js';
 import {
-  getState, addEnergy, dayCharge, recordWord, setFlashMs, getLastRound, setLastRound,
+  getState, addEnergy, recordWord, setFlashMs, getLastRound, setLastRound,
 } from './storage.js';
 
 const ROUND_SIZE = 8;
@@ -14,8 +15,6 @@ const CHOICES = 3;
 const FLASH_MIN = 1000;
 const FLASH_MAX = 2000;
 const FLASH_STEP = 200;
-const PRAISE = ['Goed zo!', 'Super!', 'Knap gelezen!', 'Yes, energie!', 'Top!'];
-
 
 // ---------- Afleiders die op het woord lijken ----------
 
@@ -46,12 +45,8 @@ export function startWoordflits(root, { onExit }) {
   const state = getState();
   let flashMs = state.flashMs || 1500;
   let streak = 0;
-  let alive = true;
-  const timers = new Set();
-  const later = (fn, ms) => {
-    const t = setTimeout(() => { timers.delete(t); if (alive) fn(); }, ms);
-    timers.add(t);
-  };
+  const timers = timerGroup();
+  const later = timers.later;
 
   const round = pickRound(pool, state.words, getLastRound('woordflits'), ROUND_SIZE);
   setLastRound('woordflits', round.map(w => w.word));
@@ -80,8 +75,7 @@ export function startWoordflits(root, { onExit }) {
   const bliepEl = $('#wf-bliep');
 
   const exit = () => {
-    alive = false;
-    timers.forEach(clearTimeout);
+    timers.stop();
     stopSpeaking();
     onExit();
   };
@@ -93,20 +87,6 @@ export function startWoordflits(root, { onExit }) {
     $('#wf-progress').innerHTML = round
       .map((_, i) => `<span class="dot ${i < index ? 'done' : i === index ? 'now' : ''}"></span>`)
       .join('');
-  }
-
-  function sparks() {
-    for (let i = 0; i < 6; i++) {
-      const s = document.createElement('span');
-      s.className = 'spark';
-      s.textContent = i % 2 ? '✨' : '⚡';
-      s.style.left = `${40 + rand(20)}%`;
-      s.style.top = `${35 + rand(20)}%`;
-      s.style.setProperty('--dx', `${rand(240) - 120}px`);
-      s.style.setProperty('--dy', `${rand(140) - 70}px`);
-      stage.appendChild(s);
-      later(() => s.remove(), 900);
-    }
   }
 
   function readyTurn() {
@@ -170,7 +150,7 @@ export function startWoordflits(root, { onExit }) {
     btn.classList.add('right');
     stage.onclick = null;
     stage.innerHTML = wordHTML(target.word);
-    sparks();
+    sparks(stage, later);
     speak(target.word);
 
     addEnergy(1);
@@ -204,17 +184,11 @@ export function startWoordflits(root, { onExit }) {
   }
 
   function endRound() {
-    root.innerHTML = `
-      <div class="wf-end">
-        <div id="wf-end-bliep"></div>
-        <p class="big">Super! +${roundEnergy} ⚡</p>
-        <p class="wf-message">Bliep heeft weer letterenergie!</p>
-        <button class="btn" id="wf-again">Nog een ronde</button>
-        <button class="btn secondary" id="wf-home">Terug naar het lab</button>
-      </div>`;
-    showBliep(root.querySelector('#wf-end-bliep'), { mood: 'juicht', charge: dayCharge() }, 'jump');
-    root.querySelector('#wf-again').addEventListener('click', () => startWoordflits(root, { onExit }));
-    root.querySelector('#wf-home').addEventListener('click', exit);
+    renderRoundEnd(root, {
+      energy: roundEnergy,
+      onAgain: () => startWoordflits(root, { onExit }),
+      onHome: exit,
+    });
   }
 
   readyTurn();

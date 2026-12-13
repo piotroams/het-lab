@@ -77,13 +77,24 @@ export function availableWords(kern = CURRENT_KERN) {
   return WORDS.filter(w => w.kern <= kern);
 }
 
+// In welke kern elke letter/klank nieuw is: { i: 1, ..., ui: 6 }.
+function unitKernMap() {
+  const map = {};
+  for (const [k, units] of Object.entries(KERN_UNITS)) {
+    for (const u of units) map[u] = Number(k);
+  }
+  return map;
+}
+
+// Alle letters en klanken die hij kent tot en met een kern.
+export function knownUnits(kern = CURRENT_KERN) {
+  return Object.entries(unitKernMap()).filter(([, k]) => k <= kern).map(([u]) => u);
+}
+
 // Controle voor de ontwikkelaar: klopt elke kern- en klanktag met de tabel?
 // Draai in de browserconsole: (await import('./js/words.js')).checkWordBank()
 export function checkWordBank() {
-  const unitKern = {};
-  for (const [k, units] of Object.entries(KERN_UNITS)) {
-    for (const u of units) unitKern[u] = Number(k);
-  }
+  const unitKern = unitKernMap();
   const problems = [];
   for (const w of WORDS) {
     const units = splitUnits(w.word);

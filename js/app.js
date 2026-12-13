@@ -1,12 +1,16 @@
 // Het Lab – start van de app en wisselen tussen schermen.
 import { renderHome } from './home.js';
 import { startWoordflits } from './woordflits.js';
+import { startKlankenlab } from './klankenlab.js';
 import { hasDutchVoice } from './speech.js';
 
 const screens = {
   home: document.getElementById('screen-home'),
   woordflits: document.getElementById('screen-woordflits'),
+  klankenlab: document.getElementById('screen-klankenlab'),
 };
+
+const MACHINES = { woordflits: startWoordflits, klankenlab: startKlankenlab };
 
 let parentNote = '';
 
@@ -24,10 +28,10 @@ function goHome() {
 }
 
 function openMachine(id) {
-  if (id === 'woordflits') {
-    show('woordflits');
-    startWoordflits(screens.woordflits, { onExit: goHome });
-  }
+  const start = MACHINES[id];
+  if (!start) return;
+  show(id);
+  start(screens[id], { onExit: goHome });
 }
 
 goHome();
