@@ -2,15 +2,21 @@
 import { renderHome } from './home.js';
 import { startWoordflits } from './woordflits.js';
 import { startKlankenlab } from './klankenlab.js';
+import { startTurbolijst } from './turbolijst.js';
 import { hasDutchVoice } from './speech.js';
 
 const screens = {
   home: document.getElementById('screen-home'),
   woordflits: document.getElementById('screen-woordflits'),
   klankenlab: document.getElementById('screen-klankenlab'),
+  turbolijst: document.getElementById('screen-turbolijst'),
 };
 
-const MACHINES = { woordflits: startWoordflits, klankenlab: startKlankenlab };
+const MACHINES = {
+  woordflits: startWoordflits,
+  klankenlab: startKlankenlab,
+  turbolijst: startTurbolijst,
+};
 
 let parentNote = '';
 

@@ -14,6 +14,8 @@ function fresh() {
     day: { date: today(), energy: 0 },
     words: {},          // per woord: { seen, firstTry, hints, lastSeen, byMachine }
     sounds: {},         // per klank (bv. 'ui'): { seen, firstTry }
+    turbo: {},          // per lijst: { best (ms), times: [{ ms, date }] }
+    readTimes: {},      // per woord: { n, totalMs } – hoe lang hij erover leest
     flashMs: 1500,      // Woordflits: hoe lang het woord zichtbaar is
     lastRounds: {},     // per machine: woorden uit de vorige ronde
   };
@@ -93,6 +95,34 @@ export function recordWord(word, { machine, firstTry, hint, units = [], unitOk =
 }
 
 export function setFlashMs(ms) { state.flashMs = ms; save(); }
+
+// ---------- Turbo-lijst ----------
+
+export function getTurboBest(listId) {
+  return state.turbo[listId]?.best ?? null;
+}
+
+// Bewaart een tijd. Geeft terug of het een nieuw record is.
+export function recordTurbo(listId, ms) {
+  const t = state.turbo[listId] ||= { best: null, times: [] };
+  const prevBest = t.best;
+  const isRecord = prevBest === null || ms < prevBest;
+  if (isRecord) t.best = ms;
+  t.times.push({ ms, date: Date.now() });
+  t.times = t.times.slice(-30);
+  save();
+  return { isRecord, prevBest };
+}
+
+// Hoe lang hij over elk woord deed (tijd tussen twee tikken).
+export function recordReadTimes(pairs) {
+  for (const [word, ms] of pairs) {
+    const r = state.readTimes[word] ||= { n: 0, totalMs: 0 };
+    r.n += 1;
+    r.totalMs += ms;
+  }
+  save();
+}
 
 // Elke machine onthoudt haar eigen vorige ronde.
 export function getLastRound(machine) {
