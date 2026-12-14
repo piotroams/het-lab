@@ -115,7 +115,7 @@ export function startVerhaaltjes(root, { onExit }) {
       choicesEl.classList.add('locked');
       btn.classList.add('right');
       sparks($('#vh-story'), later);
-      addEnergy(ENERGY);
+      addEnergy(ENERGY, 'verhaaltjes');
       roundEnergy += ENERGY;
       $('#vh-energy').textContent = roundEnergy;
       recordStory(story.id, { firstTry: wrong === 0, hint: wrong >= 2, ms: performance.now() - shownAt });

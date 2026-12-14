@@ -1,6 +1,7 @@
 // Alles wat Bliep zegt staat in dit bestand. Zo kunnen we voor elke zin
 // een opname maken (tools/collect-lines.mjs verzamelt ze via allSpoken()).
 import { rand } from './rounds.js';
+import { MISSIONS } from './missions.js';
 
 const comma = name => (name ? `, ${name}` : '');
 
@@ -50,6 +51,13 @@ export const SAY = {
   tlFirstRecordText: 'Volgende keer nog sneller?',
   vhIntro: 'Lees het verhaal. Weet je een woord niet? Tik erop!',
   vhHint: 'Kijk naar de gele zin. Welk plaatje past erbij?',
+};
+
+// De missie in het lab.
+export const MISSION = {
+  intro: m => `De ${m.name} is kapot! Help je mee om hem te maken?`,
+  how: 'Daar heb ik energie voor nodig. Die verdien je bij de machines hieronder!',
+  shelf: 'Op deze plank komen alle machines die wij samen maken.',
 };
 
 export const PRAISE = ['Goed zo!', 'Super!', 'Knap gedaan!', 'Yes, energie!', 'Top!'];
@@ -128,6 +136,7 @@ export function allSpoken(NAME, NUM) {
   const out = [];
   const add = (...xs) => out.push(...xs);
   add(...Object.values(SAY), ...PRAISE);
+  add(...MISSIONS.map(MISSION.intro), MISSION.how, MISSION.shelf);
   for (const t of [...JOKES, ...TIPS]) add(t.say || t.text);
   for (const n of [NAME, '']) {
     add(...backHomeLines(n));

@@ -128,10 +128,15 @@ async function playText(text, my) {
   }
 }
 
-function enqueue(text) {
+// onStart: wordt aangeroepen op het moment dat deze zin begint.
+function enqueue(text, onStart) {
   if (!spokenPart(text)) return;
   const my = token;
-  chain = chain.then(() => (my === token ? playText(text, my) : null)).catch(() => {});
+  chain = chain.then(() => {
+    if (my !== token) return null;
+    onStart?.();
+    return playText(text, my);
+  }).catch(() => {});
 }
 
 export function stopSpeaking() {
@@ -149,8 +154,8 @@ export function speak(text) {
 }
 
 // Achter het vorige aan zeggen (in de rij).
-export function say(text) {
-  enqueue(text);
+export function say(text, onStart) {
+  enqueue(text, onStart);
 }
 
 // Voor de controle-pagina: welke zinnen hebben (nog) geen opname?

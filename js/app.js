@@ -35,8 +35,8 @@ function show(name) {
   window.scrollTo(0, 0);
 }
 
-function goHome(message = backHome(getName())) {
-  renderHome(screens.home, { onOpen: openMachine, message, parentNote });
+function goHome(message = backHome(getName()), withMission = false) {
+  renderHome(screens.home, { onOpen: openMachine, message, withMission, parentNote });
   show('home');
 }
 
@@ -50,7 +50,7 @@ function openMachine(id) {
 // Bliep wordt wakker: bezoek bijhouden en begroeten.
 function wake() {
   const info = recordVisit();
-  goHome(greeting(info, getName()));
+  goHome(greeting(info, getName()), true);
 }
 
 renderStart(screens.start, { onAwake: wake });

@@ -197,7 +197,7 @@ export function startKlankenlab(root, { onExit }) {
     sparks(card, later);
     speak(target.word);
 
-    addEnergy(1);
+    addEnergy(1, 'klankenlab');
     roundEnergy += 1;
     $('#kl-energy').textContent = roundEnergy;
     recordWord(target.word, {

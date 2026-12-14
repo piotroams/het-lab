@@ -155,7 +155,7 @@ export function startWoordflits(root, { onExit }) {
     sparks(stage, later);
     speak(target.word);
 
-    addEnergy(1);
+    addEnergy(1, 'woordflits');
     roundEnergy += 1;
     $('#wf-energy').textContent = roundEnergy;
     recordWord(target.word, {

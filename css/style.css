@@ -167,6 +167,47 @@ button {
 }
 .parent-note { font-size: 0.8rem; color: var(--muted); text-align: center; margin: 0; }
 
+/* ---------- Het lab: Bliep, de missie, lampjes en de plank ---------- */
+.lab { display: flex; flex-direction: column; gap: 10px; }
+.lab .bubble { max-width: 100%; font-size: 1.1rem; padding: 8px 14px; }
+.lab.long .bubble { font-size: 1rem; padding: 8px 12px; }
+.bubble.tail-left::after { left: 60px; }
+.lab-row { display: flex; align-items: flex-end; gap: 10px; }
+.lab-row .bliep-btn { flex: none; }
+.lab-row .bliep.small { width: 104px; }
+.mission-btn {
+  position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  background: radial-gradient(circle at 50% 35%, #2a4a7f, var(--panel)); border-radius: var(--radius);
+  padding: 8px 10px 10px; color: var(--text);
+  box-shadow: 0 6px 0 #10264a, inset 0 0 0 3px #3c5e96;
+}
+.mission-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #10264a, inset 0 0 0 3px #3c5e96; }
+.mission-art { width: 100%; height: 140px; }
+.mission-art.on .glow { animation: glow 1.6s ease-in-out infinite; }
+.mission-name { font-weight: 700; font-size: 1.15rem; }
+.mission-parts {
+  position: absolute; top: 8px; right: 8px;
+  font-weight: 700; font-size: 0.95rem; background: var(--bg); border-radius: 999px; padding: 4px 9px;
+  white-space: nowrap;
+}
+#screen-home .machines { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#screen-home .machine { min-height: 96px; gap: 2px; padding: 8px 6px; }
+#screen-home .machine .icon { font-size: 2rem; }
+#screen-home .machine .name { font-size: 1.15rem; }
+#screen-home .machines { margin-top: 0; }
+.machine .light {
+  position: absolute; top: 10px; right: 10px; width: 16px; height: 16px; border-radius: 50%;
+  background: #2f8f88; box-shadow: inset 0 0 0 2px #1f6b66;
+}
+.machine .light.on { background: var(--yellow); box-shadow: 0 0 10px 3px rgba(255, 217, 61, 0.8); }
+.shelf {
+  margin-top: auto; display: flex; justify-content: space-around; align-items: center;
+  background: #0e2140; border-radius: 16px; padding: 8px; min-height: 56px;
+  border-bottom: 6px solid #6b4a2b;
+}
+.shelf-slot { font-size: 1.8rem; line-height: 1; filter: grayscale(1); opacity: 0.35; }
+.shelf-slot.made { filter: none; opacity: 1; }
+
 /* ---------- Woorden en klankclusters ---------- */
 .word { font-weight: 700; letter-spacing: 0.04em; white-space: nowrap; }
 .word .cl {
@@ -323,4 +364,18 @@ button {
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
+}
+
+/* Het lab op een tablet: alles wat groter. */
+@media (min-width: 700px) {
+  .lab-row .bliep.small { width: 180px; }
+  .mission-art { height: 240px; }
+  .mission-name { font-size: 1.5rem; }
+  .lab .bubble { font-size: 1.4rem; }
+  .lab.long .bubble { font-size: 1.2rem; }
+  #screen-home .machine { min-height: 150px; }
+  #screen-home .machine .icon { font-size: 2.8rem; }
+  #screen-home .machine .name { font-size: 1.4rem; }
+  .shelf-slot { font-size: 2.2rem; }
+  .shelf { min-height: 64px; padding: 6px; }
 }

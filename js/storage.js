@@ -55,7 +55,8 @@ function save() {
 }
 
 function rollDay() {
-  if (state.day.date !== today()) state.day = { date: today(), energy: 0 };
+  if (state.day.date !== today()) state.day = { date: today(), energy: 0, machines: {} };
+  state.day.machines ||= {};
 }
 
 function trimLog() {
@@ -105,13 +106,27 @@ export function getState() {
 }
 
 // Energie komt er alleen bij, nooit af.
-export function addEnergy(n = 1) {
+// machine: welke machine het lampje vandaag aan heeft gezet.
+export function addEnergy(n = 1, machine = null) {
   rollDay();
   state.energyTotal += n;
   state.day.energy += n;
+  if (machine) state.day.machines[machine] = true;
   state.dayLog[state.day.date] = state.day.energy;
   trimLog();
   save();
+}
+
+// Op welke machines is vandaag geoefend? { woordflits: true, ... }
+export function practisedToday() {
+  rollDay();
+  return { ...state.day.machines };
+}
+
+// Missie: welke machine we nu maken en hoeveel onderdelen er al in zitten.
+export function getMission() {
+  state.mission ||= { index: 0, parts: 0 };
+  return { ...state.mission };
 }
 
 export function dayCharge() {

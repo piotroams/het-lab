@@ -142,7 +142,7 @@ export function startTurbolijst(root, { onExit }) {
       recordReadTimes(perWord);
       const { isRecord, prevBest } = recordTurbo(list.id, ms);
       energy = ENERGY_DONE + (isRecord ? ENERGY_RECORD : 0);
-      addEnergy(energy);
+      addEnergy(energy, 'turbolijst');
       trophy = isRecord;
       if (isRecord && prevBest !== null) {
         title = TURBO.newRecord(seconds(ms));
