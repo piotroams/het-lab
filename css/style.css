@@ -472,3 +472,35 @@ button {
 .wf-stage .big-q { font-size: 1.5rem; color: var(--ink); font-weight: 700; }
 .wf-stage .phrase { display: flex; gap: 0.35em; flex-wrap: wrap; justify-content: center; }
 .wf-stage .phrase .word { font-size: clamp(2.4rem, 11vw, 4rem); }
+
+/* Klankenlab: sleutelklank en zin met een gat. */
+.kl-key {
+  font-size: 2rem; font-weight: 700; background: var(--panel); color: #fff;
+  border-radius: 14px; padding: 4px 14px;
+}
+.kl-key .cl { color: var(--yellow); }
+.kl-card.zingat { flex-wrap: wrap; justify-content: center; }
+.kl-card.zingat .kl-emoji { font-size: 3rem; }
+.kl-sentence { flex: 1 1 60%; margin: 0; font-size: 1.6rem; line-height: 1.5; }
+.kl-sentence .word { letter-spacing: 0.02em; }
+.kl-card.zingat .kl-listen { min-height: 48px; font-size: 1rem; }
+.gap {
+  display: inline-block; min-width: 2.6em; border-bottom: 3px solid var(--cluster);
+  text-align: center; color: var(--cluster); font-weight: 700;
+}
+.gap.filled { border-bottom-color: transparent; color: inherit; }
+.slot { min-width: 0; }
+.slots.many .slot { height: 72px; }
+.slots.many .tile { font-size: 1.8rem; padding: 0; min-width: 0; }
+.slot.part2 { margin-left: 10px; }
+.kl-key { white-space: nowrap; font-size: 1.6rem; }
+.kl-listen { white-space: nowrap; }
+.kl-card.sleutel .kl-listen { font-size: 1rem; padding: 8px 12px; min-height: 52px; }
+.tiles.many { gap: 8px; }
+.tiles.many .tile, .tiles.many .tile-space { min-width: 58px; height: 64px; font-size: 2rem; padding: 0 6px; }
+.tiles.many .tile.cluster, .tiles.many .tile-space.cluster { min-width: 72px; }
+.kl-card.zingat { padding: 10px 12px; gap: 6px 10px; }
+.kl-card.zingat .kl-emoji { font-size: 2.4rem; }
+.kl-card.zingat .kl-sentence { font-size: 1.4rem; line-height: 1.4; }
+.kl-card.zingat .kl-listen { min-height: 40px; padding: 4px 14px; }
+#screen-klankenlab .wf-bliep-row { min-height: 84px; }

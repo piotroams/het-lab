@@ -1,16 +1,27 @@
 // Machine 2: Klankenlab.
-// Hij hoort een woord en bouwt het met lettertegels. Klankclusters zijn één tegel.
-import { availableWords, knownUnits } from './words.js';
+// Hij bouwt een woord met lettertegels. Klankclusters zijn één tegel.
+// Soorten oefening (komen erbij met het niveau):
+//   bouw    – hij hoort het woord en ziet het plaatje            (niveau 1+;
+//             op niveau 4 eerst alleen het plaatje, langere woorden)
+//   sleutel – plaatje + de klank die erin zit (zoals in zijn boek) (niveau 2+)
+//   zingat  – een zin met een gat: bouw het woord dat erin past    (niveau 3+)
+import { availableWords, knownUnits, wordInfo } from './words.js';
+import { availableGaps } from './zinnen.js';
+import { pickMode } from './levels.js';
+import { wordHTML } from './clusters.js';
 import { splitUnits, isCluster } from './clusters.js';
 import { showBliep } from './bliep.js';
 import { speak, say, stopSpeaking } from './speech.js';
 import { rand, shuffle, pickRound } from './rounds.js';
 import { SAY } from './talk.js';
 import { PRAISE, sparks, renderRoundEnd, timerGroup, tell } from './ui.js';
-import { getState, addEnergy, recordWord, getLastRound, setLastRound } from './storage.js';
+import {
+  getState, addEnergy, recordWord, getLastRound, setLastRound, machineLevel, recordRound,
+} from './storage.js';
 
 const ROUND_SIZE = 6;
-const EXTRA_TILES = 2;
+export const MODES = { bouw: 1, sleutel: 2, zingat: 3 };
+const TITLE = { bouw: 'Klankenlab', sleutel: 'Sleutelklank', zingat: 'Zin met een gat' };
 
 // Letters en klanken die kinderen vaak verwisselen.
 const LOOKALIKE = {
@@ -25,7 +36,7 @@ const LOOKALIKE = {
 
 // Twee extra tegels die op de klanken van het woord lijken.
 // Alleen letters die hij al kent, en niet een klank die al in het woord zit.
-export function extraTiles(units, known = knownUnits()) {
+export function extraTiles(units, known = knownUnits(), EXTRA_TILES = 2) {
   const inWord = new Set(units.map(u => u.toLowerCase()));
   const ok = u => known.includes(u) && !inWord.has(u);
   const picked = [];
@@ -43,25 +54,49 @@ export function extraTiles(units, known = knownUnits()) {
 }
 
 export function startKlankenlab(root, { onExit }) {
-  const pool = availableWords(undefined, { maxLevel: 1 });
   const state = getState();
+  const level = machineLevel('klankenlab');
+  const mode = pickMode('klankenlab', MODES, level);
   const timers = timerGroup();
   const later = timers.later;
+  const extras = level >= 3 ? 3 : 2;
+  const listenFirst = mode === 'bouw' && level < 4; // anders eerst zelf proberen
 
-  const round = pickRound(pool, state.words, getLastRound('klankenlab'), ROUND_SIZE);
+  // Woorden van zijn niveau en één lager (als dat er genoeg zijn).
+  const near = list => {
+    const close = list.filter(w => w.level >= level - 1);
+    return close.length >= ROUND_SIZE ? close : list;
+  };
+  let round, gaps = null;
+  const last = getLastRound('klankenlab');
+  if (mode === 'zingat') {
+    const all = availableGaps(level);
+    const fresh = all.filter(g => !last.includes(g.word));
+    gaps = shuffle(fresh.length >= 5 ? fresh : all)
+      .slice(0, 5);
+    round = gaps.map(g => wordInfo(g.word));
+  } else {
+    let pool = availableWords(undefined, { maxLevel: level });
+    if (mode === 'sleutel') pool = pool.filter(w => w.sounds.length);
+    round = pickRound(near(pool), state.words, last, ROUND_SIZE);
+  }
   setLastRound('klankenlab', round.map(w => w.word));
+  let firstTries = 0;
   let index = 0;
   let roundEnergy = 0;
 
   root.innerHTML = `
     <header class="topbar">
       <button class="back-btn" id="kl-back">← Lab</button>
+      <span class="mode-chip">${TITLE[mode]}</span>
       <span class="energy-chip"><span class="bolt">⚡</span><span id="kl-energy">0</span></span>
     </header>
     <div class="wf-progress" id="kl-progress"></div>
-    <div class="kl-card" id="kl-card">
+    <div class="kl-card ${mode}" id="kl-card">
       <span class="kl-emoji" id="kl-emoji"></span>
-      <button class="btn secondary kl-listen" id="kl-listen">🔊 Nog eens</button>
+      <span class="kl-key" id="kl-key" hidden></span>
+      <p class="kl-sentence" id="kl-sentence" hidden></p>
+      <button class="btn secondary kl-listen" id="kl-listen">🔊 ${listenFirst ? 'Nog eens' : 'Hoor het'}</button>
     </div>
     <div class="slots" id="kl-slots"></div>
     <div class="wf-bliep-row">
@@ -100,7 +135,7 @@ export function startKlankenlab(root, { onExit }) {
     target = round[index];
     units = splitUnits(target.word);
     // Elke tegel heeft een eigen id, ook als dezelfde letter twee keer voorkomt.
-    tiles = shuffle([...units, ...extraTiles(units)]).map((unit, id) => ({ id, unit }));
+    tiles = shuffle([...units, ...extraTiles(units, undefined, extras)]).map((unit, id) => ({ id, unit }));
     slots = units.map(() => null); // per vakje: id van de tegel, of null
     checks = 0;
     hintOn = false;
@@ -109,14 +144,35 @@ export function startKlankenlab(root, { onExit }) {
 
     drawProgress();
     $('#kl-emoji').textContent = target.emoji;
-    if (index === 0) tell(message, SAY.klIntro);
-    else tell(message, SAY.klListen);
+    slotsEl.classList.toggle('many', units.length >= 6);
+    tilesEl.classList.toggle('many', tiles.length > 8);
+    if (mode === 'sleutel') {
+      const key = shuffle(target.sounds)[0];
+      $('#kl-key').hidden = false;
+      $('#kl-key').innerHTML = `🔑 <span class="cl">${key}</span>`;
+    }
+    if (mode === 'zingat') drawSentence(false);
+    const intro = { bouw: listenFirst ? SAY.klIntro : SAY.klLookIntro, sleutel: SAY.klKeyIntro, zingat: SAY.klGapIntro }[mode];
+    if (index === 0) tell(message, intro);
+    else if (listenFirst) tell(message, SAY.klListen);
+    else message.textContent = mode === 'zingat' ? 'Welk woord past in de zin?' : 'Kijk naar het plaatje.';
     bliep('blij');
     draw();
-    say(target.word);
+    if (listenFirst) say(target.word);
   }
 
-  $('#kl-listen').addEventListener('click', () => speak(target.word));
+  // Zin met een gat (of, als het woord af is, de hele zin).
+  function drawSentence(filled) {
+    const g = gaps[index];
+    const el = $('#kl-sentence');
+    el.hidden = false;
+    el.innerHTML = g.text.split(/(\[\w+\])/).map(part => {
+      if (!part.startsWith('[')) return part.split(/(\s+)/).map(t => (/[a-z]/.test(t) ? wordHTML(t.replace(/[.!?]/g, '')) + t.replace(/[^.!?]/g, '') : t)).join('');
+      return filled ? `<span class="gap filled">${wordHTML(g.word)}</span>` : '<span class="gap">?</span>';
+    }).join('');
+  }
+
+  $('#kl-listen').addEventListener('click', () => speak(mode === 'zingat' ? gaps[index].full : target.word));
 
   function tileHTML(t, where) {
     const cls = ['tile', isCluster(t.unit) ? 'cluster' : '', where === 'slot' ? 'placed' : ''];
@@ -130,11 +186,14 @@ export function startKlankenlab(root, { onExit }) {
   }
 
   function draw() {
+    // Samengesteld woord: een klein gaatje tussen de twee delen (kerst | boom).
+    const join = target.compound ? splitUnits(target.parts[0]).length : -1;
     slotsEl.innerHTML = units.map((u, i) => {
       const t = slots[i] === null ? null : tiles[slots[i]];
-      if (t) return `<div class="slot filled" data-slot="${i}">${tileHTML(t, 'slot')}</div>`;
+      const part = i === join ? ' part2' : '';
+      if (t) return `<div class="slot filled${part}" data-slot="${i}">${tileHTML(t, 'slot')}</div>`;
       const ghost = hintOn ? `<span class="ghost">${u}</span>` : '';
-      return `<div class="slot" data-slot="${i}">${ghost}</div>`;
+      return `<div class="slot${part}" data-slot="${i}">${ghost}</div>`;
     }).join('');
 
     const inSlots = new Set(slots.filter(s => s !== null));
@@ -195,7 +254,8 @@ export function startKlankenlab(root, { onExit }) {
   function success() {
     slotsEl.classList.add('done');
     sparks(card, later);
-    speak(target.word);
+    if (mode === 'zingat') { drawSentence(true); speak(gaps[index].full); } else speak(target.word);
+    if (checks === 0) firstTries += 1;
 
     addEnergy(1, 'klankenlab');
     roundEnergy += 1;
@@ -216,10 +276,11 @@ export function startKlankenlab(root, { onExit }) {
       index += 1;
       if (index < round.length) startWord();
       else endRound();
-    }, 1800);
+    }, mode === 'zingat' ? 2600 : 1800);
   }
 
   function endRound() {
+    recordRound('klankenlab', firstTries, round.length);
     renderRoundEnd(root, {
       energy: roundEnergy,
       onAgain: () => startKlankenlab(root, { onExit }),

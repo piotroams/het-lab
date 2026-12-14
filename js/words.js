@@ -105,7 +105,8 @@ const BANK = {
     hut kok reus pop wip loep lees
     hel kaal kraan sap
     hoek bloed baan stal pijn lijn mis grap zoen trap stap kap rond band kant
-    keer veer meer leer buis boer`,
+    keer veer meer leer buis boer
+    los tuin wei traag trekt tikt boe mam pap was`,
 };
 
 // Woorden met meer klinkers die toch mogen: geen spellingregel die hij nog niet kent.
