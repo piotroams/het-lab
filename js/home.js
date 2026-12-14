@@ -36,17 +36,18 @@ export function renderHome(root, { onOpen, message, parentNote = '' }) {
 
   const bliepEl = root.querySelector('#home-bliep');
   const bubble = root.querySelector('#home-bubble');
-  const talk = (text, mood = 'blij', anim = 'jump') => {
+  const talk = (text, mood = 'blij', anim = 'jump', spoken = text) => {
     bubble.textContent = text;
+    bubble.parentElement.classList.toggle('long', text.length > 75);
     showBliep(bliepEl, { mood, charge: dayCharge() }, anim);
-    speak(text);
+    speak(spoken);
   };
   talk(message);
 
-  // Bliep aantikken: hij zegt of doet iets.
+  // Bliep aantikken: om en om een grapje en een leestip.
   bliepEl.addEventListener('click', () => {
     const t = tapLine();
-    talk(t.text, 'juicht', t.anim);
+    talk(t.text, t.mood || 'juicht', t.anim, t.say || t.text);
   });
 
   root.querySelectorAll('.machine').forEach(btn => {
