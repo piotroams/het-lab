@@ -30,6 +30,8 @@ function fresh() {
     lastRounds: {},     // per machine: woorden uit de vorige ronde
     levelDrop: {},      // per machine: hoeveel niveaus lager (vangnet)
     lastModes: {},      // per machine: soort oefening van de laatste rondes
+    session: null,      // de missie van vandaag: { date, order, done, energy, scores, bonus }
+    timeLog: {},        // per datum: hoeveel ms er echt geoefend is
   };
 }
 
@@ -257,6 +259,7 @@ export function machineLevel(machine) {
 
 export function recordRound(machine, good, total) {
   if (!total) return;
+  state.lastScore = { machine, ratio: good / total };
   state.levelDrop ||= {};
   const drop = state.levelDrop[machine] || 0;
   const ratio = good / total;
@@ -273,4 +276,38 @@ export function setLastMode(machine, mode) {
   state.lastModes ||= {};
   state.lastModes[machine] = [mode, ...getLastModes(machine)].slice(0, 3);
   save();
+}
+
+// Hoe ging de laatste ronde? (Voor de bonusronde: de machine die het best ging.)
+export function lastScore() {
+  return state.lastScore || null;
+}
+
+// ---------- De missie van vandaag (sessie) ----------
+// Geldt alleen voor vandaag; morgen begint er een nieuwe.
+export function getSession() {
+  const s = state.session;
+  return s && s.date === today() ? s : null;
+}
+export function saveSession(s) {
+  state.session = s;
+  save();
+}
+
+// ---------- Oefentijd ----------
+export function addTime(ms) {
+  rollDay();
+  state.timeLog ||= {};
+  const d = state.day.date;
+  state.timeLog[d] = (state.timeLog[d] || 0) + ms;
+  const keys = Object.keys(state.timeLog).sort();
+  for (const k of keys.slice(0, Math.max(0, keys.length - 90))) delete state.timeLog[k];
+  save();
+}
+export function timeToday() {
+  return state.timeLog?.[today()] || 0;
+}
+export function energyToday() {
+  rollDay();
+  return state.day.energy;
 }
