@@ -43,7 +43,7 @@ export function extraTiles(units, known = knownUnits()) {
 }
 
 export function startKlankenlab(root, { onExit }) {
-  const pool = availableWords();
+  const pool = availableWords(undefined, { maxLevel: 1 });
   const state = getState();
   const timers = timerGroup();
   const later = timers.later;

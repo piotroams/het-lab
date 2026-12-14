@@ -47,7 +47,7 @@ export function startTurbolijst(root, { onExit }) {
           return `
           <button class="tl-list" data-id="${l.id}">
             <span class="name">${l.name}</span>
-            <span class="label">${l.label}</span>
+            <span class="label">${l.words.length} ${l.words[0].includes(" ") ? "zinnen" : "woorden"}</span>
             <span class="record">${best === null ? 'nog geen record' : `🏆 ${seconds(best)} sec`}</span>
           </button>`;
         }).join('')}

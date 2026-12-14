@@ -1,5 +1,12 @@
 // De woordenbank van Het Lab. Alle woorden staan in dit ene bestand.
 // Opgezet voor heel groep 3 (Veilig Leren Lezen, Kim-versie).
+//
+// Elk woord krijgt automatisch:
+//   kern   – vanaf welke kern hij het kan lezen (uit de letters, zie KERN_UNITS)
+//   sounds – de klankclusters erin (aa, ui, ...)
+//   level  – hoe moeilijk: 1 = kort (vis, muis), 2 = 4 klanken (fiets, slak),
+//            3 = 5+ klanken (plant, strik), 4 = samengesteld (zee+hond)
+// Zo kunnen de tags nooit verkeerd zijn.
 import { splitUnits } from './clusters.js';
 
 // In welke kern zit hij nu op school? De machines gebruiken alleen
@@ -26,159 +33,83 @@ export const KERN_UNITS = {
   // kern 12: geen nieuwe letters, langere woorden en zinnen.
 };
 
-// Starterset: minstens 5 woorden per kern voor kern 1–6.
-// word = het woord, emoji = het plaatje, kern = vanaf welke kern,
-// sounds = de klankclusters in het woord.
-export const WORDS = [
-  // kern 1 (met start)
-  { word: 'vis',   emoji: '🐟', kern: 1, sounds: [] },
-  { word: 'kaas',  emoji: '🧀', kern: 1, sounds: ['aa'] },
-  { word: 'raam',  emoji: '🪟', kern: 1, sounds: ['aa'] },
-  { word: 'aap',   emoji: '🐒', kern: 1, sounds: ['aa'] },
-  { word: 'kip',   emoji: '🐔', kern: 1, sounds: [] },
-  // kern 2
-  { word: 'maan',  emoji: '🌙', kern: 2, sounds: ['aa'] },
-  { word: 'taart', emoji: '🎂', kern: 2, sounds: ['aa'] },
-  { word: 'roos',  emoji: '🌹', kern: 2, sounds: ['oo'] },
-  { word: 'oor',   emoji: '👂', kern: 2, sounds: ['oo'] },
-  { word: 'peer',  emoji: '🍐', kern: 2, sounds: ['ee'] },
-  { word: 'pet',   emoji: '🧢', kern: 2, sounds: [] },
-  { word: 'pen',   emoji: '🖊️', kern: 2, sounds: [] },
-  { word: 'boot',  emoji: '⛵', kern: 2, sounds: ['oo'] },
-  { word: 'boom',  emoji: '🌳', kern: 2, sounds: ['oo'] },
-  // kern 3
-  { word: 'koe',   emoji: '🐄', kern: 3, sounds: ['oe'] },
-  { word: 'bed',   emoji: '🛏️', kern: 3, sounds: [] },
-  { word: 'hoed',  emoji: '👒', kern: 3, sounds: ['oe'] },
-  { word: 'ijs',   emoji: '🍦', kern: 3, sounds: ['ij'] },
-  { word: 'zeep',  emoji: '🧼', kern: 3, sounds: ['ee'] },
-  // kern 4
-  { word: 'kat',   emoji: '🐱', kern: 4, sounds: [] },
-  { word: 'hond',  emoji: '🐶', kern: 4, sounds: [] },
-  { word: 'bus',   emoji: '🚌', kern: 4, sounds: [] },
-  { word: 'sok',   emoji: '🧦', kern: 4, sounds: [] },
-  { word: 'jas',   emoji: '🧥', kern: 4, sounds: [] },
-  // kern 5
-  { word: 'neus',  emoji: '👃', kern: 5, sounds: ['eu'] },
-  { word: 'deur',  emoji: '🚪', kern: 5, sounds: ['eu'] },
-  { word: 'vuur',  emoji: '🔥', kern: 5, sounds: ['uu'] },
-  { word: 'lamp',  emoji: '💡', kern: 5, sounds: [] },
-  { word: 'bel',   emoji: '🔔', kern: 5, sounds: [] },
-  // kern 6
-  { word: 'muis',  emoji: '🐭', kern: 6, sounds: ['ui'] },
-  { word: 'ei',    emoji: '🥚', kern: 6, sounds: ['ei'] },
-  { word: 'geit',  emoji: '🐐', kern: 6, sounds: ['ei'] },
-  { word: 'fiets', emoji: '🚲', kern: 6, sounds: ['ie'] },
-  { word: 'auto',  emoji: '🚗', kern: 6, sounds: ['au'] },
+// De woorden per groep. Schrijfwijze: woord + plaatje, of alleen het woord.
+// Een + in het woord: samengesteld woord (zee+hond), dat telt als niveau 4.
+// Bewust (nog) niet: woorden als tomaat en konijn (open lettergreep, komt
+// later op school) en woorden met ch, ng, nk, sch.
+// De groep (dier, eten, ...) gebruikt Woordflits voor 'wat hoort er niet bij?'.
+const BANK = {
+  dier: `
+    vis🐟 kip🐔 aap🐒 koe🐄 kat🐱 hond🐶 muis🐭 geit🐐 bij🐝 mier🐜 rat🐀 uil🦉
+    vos🦊 beer🐻 haan🐓 duif🕊️ eend🦆 tor🪲 mus🐦 os🐂
+    wolf🐺 zwaan🦢 slak🐌 spin🕷️ vlieg🪰 hert🦌 paard🐴 worm🪱 draak🐉
+    kreeft🦞 hamster🐹
+    zee+hond🦭 ijs+beer🐻‍❄️ wal+vis🐋 eek+hoorn🐿️
+    poes bok vlo`,
+  eten: `
+    kaas🧀 peer🍐 ei🥚 ijs🍦 soep🍲 koek🍪 ui🧅 noot🥜 sla🥬 thee🍵 sap🧃 vla🍮
+    taart🎂 brood🍞 melk🥛 druif🍇 friet🍟 snoep🍬 kers🍒 vlees🥩
+    worst🌭
+    thee+pot🫖 melk+fles🍼
+    jam room zout suiker`,
+  lijf: `
+    oor👂 neus👃 oog👁️ voet🦶 been🦵 duim👍 arm💪
+    hand✋ tand🦷 mond👄
+    buik teen kin heup haar lip nek rug`,
+  kleren: `
+    pet🧢 sok🧦 jas🧥 hoed👒 rok👗 das🧣 tas👜
+    broek👖 bril👓 laars👢 kroon👑 want🧤 helm⛑️
+    strik🎀
+    rug+zak🎒
+    jurk muts riem`,
+  ding: `
+    bed🛏️ deur🚪 raam🪟 bel🔔 doos📦 pen🖊️ zeep🧼 huis🏠 bal⚽ boek📖 mes🔪 pot🍯 bout🔩
+    lamp💡 klok🕰️ stoel🪑 vork🍴 kaars🕯️ tent⛺ trom🥁 vlag🚩 brief✉️ draad🧵 kaart🗺️
+    kwast🖌️ krant📰 zwaard🗡️
+    zeep+bel🫧 muis+val🪤 bloem+pot🪴 deur+bel🛎️ was+mand🧺 ijs+blok🧊
+    knop kast lijm doek hok kom vaas mand hek`,
+  vervoer: `
+    bus🚌 boot⛵ kar🛒 wiel🛞
+    fiets🚲 auto🚗 trein🚆 step🛴 tram🚋
+    vlieg+tuig✈️ brand+weer🚒`,
+  natuur: `
+    maan🌙 boom🌳 roos🌹 vuur🔥 zon☀️ zee🌊 bos🌲
+    ster⭐ wolk☁️ blad🍃 bloem🌸 berg⛰️ tulp🌷
+    plant🌱 struik🌿 strand🏖️
+    kerst+boom🎄 kamp+vuur🏕️ vuur+werk🎆 voet+stap👣
+    tak gras zand beuk`,
+  feest: `
+    feest🎉 spook👻
+    kerst+man🎅 speel+tuin🛝`,
+  kleur: `rood geel groen blauw wit zwart bruin paars grijs`,
+  getal: `twee drie vier vijf zes tien elf twaalf`,
+  naam: `bliep tim bas saar jet wim loes fien teun mees jip`,
+  // Kleine woorden en werkwoorden voor zinnen en de Turbo-lijst.
+  woord: `
+    ik is maar ver rem er en een nee ook in naar aan eet met
+    de het hij zij kijk mijn zit moe daar zijn hoe doe
+    wat nu ja op dat wij pak pakt zwemt zo warm dan
+    niet leuk hier loop kou wil lab blij zie ziet zien sloot rolt wie koud piep vol
+    goed gaan uit fijn mag nog weg heeft krijgt klein zegt thuis
+    jij je ze we haar hun ons die dit mij hem
+    bij van voor naast om door af mee toe al waar toen of dus heel wel weer net pas
+    dag top
+    ligt loopt rent vliegt slaapt kijkt leest maakt maak bouwt bouw vouwt vouw heb kan gaat ga
+    doet doen roept speelt valt helpt zoekt vindt haalt geeft staat sta huilt fietst plakt
+    knipt veegt wast bakt kookt roert giet zet legt trapt blaft piept kust poetst kamt
+    wijst neemt past smelt brandt werkt rijdt stopt landt vaart hijst bijt pikt voert lust
+    bel belt raakt hoort ruikt voelt
+    boos nat groot lief vies raar mal snel hoog laag leeg dik dun kort zwaar heet zoet zuur
+    stout sterk ziek
+    staart dorst storm
+    hut kok reus pop wip loep lees
+    hel kaal kraan sap
+    hoek bloed baan stal wijn pijn lijn mis grap zoen trap stap kap rond band kant
+    keer veer meer leer buis boer`,
+};
 
-  // ---- Leeswoorden zonder plaatje (voor Turbo-lijst en later Verhaaltjes) ----
-  // kern 1
-  { word: 'ik',    emoji: null, kern: 1, sounds: [] },
-  { word: 'is',    emoji: null, kern: 1, sounds: [] },
-  { word: 'maar',  emoji: null, kern: 1, sounds: ['aa'] },
-  { word: 'ver',   emoji: null, kern: 1, sounds: [] },
-  { word: 'rem',   emoji: null, kern: 1, sounds: [] },
-  // kern 2
-  { word: 'en',    emoji: null, kern: 2, sounds: [] },
-  { word: 'een',   emoji: null, kern: 2, sounds: ['ee'] },
-  { word: 'nee',   emoji: null, kern: 2, sounds: ['ee'] },
-  { word: 'ook',   emoji: null, kern: 2, sounds: ['oo'] },
-  { word: 'ster',  emoji: null, kern: 2, sounds: [] },
-  // kern 3
-  { word: 'de',    emoji: null, kern: 3, sounds: [] },
-  { word: 'het',   emoji: null, kern: 3, sounds: [] },
-  { word: 'hij',   emoji: null, kern: 3, sounds: ['ij'] },
-  { word: 'zij',   emoji: null, kern: 3, sounds: ['ij'] },
-  { word: 'kijk',  emoji: null, kern: 3, sounds: ['ij'] },
-  { word: 'mijn',  emoji: null, kern: 3, sounds: ['ij'] },
-  // kern 4
-  { word: 'wat',   emoji: null, kern: 4, sounds: [] },
-  { word: 'nu',    emoji: null, kern: 4, sounds: [] },
-  { word: 'ja',    emoji: null, kern: 4, sounds: [] },
-  { word: 'op',    emoji: null, kern: 4, sounds: [] },
-  { word: 'dat',   emoji: null, kern: 4, sounds: [] },
-  { word: 'wij',   emoji: null, kern: 4, sounds: ['ij'] },
-  // kern 5
-  { word: 'niet',  emoji: null, kern: 5, sounds: ['ie'] },
-  { word: 'leuk',  emoji: null, kern: 5, sounds: ['eu'] },
-  { word: 'hier',  emoji: null, kern: 5, sounds: ['ie'] },
-  { word: 'loop',  emoji: null, kern: 5, sounds: ['oo'] },
-  { word: 'kou',   emoji: null, kern: 5, sounds: ['ou'] },
-  // kern 6
-  { word: 'goed',  emoji: null, kern: 6, sounds: ['oe'] },
-  { word: 'gaan',  emoji: null, kern: 6, sounds: ['aa'] },
-  { word: 'uit',   emoji: null, kern: 6, sounds: ['ui'] },
-  { word: 'fijn',  emoji: null, kern: 6, sounds: ['ij'] },
-  { word: 'mag',   emoji: null, kern: 6, sounds: [] },
-  { word: 'nog',   emoji: null, kern: 6, sounds: [] },
-
-  // ---- Woorden uit de Verhaaltjes ----
-  // met plaatje
-  { word: 'doos',  emoji: '📦', kern: 3, sounds: ['oo'] },
-  { word: 'bal',   emoji: '⚽', kern: 5, sounds: [] },
-  { word: 'huis',  emoji: '🏠', kern: 6, sounds: ['ui'] },
-  // zonder plaatje
-  { word: 'er',    emoji: null, kern: 1, sounds: [] },
-  { word: 'in',    emoji: null, kern: 2, sounds: [] },
-  { word: 'naar',  emoji: null, kern: 2, sounds: ['aa'] },
-  { word: 'aan',   emoji: null, kern: 2, sounds: ['aa'] },
-  { word: 'eet',   emoji: null, kern: 2, sounds: ['ee'] },
-  { word: 'met',   emoji: null, kern: 2, sounds: [] },
-  { word: 'zit',   emoji: null, kern: 3, sounds: [] },
-  { word: 'moe',   emoji: null, kern: 3, sounds: ['oe'] },
-  { word: 'rood',  emoji: null, kern: 3, sounds: ['oo'] },
-  { word: 'daar',  emoji: null, kern: 3, sounds: ['aa'] },
-  { word: 'zijn',  emoji: null, kern: 3, sounds: ['ij'] },
-  { word: 'hoe',   emoji: null, kern: 3, sounds: ['oe'] },
-  { word: 'doe',   emoji: null, kern: 3, sounds: ['oe'] },
-  { word: 'pak',   emoji: null, kern: 4, sounds: [] },
-  { word: 'pakt',  emoji: null, kern: 4, sounds: [] },
-  { word: 'zwemt', emoji: null, kern: 4, sounds: [] },
-  { word: 'zo',    emoji: null, kern: 4, sounds: [] },
-  { word: 'warm',  emoji: null, kern: 4, sounds: [] },
-  { word: 'dan',   emoji: null, kern: 4, sounds: [] },
-  { word: 'bliep', emoji: null, kern: 5, sounds: ['ie'] },
-  { word: 'wil',   emoji: null, kern: 5, sounds: [] },
-  { word: 'lab',   emoji: null, kern: 5, sounds: [] },
-  { word: 'blij',  emoji: null, kern: 5, sounds: ['ij'] },
-  { word: 'zie',   emoji: null, kern: 5, sounds: ['ie'] },
-  { word: 'ziet',  emoji: null, kern: 5, sounds: ['ie'] },
-  { word: 'zien',  emoji: null, kern: 5, sounds: ['ie'] },
-  { word: 'sloot', emoji: null, kern: 5, sounds: ['oo'] },
-  { word: 'rolt',  emoji: null, kern: 5, sounds: [] },
-  { word: 'wie',   emoji: null, kern: 5, sounds: ['ie'] },
-  { word: 'koud',  emoji: null, kern: 5, sounds: ['ou'] },
-  { word: 'piep',  emoji: null, kern: 5, sounds: ['ie'] },
-  { word: 'vol',   emoji: null, kern: 5, sounds: [] },
-  { word: 'weg',   emoji: null, kern: 6, sounds: [] },
-  { word: 'heeft', emoji: null, kern: 6, sounds: ['ee'] },
-  { word: 'krijgt', emoji: null, kern: 6, sounds: ['ij'] },
-  { word: 'klein', emoji: null, kern: 6, sounds: ['ei'] },
-  { word: 'zegt',  emoji: null, kern: 6, sounds: [] },
-  { word: 'thuis', emoji: null, kern: 6, sounds: ['ui'] },
-];
-
-// Turbo-lijst: vaste lijsten van 10 woorden, zodat records eerlijk te vergelijken zijn.
-// kern = de hoogste kern in de lijst; de lijst verschijnt zodra hij zover is.
-export const TURBO_LISTS = [
-  { id: 'lijst1', name: 'Lijst 1', label: 'kern 1–2', kern: 2,
-    words: ['ik', 'is', 'vis', 'maar', 'rem', 'en', 'een', 'ook', 'roos', 'maan'] },
-  { id: 'lijst2', name: 'Lijst 2', label: 'kern 3–4', kern: 4,
-    words: ['de', 'hij', 'zij', 'kijk', 'mijn', 'wat', 'nu', 'op', 'kat', 'hond'] },
-  { id: 'lijst3', name: 'Lijst 3', label: 'kern 5–6', kern: 6,
-    words: ['niet', 'leuk', 'hier', 'kou', 'goed', 'uit', 'fijn', 'muis', 'geit', 'deur'] },
-  { id: 'lijst4', name: 'Lijst 4', label: 'alles door elkaar', kern: 6,
-    words: ['ik', 'een', 'de', 'ja', 'niet', 'goed', 'boom', 'jas', 'neus', 'ei'] },
-];
-
-export function availableTurboLists(kern = CURRENT_KERN) {
-  return TURBO_LISTS.filter(l => l.kern <= kern);
-}
-
-// Woorden die hij nu mag krijgen. Standaard alleen woorden met een plaatje.
-export function availableWords(kern = CURRENT_KERN, { needsPicture = true } = {}) {
-  return WORDS.filter(w => w.kern <= kern && (!needsPicture || w.emoji));
-}
+// Woorden met meer klinkers die toch mogen: geen spellingregel die hij nog niet kent.
+const MULTI_OK = new Set(['auto', 'hamster', 'suiker']);
 
 // In welke kern elke letter/klank nieuw is: { i: 1, ..., ui: 6 }.
 function unitKernMap() {
@@ -188,38 +119,118 @@ function unitKernMap() {
   }
   return map;
 }
+const UNIT_KERN = unitKernMap();
+const VOWELS = /^(a|e|i|o|u|aa|ee|oo|uu|ie|oe|eu|ui|au|ou|ei|ij|eeuw|ieuw|aai|ooi|oei)$/;
+export const isVowelUnit = u => VOWELS.test(u);
+
+function makeWord(raw, group) {
+  const m = raw.match(/^([a-zë+]+)(.*)$/);
+  const parts = m[1].split('+');
+  const word = parts.join('');
+  const units = splitUnits(word);
+  const kern = Math.max(...units.map(u => UNIT_KERN[u] ?? 99));
+  const compound = parts.length > 1;
+  const level = compound ? 4 : units.length <= 3 ? 1 : units.length === 4 ? 2 : 3;
+  return {
+    word,
+    emoji: m[2] || null,
+    group: ['woord', 'naam'].includes(group) ? null : group,
+    name: group === 'naam',
+    kern,
+    sounds: units.filter(u => u.length > 1),
+    level,
+    compound,
+    parts,
+  };
+}
+
+export const WORDS = [];
+const seen = new Set();
+for (const [group, text] of Object.entries(BANK)) {
+  for (const raw of text.trim().split(/\s+/)) {
+    const w = makeWord(raw, group);
+    if (seen.has(w.word)) continue; // dubbel? de eerste (met groep) telt
+    seen.add(w.word);
+    WORDS.push(w);
+  }
+}
+const BY_WORD = new Map(WORDS.map(w => [w.word, w]));
+export const wordInfo = word => BY_WORD.get(word.toLowerCase());
+
+// Turbo-lijst: vaste lijsten, zodat records eerlijk te vergelijken zijn.
+// level = vanaf welk machine-niveau de lijst verschijnt.
+// Een item met een spatie is een zinnetje (in de zinnen-lijst).
+export const TURBO_LISTS = [
+  { id: 'lijst1', name: 'Lijst 1', level: 1,
+    words: ['ik', 'is', 'vis', 'maar', 'rem', 'en', 'een', 'ook', 'roos', 'maan'] },
+  { id: 'lijst2', name: 'Lijst 2', level: 1,
+    words: ['de', 'hij', 'zij', 'kijk', 'mijn', 'wat', 'nu', 'op', 'kat', 'hond'] },
+  { id: 'lijst3', name: 'Lijst 3', level: 1,
+    words: ['niet', 'leuk', 'hier', 'kou', 'goed', 'uit', 'fijn', 'muis', 'geit', 'deur'] },
+  { id: 'lijst4', name: 'Lijst 4', level: 1,
+    words: ['ik', 'een', 'de', 'ja', 'niet', 'goed', 'boom', 'jas', 'neus', 'ei'] },
+  // niveau 2: vier klanken, twee medeklinkers naast elkaar
+  { id: 'lijst5', name: 'Lijst 5', level: 2,
+    words: ['fiets', 'slak', 'bloem', 'trein', 'kaars', 'brood', 'wolk', 'tand', 'zwaan', 'klok', 'friet', 'stoel'] },
+  { id: 'lijst6', name: 'Lijst 6', level: 2,
+    words: ['hand', 'melk', 'broek', 'druif', 'paard', 'spin', 'tent', 'ster', 'bril', 'vlag', 'trom', 'blad'] },
+  { id: 'lijst7', name: 'Lijst 7', level: 2,
+    words: ['loopt', 'zoekt', 'pakt', 'helpt', 'rent', 'staat', 'geeft', 'leest', 'wolf', 'berg', 'snoep', 'kroon'] },
+  // niveau 3: vijf of meer klanken
+  { id: 'lijst8', name: 'Lijst 8', level: 3,
+    words: ['plant', 'strik', 'krant', 'worst', 'kwast', 'strand', 'zwaard', 'kreeft', 'struik', 'staart', 'storm', 'dorst', 'zwart', 'twaalf', 'sterk'] },
+  { id: 'lijst9', name: 'Lijst 9', level: 3,
+    words: ['vliegt', 'slaapt', 'speelt', 'bouwt', 'fietst', 'brandt', 'poetst', 'knipt', 'plakt', 'blaft', 'trapt', 'werkt', 'kijkt', 'maakt', 'roept'] },
+  { id: 'lijst10', name: 'Lijst 10', level: 3,
+    words: ['plant', 'kwast', 'staat', 'groen', 'blauw', 'trein', 'zwaan', 'struik', 'vliegt', 'grijs', 'paars', 'bloem', 'krant', 'sterk', 'stoel'] },
+  // niveau 4: samengestelde woorden, en een lijst met zinnetjes
+  { id: 'lijst11', name: 'Lijst 11', level: 4,
+    words: ['zeehond', 'ijsbeer', 'walvis', 'vliegtuig', 'kerstboom', 'zeepbel', 'rugzak', 'muisval', 'bloempot', 'deurbel', 'wasmand', 'ijsblok', 'kampvuur', 'theepot', 'speeltuin'] },
+  { id: 'lijst12', name: 'Lijst 12', level: 4,
+    words: ['brandweer', 'vuurwerk', 'kerstman', 'voetstap', 'melkfles', 'eekhoorn', 'hamster', 'zeehond', 'strand', 'kreeft', 'vliegtuig', 'struik', 'deurbel', 'twaalf', 'speeltuin'] },
+  { id: 'zinnen1', name: 'Zinnen', level: 4,
+    words: ['de kat zit op het bed.', 'wim eet een koek.', 'het vuur is heet.', 'de zeehond zwemt in de zee.', 'saar bouwt een hut.', 'bliep wil een ijs.'] },
+];
+
+export function availableTurboLists(level = 1, kern = CURRENT_KERN) {
+  return TURBO_LISTS.filter(l => l.level <= level && l.words.every(x => itemKern(x) <= kern));
+}
+
+function itemKern(text) {
+  return Math.max(...text.split(/[^a-zë]+/).filter(Boolean).map(t => wordInfo(t)?.kern ?? 99));
+}
+
+// Woorden die hij nu mag krijgen. Standaard alleen woorden met een plaatje.
+// maxLevel: alleen woorden tot dit niveau.
+export function availableWords(kern = CURRENT_KERN, { needsPicture = true, maxLevel = 4 } = {}) {
+  return WORDS.filter(w => w.kern <= kern && (!needsPicture || w.emoji) && w.level <= maxLevel && !w.name);
+}
 
 // Alle letters en klanken die hij kent tot en met een kern.
 export function knownUnits(kern = CURRENT_KERN) {
-  return Object.entries(unitKernMap()).filter(([, k]) => k <= kern).map(([u]) => u);
+  return Object.entries(UNIT_KERN).filter(([, k]) => k <= kern).map(([u]) => u);
 }
 
-// Controle voor de ontwikkelaar: klopt elke kern- en klanktag met de tabel?
-// Draai in de browserconsole: (await import('./js/words.js')).checkWordBank()
+// Controle voor de ontwikkelaar: draai in de browserconsole of met node:
+// (await import('./js/words.js')).checkWordBank()
 export function checkWordBank() {
-  const unitKern = unitKernMap();
   const problems = [];
+  const emojis = new Map();
   for (const w of WORDS) {
-    const units = splitUnits(w.word);
-    const needed = Math.max(...units.map(u => unitKern[u] ?? 99));
-    if (needed !== w.kern) problems.push(`${w.word}: tag kern ${w.kern}, letters zeggen kern ${needed}`);
-    const clusters = units.filter(u => u.length > 1).sort().join(',');
-    if (clusters !== [...w.sounds].sort().join(',')) {
-      problems.push(`${w.word}: sounds [${w.sounds}] maar clusters [${clusters}]`);
+    if (w.emoji) {
+      if (emojis.has(w.emoji)) problems.push(`${w.word}: zelfde plaatje als ${emojis.get(w.emoji)}`);
+      emojis.set(w.emoji, w.word);
     }
-  }
-  const seen = new Set();
-  for (const w of WORDS) {
-    if (seen.has(w.word)) problems.push(`${w.word}: staat er dubbel in`);
-    seen.add(w.word);
+    const vowels = splitUnits(w.word).filter(isVowelUnit).length;
+    if (!w.compound && vowels > 1 && !MULTI_OK.has(w.word)) problems.push(`${w.word}: meer lettergrepen`);
+    if (w.kern > 11) problems.push(`${w.word}: onbekende letters`);
   }
   for (const list of TURBO_LISTS) {
-    if (list.words.length !== 10) problems.push(`${list.id}: ${list.words.length} woorden in plaats van 10`);
-    for (const word of list.words) {
-      const w = WORDS.find(x => x.word === word);
-      if (!w) problems.push(`${list.id}: '${word}' staat niet in de woordenbank`);
-      else if (w.kern > list.kern) problems.push(`${list.id}: '${word}' is kern ${w.kern}, lijst is kern ${list.kern}`);
+    for (const item of list.words) {
+      for (const t of item.split(/[^a-zë]+/).filter(Boolean)) {
+        if (!wordInfo(t)) problems.push(`${list.id}: '${t}' staat niet in de woordenbank`);
+      }
     }
   }
-  return problems.length ? problems : 'Woordenbank klopt.';
+  return problems.length ? problems : `Woordenbank klopt (${WORDS.length} woorden, ${emojis.size} met plaatje).`;
 }

@@ -42,7 +42,7 @@ function pickDistractors(target, pool) {
 // ---------- De machine ----------
 
 export function startWoordflits(root, { onExit }) {
-  const pool = availableWords();
+  const pool = availableWords(undefined, { maxLevel: 1 });
   const state = getState();
   let flashMs = state.flashMs || 1500;
   let streak = 0;
