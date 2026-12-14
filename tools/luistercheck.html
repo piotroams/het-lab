@@ -33,6 +33,7 @@ Klaar? Tik op <b>Lijst maken</b> en stuur die lijst naar Claude. Je vinkjes blij
   <button id="all-words">▶ Alle woorden achter elkaar</button>
   <button id="stop">■ Stop</button>
   <button id="make-report">Lijst maken</button>
+  <label class="only-new"><input type="checkbox" id="only-new"> Alleen nieuw</label>
   <input id="name-search" type="search" placeholder="Zoek een naam…" aria-label="Zoek een naam">
 </div>
 <pre id="report"></pre>
@@ -49,7 +50,8 @@ const [lines, manifest] = await Promise.all([
 const src = key => `../audio/${manifest.lines[key]}.m4a`;
 const nameSrc = n => `../audio/${manifest.names[n.toLowerCase()]}.m4a`;
 
-const words = [], numbers = [], sentences = [];
+const allWords = [], allNumbers = [], allSentences = [];
+const words = allWords, numbers = allNumbers, sentences = allSentences;
 for (const l of lines.lines) {
   if (!manifest.lines[l.key]) continue;
   if (/^\d+$/.test(l.key)) numbers.push(l);
@@ -67,9 +69,16 @@ const item = (id, text, file, wide) => `
     <label><input type="checkbox" ${bad.has(id) ? 'checked' : ''}> raar</label>
   </div>`;
 
+// Nieuw = erbij gekomen op de laatste datum dat er iets bij kwam.
+const newest = lines.lines.map(l => l.since || '').filter(d => d !== 'eerder').sort().at(-1);
+const isNew = l => newest && l.since === newest;
+
 function render(filter = '') {
   const f = filter.trim().toLowerCase();
-  const names = lines.names.filter(n => manifest.names[n.toLowerCase()] && (!f || n.toLowerCase().includes(f)));
+  const onlyNew = document.getElementById('only-new').checked;
+  const keep = list => (onlyNew ? list.filter(isNew) : list);
+  const [words, sentences, numbers] = [allWords, allSentences, allNumbers].map(keep);
+  const names = onlyNew ? [] : lines.names.filter(n => manifest.names[n.toLowerCase()] && (!f || n.toLowerCase().includes(f)));
   document.getElementById('out').innerHTML = `
     <h2>Woorden (${words.length})</h2>
     <div class="grid">${words.map(l => item(l.key, l.text, src(l.key))).join('')}</div>
@@ -82,6 +91,7 @@ function render(filter = '') {
 }
 render();
 document.getElementById('name-search').addEventListener('input', e => render(e.target.value));
+document.getElementById('only-new').addEventListener('change', () => render(document.getElementById('name-search').value));
 
 const audio = new Audio();
 let current = null, queue = [];
