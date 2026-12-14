@@ -104,7 +104,7 @@ const BANK = {
     staart dorst storm
     hut kok reus pop wip loep lees
     hel kaal kraan sap
-    hoek bloed baan stal wijn pijn lijn mis grap zoen trap stap kap rond band kant
+    hoek bloed baan stal pijn lijn mis grap zoen trap stap kap rond band kant
     keer veer meer leer buis boer`,
 };
 

@@ -450,3 +450,25 @@ button {
 /* Niveau: sterretjes op de oefenmachines. */
 .machine { position: relative; }
 .machine .stars { position: absolute; top: 6px; left: 8px; font-size: 0.75rem; letter-spacing: -2px; line-height: 1; }
+
+/* Soort oefening bovenaan. */
+.topbar .mode-chip {
+  flex: 1; min-width: 0; text-align: center; font-weight: 700; font-size: 0.9rem;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 6px;
+}
+/* Vier keuzes: 2 x 2. */
+.choices.four, .choices.words { grid-template-columns: repeat(2, 1fr); }
+.choices.four .choice { aspect-ratio: auto; height: 104px; }
+.choices.duo .choice { font-size: clamp(2.2rem, 10vw, 3.4rem); letter-spacing: 4px; }
+/* Woorden als keuzes (wie hoort er niet bij / rijm). */
+.choice.word-choice {
+  aspect-ratio: auto; min-height: 96px; flex-direction: column; gap: 2px;
+  background: var(--card); color: var(--ink); box-shadow: 0 6px 0 #9aa9c0;
+}
+.choice.word-choice .word { font-size: clamp(1.8rem, 9vw, 2.6rem); }
+.choice.word-choice .pic { font-size: 1.6rem; line-height: 1; margin-top: 8px; visibility: hidden; }
+.choices.reveal .word-choice .pic { visibility: visible; }
+.choice.word-choice.right { background: var(--teal); box-shadow: 0 6px 0 #2f8f88; }
+.wf-stage .big-q { font-size: 1.5rem; color: var(--ink); font-weight: 700; }
+.wf-stage .phrase { display: flex; gap: 0.35em; flex-wrap: wrap; justify-content: center; }
+.wf-stage .phrase .word { font-size: clamp(2.4rem, 11vw, 4rem); }
