@@ -8,9 +8,9 @@ import { SAY, TURBO } from './talk.js';
 import { missionCharge } from './missions.js';
 import { missionMoment, growMeters } from './mission-ui.js';
 import { shuffle } from './rounds.js';
-import { sparks, timerGroup } from './ui.js';
+import { sparks, timerGroup, sessionEnd } from './ui.js';
 import {
-  addEnergy, getTurboBest, recordTurbo, recordReadTimes, missionLevel,
+  addEnergy, getTurboBest, recordTurbo, recordReadTimes, missionLevel, turboPlays,
 } from './storage.js';
 
 // Een zinnetje als losse woorden (met klankclusters gekleurd).
@@ -23,7 +23,7 @@ const ENERGY_RECORD = 2;
 
 export const seconds = ms => Math.max(1, Math.round(ms / 1000));
 
-export function startTurbolijst(root, { onExit }) {
+export function startTurbolijst(root, { onExit, session = null }) {
   const timers = timerGroup();
   const later = timers.later;
 
@@ -74,7 +74,7 @@ export function startTurbolijst(root, { onExit }) {
     const best = getTurboBest(list.id);
     root.innerHTML = `
       <header class="topbar">
-        <button class="back-btn" id="tl-back">← Lijsten</button>
+        <button class="back-btn" id="tl-back">${session ? '← Lab' : '← Lijsten'}</button>
         <span class="energy-chip">${list.name}</span>
       </header>
       <div class="wf-bliep-row">
@@ -86,7 +86,7 @@ export function startTurbolijst(root, { onExit }) {
       <div class="wf-actions"><button class="btn" id="tl-start">Start 🚀</button></div>`;
     showBliep(root.querySelector('#tl-bliep'), { mood: 'blij', charge: missionCharge(), small: true });
     speak(root.querySelector('.wf-message').textContent);
-    root.querySelector('#tl-back').addEventListener('click', chooseList);
+    root.querySelector('#tl-back').addEventListener('click', session ? exit : chooseList);
     root.querySelector('#tl-start').addEventListener('click', () => run(list));
   }
 
@@ -168,29 +168,48 @@ export function startTurbolijst(root, { onExit }) {
       }
     }
 
-    const moment = energy ? missionMoment(energy) : { html: '', lines: [] };
+    const moment = energy ? missionMoment(energy, { inSession: !!session && !session.bonus }) : { html: '', lines: [] };
+    // In de missie: geen keuzemenu, maar door naar de volgende ronde (of nog eens als het te snel ging).
+    const end = session && energy ? sessionEnd(session.finish(energy), session) : null;
+    const buttons = end ? end.html
+      : session ? '<button class="btn" id="tl-again">Nog een keer</button>'
+      : `<div class="btn-row">
+          <button class="btn" id="tl-again">Nog een keer</button>
+          <button class="btn secondary" id="tl-other">Andere lijst</button>
+        </div>
+        <button class="btn secondary" id="tl-home">Terug naar het lab</button>`;
     root.innerHTML = `
       <div class="wf-end" id="tl-end">
         <div id="tl-end-bliep"></div>
         <p class="big">${trophy ? '🏆 ' : ''}${title}</p>
         <p class="wf-message">${text}</p>
         ${moment.html || (energy ? `<p class="tl-energy">+${energy} ⚡</p>` : '')}
-        <div class="btn-row">
-          <button class="btn" id="tl-again">Nog een keer</button>
-          <button class="btn secondary" id="tl-other">Andere lijst</button>
-        </div>
-        <button class="btn secondary" id="tl-home">Terug naar het lab</button>
+        ${buttons}
       </div>`;
     showBliep(root.querySelector('#tl-end-bliep'), { mood, charge: missionCharge(), small: true }, mood === 'juicht' ? 'jump' : 'wiggle');
     if (energy) sparks(root.querySelector('#tl-end'), later);
     speak(title);
     say(text);
+    if (end) say(end.line);
     moment.lines.forEach(l => say(l));
     growMeters(root);
+    if (end) return end.wire(root);
     root.querySelector('#tl-again').addEventListener('click', () => ready(list));
-    root.querySelector('#tl-other').addEventListener('click', chooseList);
-    root.querySelector('#tl-home').addEventListener('click', exit);
+    root.querySelector('#tl-other')?.addEventListener('click', chooseList);
+    root.querySelector('#tl-home')?.addEventListener('click', exit);
   }
 
-  chooseList();
+  // In de missie kiest Bliep: een lijst van zijn niveau die hij het minst gedaan heeft.
+  function pickList() {
+    const level = missionLevel();
+    const lists = availableTurboLists(level).filter(l => l.level >= level - 1);
+    const top = lists.filter(l => l.level === Math.max(...lists.map(x => x.level)));
+    const pool = Math.random() < 0.7 ? top : lists;
+    const least = Math.min(...pool.map(l => turboPlays(l.id)));
+    const fewest = pool.filter(l => turboPlays(l.id) === least);
+    return fewest[Math.floor(Math.random() * fewest.length)];
+  }
+
+  if (session) ready(pickList());
+  else chooseList();
 }

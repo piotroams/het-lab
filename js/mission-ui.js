@@ -40,7 +40,7 @@ export function missionLine(m) {
 
 // Missie-moment op het eindscherm van een ronde: de energie stroomt erin.
 // Geeft html en de zinnen die Bliep erbij zegt.
-export function missionMoment(gain) {
+export function missionMoment(gain, { inSession = false } = {}) {
   const m = currentMission();
   if (m.allDone) return { html: '', lines: [] };
   const html = `
@@ -52,6 +52,8 @@ export function missionMoment(gain) {
         <p class="moment-hint">${m.ready ? '🔩 Er is een onderdeel klaar!' : `Nog ${m.need} ⚡ voor het volgende onderdeel`}</p>
       </div>
     </div>`;
-  const lines = m.ready ? [MISSION.roundReady] : [MISSION.gain(m), MISSION.need(m.need)];
+  const lines = m.ready
+    ? [inSession ? MISSION.readyLater : MISSION.roundReady]
+    : [MISSION.gain(m), MISSION.need(m.need)];
   return { html, lines };
 }

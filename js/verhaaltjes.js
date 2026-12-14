@@ -71,7 +71,7 @@ function textHTML(text) {
     .join('');
 }
 
-export function startVerhaaltjes(root, { onExit }) {
+export function startVerhaaltjes(root, { onExit, session = null }) {
   const timers = timerGroup();
   const later = timers.later;
   const level = machineLevel('verhaaltjes');
@@ -413,6 +413,7 @@ export function startVerhaaltjes(root, { onExit }) {
     renderRoundEnd(root, {
       energy: roundEnergy,
       onAgain: () => startVerhaaltjes(root, { onExit }),
+      session,
       onHome: exit,
     });
   }

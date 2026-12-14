@@ -223,6 +223,10 @@ export function recordTurbo(listId, ms) {
   return { isRecord, prevBest };
 }
 
+export function turboPlays(listId) {
+  return state.turbo[listId]?.times.length || 0;
+}
+
 // Hoe lang hij over elk woord deed (tijd tussen twee tikken).
 export function recordReadTimes(pairs) {
   for (const [word, ms] of pairs) {

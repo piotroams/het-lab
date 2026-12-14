@@ -6,8 +6,10 @@ import { startKlankenlab } from './klankenlab.js';
 import { startTurbolijst } from './turbolijst.js';
 import { startVerhaaltjes } from './verhaaltjes.js';
 import { hasDutchVoice } from './speech.js';
-import { greeting, backHome } from './talk.js';
-import { getName, recordVisit, addTime } from './storage.js';
+import { greeting, backHome, SESSION } from './talk.js';
+import { getName, recordVisit, addTime, addEnergy, timeToday } from './storage.js';
+import { startSession, currentSession, finishRound, bonusMachine, finishBonus } from './session.js';
+import { renderSessionDone, timerGroup } from './ui.js';
 
 const screens = {
   start: document.getElementById('screen-start'),
@@ -50,15 +52,58 @@ function show(name) {
 }
 
 function goHome(message = backHome(getName()), withMission = true) {
-  renderHome(screens.home, { onOpen: openMachine, message, withMission, parentNote });
+  renderHome(screens.home, { onOpen: openMachine, onSession: runSession, message, withMission, parentNote });
   show('home');
 }
 
-function openMachine(id) {
+function openMachine(id, session = null) {
   const start = MACHINES[id];
   if (!start) return;
   show(id);
-  start(screens[id], { onExit: () => goHome() });
+  start(screens[id], { onExit: session ? session.pause : () => goHome(), session });
+}
+
+// ---------- De missie van vandaag ----------
+const BONUS_ENERGY = 3;
+
+function controls(bonus = false) {
+  return {
+    bonus,
+    finish: energy => {
+      if (!bonus) return finishRound(current, energy);
+      addEnergy(BONUS_ENERGY);
+      finishBonus(energy + BONUS_ENERGY);
+      return { ...currentSession(), bonusEnergy: BONUS_ENERGY };
+    },
+    next: () => runSession(),
+    pause: () => (bonus ? goHome() : goHome(SESSION.pause, false)),
+    complete: () => sessionDone(),
+    home: () => goHome(),
+  };
+}
+
+// Alleen om te testen (in de console): een ronde van de missie meteen afronden.
+window.__hetlab = { controls };
+
+// Start of ga verder met de missie: open de volgende machine.
+function runSession() {
+  const s = currentSession() || startSession();
+  if (s.finished) return sessionDone();
+  openMachine(s.order[s.done], controls());
+}
+
+function sessionDone() {
+  const info = currentSession();
+  if (!info) return goHome();
+  const timers = timerGroup();
+  const minutes = Math.max(1, Math.round(timeToday() / 60000));
+  show('home');
+  renderSessionDone(screens.home, {
+    info, minutes, later: timers.later,
+    canBonus: !info.bonus,
+    onBonus: () => { timers.stop(); openMachine(bonusMachine(), controls(true)); },
+    onHome: () => { timers.stop(); goHome(); },
+  });
 }
 
 // Bliep wordt wakker: bezoek bijhouden en begroeten.

@@ -92,6 +92,21 @@ export const MISSION = {
   allDone: 'Alle machines in het lab doen het! Jij bent een echte uitvinder!',
   gain: m => `Die energie gaat naar de ${m.name}!`,
   roundReady: 'Er is een onderdeel klaar! Ga terug naar het lab om het erin te zetten.',
+  readyLater: 'Er is een onderdeel klaar! Na de missie zet je het erin.',
+};
+
+// De missie van vandaag (vier rondes).
+const STEP_LEFT = ['', 'Nog drie te gaan.', 'Nog twee te gaan.', 'Nog één te gaan.'];
+const STEP_NUM = ['', 'één', 'twee', 'drie', 'vier'];
+export const SESSION = {
+  start: 'Zullen we beginnen? Tik op Start de missie!',
+  resume: 'Tik op Ga verder om de missie af te maken!',
+  doneToday: 'De missie van vandaag is klaar. Morgen is er een nieuwe!',
+  step: n => (n >= 4 ? 'Ronde vier is klaar! De missie is af!' : `Ronde ${STEP_NUM[n]} is klaar! ${STEP_LEFT[n]}`),
+  pause: 'Even pauze. Tik op Ga verder als je weer zin hebt!',
+  done: name => `Missie van vandaag klaar${comma(name)}! Wat heb jij hard gewerkt!`,
+  bonusOffer: 'Wil je nog een bonusronde? Die geeft drie extra energie!',
+  bonusDone: 'Bonus klaar! Drie extra energie voor jou.',
 };
 
 export const PRAISE = ['Goed zo!', 'Super!', 'Knap gedaan!', 'Yes, energie!', 'Top!'];
@@ -171,6 +186,10 @@ export function allSpoken(NAME, NUM) {
   const add = (...xs) => out.push(...xs);
   add(...Object.values(SAY), ...PRAISE);
   add(...MISSIONS.map(MISSION.intro), ...MISSIONS.map(MISSION.next), ...MISSIONS.map(MISSION.gain));
+  add(MISSION.readyLater, SESSION.start, SESSION.resume, SESSION.doneToday,
+      SESSION.pause, SESSION.bonusOffer, SESSION.bonusDone);
+  for (const k of range(1, 4)) add(SESSION.step(k));
+  for (const n of [NAME, '']) add(SESSION.done(n));
   add(MISSION.levelUp, MISSION.how, MISSION.shelf, MISSION.ready, MISSION.readyMore, MISSION.allDone, MISSION.roundReady);
   for (const k of range(1, 15)) add(MISSION.need(k));
   for (const k of range(1, 6)) add(MISSION.installed(k));

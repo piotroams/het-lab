@@ -5,6 +5,8 @@ import { showBliep } from './bliep.js';
 import { speak, say } from './speech.js';
 import { tapLine, MISSION } from './talk.js';
 import { getState, getName, practisedToday, missionLevel } from './storage.js';
+import { currentSession, ROUNDS } from './session.js';
+import { SESSION } from './talk.js';
 import { MISSIONS, currentMission, missionCharge, installNextPart } from './missions.js';
 import { machineSVG } from './machine-art.js';
 import { meterHTML, growMeters, meterHint, missionLine } from './mission-ui.js';
@@ -30,11 +32,15 @@ function clearTimers() { timers.forEach(clearTimeout); timers = []; }
 //   made         nummer van de machine die net op de plank is gezet
 export function renderHome(root, opts) {
   clearTimers();
-  const { onOpen, message, withMission = false, fresh = -1, then: next = [], made = -1, parentNote = '' } = opts;
+  const { onOpen, onSession, message, withMission = false, fresh = -1, then: next = [], made = -1, parentNote = '' } = opts;
   const { energyTotal } = getState();
   const m = currentMission();
   const lit = practisedToday();
   const stars = '⭐'.repeat(missionLevel());
+  const ses = currentSession();
+  const sesState = !ses ? 'start' : ses.finished ? 'done' : 'resume';
+  const sesLabel = { start: '▶ Start de missie', resume: `▶ Ga verder (${ses?.done}/${ROUNDS})`, done: '✓ Missie van vandaag klaar' }[sesState];
+  const sesLine = { start: SESSION.start, resume: SESSION.resume, done: SESSION.doneToday }[sesState];
 
   root.innerHTML = `
     <header class="topbar">
@@ -54,6 +60,7 @@ export function renderHome(root, opts) {
         </button>
       </div>
     </section>
+    <button class="session-btn ${sesState}" id="session">${sesLabel}</button>
     <nav class="machines">
       ${MACHINES.map(x => `
         <button class="machine ready" data-id="${x.id}">
@@ -85,6 +92,7 @@ export function renderHome(root, opts) {
   talk(message, fresh >= 0 || made >= 0 ? 'juicht' : 'blij');
   next.forEach(t => after(t));
   if (withMission) after(missionLine(m));
+  if (withMission && sesState !== 'done') after(sesLine);
   growMeters(root);
   if (fresh >= 0) sparks($('#mission'), later);
 
@@ -110,6 +118,12 @@ export function renderHome(root, opts) {
       message: MISSION.installed(now.total - now.done),
       then: [now.ready ? MISSION.readyMore : MISSION.need(now.need)],
     });
+  });
+
+  $('#session').addEventListener('click', () => {
+    if (sesState === 'done') return talk(SESSION.doneToday, 'juicht', 'wiggle');
+    clearTimers();
+    onSession();
   });
 
   $('#shelf').addEventListener('click', () => talk(MISSION.shelf, 'blij', 'wiggle'));

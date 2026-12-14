@@ -130,7 +130,7 @@ function makeDuo(pool, used) {
 
 // ---------- De machine ----------
 
-export function startWoordflits(root, { onExit }) {
+export function startWoordflits(root, { onExit, session = null }) {
   const state = getState();
   const level = machineLevel('woordflits');
   const mode = pickMode('woordflits', MODES, level);
@@ -371,6 +371,7 @@ export function startWoordflits(root, { onExit }) {
     renderRoundEnd(root, {
       energy: roundEnergy,
       onAgain: () => startWoordflits(root, { onExit }),
+      session,
       onHome: exit,
     });
   }

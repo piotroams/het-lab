@@ -53,7 +53,7 @@ export function extraTiles(units, known = knownUnits(), EXTRA_TILES = 2) {
   return picked;
 }
 
-export function startKlankenlab(root, { onExit }) {
+export function startKlankenlab(root, { onExit, session = null }) {
   const state = getState();
   const level = machineLevel('klankenlab');
   const mode = pickMode('klankenlab', MODES, level);
@@ -284,6 +284,7 @@ export function startKlankenlab(root, { onExit }) {
     renderRoundEnd(root, {
       energy: roundEnergy,
       onAgain: () => startKlankenlab(root, { onExit }),
+      session,
       onHome: exit,
     });
   }
