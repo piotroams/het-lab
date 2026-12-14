@@ -584,3 +584,16 @@ button {
 .vh-story.long .vh-line { font-size: 1.1rem; line-height: 1.3; }
 .vh-story.long ~ .vh-question { font-size: 1.25rem; }
 .vh-story.long ~ .choices .choice { height: 72px !important; }
+
+/* Turbo-lijst: niveau en zinnen. */
+.tl-list { position: relative; }
+.tl-list .stars { position: absolute; top: 6px; left: 8px; font-size: 0.7rem; letter-spacing: -2px; }
+.tl-word.sentence { grid-column: 1 / -1; font-size: 1.5rem; gap: 0.3em; flex-wrap: wrap; }
+.tl-words.many .tl-word { min-height: 52px; font-size: 1.6rem; }
+.tl-words.many { gap: 8px; }
+.tl-words.many .tl-word { min-height: 46px; }
+.tl-word.sentence { min-height: 58px; }
+.tl-lists .tl-list { min-height: 104px; }
+.tl-words { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tl-words.many .tl-word, .tl-words.many .tl-word .word { font-size: 1.45rem; }
+.tl-lists { gap: 10px; } .tl-lists .tl-list { min-height: 96px; }

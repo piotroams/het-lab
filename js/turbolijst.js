@@ -10,8 +10,12 @@ import { missionMoment, growMeters } from './mission-ui.js';
 import { shuffle } from './rounds.js';
 import { sparks, timerGroup } from './ui.js';
 import {
-  addEnergy, getTurboBest, recordTurbo, recordReadTimes,
+  addEnergy, getTurboBest, recordTurbo, recordReadTimes, missionLevel,
 } from './storage.js';
+
+// Een zinnetje als losse woorden (met klankclusters gekleurd).
+const itemHTML = item => (item.includes(' ') ? item.split(' ').map(wordHTML).join(' ') : wordHTML(item));
+const wordCount = list => list.words.reduce((n, w) => n + w.split(' ').length, 0);
 
 const MIN_MS_PER_WORD = 500;  // sneller is niet echt lezen
 const ENERGY_DONE = 3;
@@ -31,7 +35,11 @@ export function startTurbolijst(root, { onExit }) {
 
   // ---------- Lijst kiezen ----------
   function chooseList() {
-    const lists = availableTurboLists();
+    // De lijsten van zijn niveau en één lager; de nieuwste bovenaan.
+    const level = missionLevel();
+    const lists = availableTurboLists(level)
+      .filter(l => l.level >= level - 1)
+      .sort((a, b) => b.level - a.level);
     root.innerHTML = `
       <header class="topbar">
         <button class="back-btn" id="tl-back">← Lab</button>
@@ -46,6 +54,7 @@ export function startTurbolijst(root, { onExit }) {
           const best = getTurboBest(l.id);
           return `
           <button class="tl-list" data-id="${l.id}">
+            <span class="stars">${'⭐'.repeat(l.level)}</span>
             <span class="name">${l.name}</span>
             <span class="label">${l.words.length} ${l.words[0].includes(" ") ? "zinnen" : "woorden"}</span>
             <span class="record">${best === null ? 'nog geen record' : `🏆 ${seconds(best)} sec`}</span>
@@ -95,10 +104,10 @@ export function startTurbolijst(root, { onExit }) {
         <span class="energy-chip">${list.name}</span>
       </header>
       <div class="tl-track"><span class="tl-rocket" id="tl-rocket">🚀</span><span class="tl-flag">🏁</span></div>
-      <div class="tl-words" id="tl-words">
-        ${words.map((w, i) => `<button class="tl-word" data-i="${i}" disabled>${wordHTML(w)}</button>`).join('')}
+      <div class="tl-words ${words.length > 10 ? 'many' : ''}" id="tl-words">
+        ${words.map((w, i) => `<button class="tl-word ${w.includes(' ') ? 'sentence' : ''}" data-i="${i}" disabled>${itemHTML(w)}</button>`).join('')}
       </div>
-      <div class="wf-actions"><button class="btn secondary" id="tl-help">🔊 Welk woord is dit?</button></div>`;
+      <div class="wf-actions"><button class="btn secondary" id="tl-help">🔊 ${words[0].includes(" ") ? "Lees voor" : "Welk woord is dit?"}</button></div>`;
 
     const wordEls = [...root.querySelectorAll('.tl-word')];
     const rocket = root.querySelector('#tl-rocket');
@@ -133,7 +142,7 @@ export function startTurbolijst(root, { onExit }) {
 
   // ---------- Klaar! ----------
   function finish(list, ms, perWord) {
-    const tooFast = ms < list.words.length * MIN_MS_PER_WORD;
+    const tooFast = ms < wordCount(list) * MIN_MS_PER_WORD;
     let title, text, mood = 'juicht', energy = 0, trophy = false;
 
     if (tooFast) {
