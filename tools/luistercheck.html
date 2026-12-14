@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luistercheck – Bliep</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #13294b; color: #fff; margin: 0; padding: 16px; }
+  h1 { font-size: 1.5rem; margin: 0 0 6px; }
+  h2 { font-size: 1.15rem; margin: 22px 0 8px; color: #ffd93d; }
+  p { color: #cfe0ff; line-height: 1.45; max-width: 46rem; margin: 0 0 10px; }
+  .bar { position: sticky; top: 0; background: #13294b; padding: 8px 0; display: flex; gap: 8px; flex-wrap: wrap; z-index: 1; }
+  .bar button, .bar input { font: inherit; border-radius: 10px; border: 0; padding: 10px 14px; }
+  .bar button { background: #5ad1c8; color: #13294b; font-weight: 700; cursor: pointer; }
+  .bar input { min-width: 12rem; }
+  .grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .item { display: flex; align-items: center; gap: 6px; background: #1f3a66; border-radius: 12px; padding: 6px 8px; }
+  .item.wide { width: 100%; }
+  .item.bad { background: #7a2e2e; }
+  .item button { font: inherit; border: 0; border-radius: 9px; width: 40px; height: 40px; cursor: pointer;
+                 background: #5ad1c8; color: #13294b; font-size: 1.1rem; flex: none; }
+  .item button.playing { background: #ffd93d; }
+  .item label { font-size: 0.8rem; color: #cfe0ff; display: flex; align-items: center; gap: 4px; cursor: pointer; flex: none; }
+  .item .t { flex: 1; }
+  #report { white-space: pre-wrap; background: #fff; color: #13294b; border-radius: 12px; padding: 12px; display: none; }
+</style>
+</head>
+<body>
+<h1>Luistercheck: zegt Bliep alles goed?</h1>
+<p>Tik op ▶ om te luisteren. Klinkt een woord of zin raar? Zet een vinkje bij <b>raar</b>.
+Klaar? Tik op <b>Lijst maken</b> en stuur die lijst naar Claude. Je vinkjes blijven bewaard op dit apparaat.</p>
+<div class="bar">
+  <button id="all-words">▶ Alle woorden achter elkaar</button>
+  <button id="stop">■ Stop</button>
+  <button id="make-report">Lijst maken</button>
+  <input id="name-search" type="search" placeholder="Zoek een naam…" aria-label="Zoek een naam">
+</div>
+<pre id="report"></pre>
+<div id="out"></div>
+<script type="module">
+const KEY = 'hetlab.luistercheck';
+const bad = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
+const save = () => localStorage.setItem(KEY, JSON.stringify([...bad]));
+
+const [lines, manifest] = await Promise.all([
+  fetch('lines.json').then(r => r.json()),
+  fetch('../audio/manifest.json').then(r => r.json()),
+]);
+const src = key => `../audio/${manifest.lines[key]}.m4a`;
+const nameSrc = n => `../audio/${manifest.names[n.toLowerCase()]}.m4a`;
+
+const words = [], numbers = [], sentences = [];
+for (const l of lines.lines) {
+  if (!manifest.lines[l.key]) continue;
+  if (/^\d+$/.test(l.key)) numbers.push(l);
+  else if (!l.text.includes(' ')) words.push(l);
+  else sentences.push(l);
+}
+words.sort((a, b) => a.key.localeCompare(b.key, 'nl'));
+numbers.sort((a, b) => a.key - b.key);
+sentences.sort((a, b) => a.key.localeCompare(b.key, 'nl'));
+
+const item = (id, text, file, wide) => `
+  <div class="item ${wide ? 'wide' : ''} ${bad.has(id) ? 'bad' : ''}" data-id="${id}">
+    <button data-file="${file}" aria-label="Luister: ${text}">▶</button>
+    <span class="t">${text}</span>
+    <label><input type="checkbox" ${bad.has(id) ? 'checked' : ''}> raar</label>
+  </div>`;
+
+function render(filter = '') {
+  const f = filter.trim().toLowerCase();
+  const names = lines.names.filter(n => manifest.names[n.toLowerCase()] && (!f || n.toLowerCase().includes(f)));
+  document.getElementById('out').innerHTML = `
+    <h2>Woorden (${words.length})</h2>
+    <div class="grid">${words.map(l => item(l.key, l.text, src(l.key))).join('')}</div>
+    <h2>Zinnen (${sentences.length})</h2>
+    <div class="grid">${sentences.map(l => item(l.key, l.text, src(l.key), true)).join('')}</div>
+    <h2>Getallen (${numbers.length})</h2>
+    <div class="grid">${numbers.map(l => item(l.key, l.text, src(l.key))).join('')}</div>
+    <h2>Namen (${names.length}${f ? ' gevonden' : ''})</h2>
+    <div class="grid">${names.map(n => item('naam:' + n, n, nameSrc(n))).join('')}</div>`;
+}
+render();
+document.getElementById('name-search').addEventListener('input', e => render(e.target.value));
+
+const audio = new Audio();
+let current = null, queue = [];
+function mark(btn) {
+  current?.classList.remove('playing');
+  current = btn;
+  btn?.classList.add('playing');
+}
+function play(btn) {
+  mark(btn);
+  audio.src = btn.dataset.file;
+  audio.play().catch(() => mark(null));
+}
+audio.onended = () => {
+  mark(null);
+  const next = queue.shift();
+  if (next) setTimeout(() => play(next), 350);
+};
+
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.item button');
+  if (btn) { queue = []; play(btn); }
+});
+document.addEventListener('change', e => {
+  const row = e.target.closest('.item');
+  if (!row) return;
+  e.target.checked ? bad.add(row.dataset.id) : bad.delete(row.dataset.id);
+  row.classList.toggle('bad', e.target.checked);
+  save();
+});
+document.getElementById('all-words').onclick = () => {
+  queue = [...document.querySelectorAll('.grid')[0].querySelectorAll('button')];
+  play(queue.shift());
+};
+document.getElementById('stop').onclick = () => { queue = []; audio.pause(); mark(null); };
+document.getElementById('make-report').onclick = () => {
+  const r = document.getElementById('report');
+  r.style.display = 'block';
+  r.textContent = bad.size
+    ? 'Deze klinken raar:\n' + [...bad].map(x => '- ' + x).join('\n')
+    : 'Nog niets aangevinkt: alles klinkt goed!';
+  r.scrollIntoView({ behavior: 'smooth' });
+};
+</script>
+</body>
+</html>
