@@ -3,6 +3,7 @@ import { showBliep } from './bliep.js';
 import { dayCharge, getName } from './storage.js';
 import { rand } from './rounds.js';
 import { speak, say } from './speech.js';
+import { roundEnd } from './talk.js';
 
 // Bliep zegt iets: tekst in het element én hardop.
 // queue: achter het vorige aan zeggen in plaats van het te onderbreken.
@@ -12,7 +13,7 @@ export function tell(el, text, { queue = false, spoken = text } = {}) {
   (queue ? say : speak)(spoken);
 }
 
-export const PRAISE = ['Goed zo!', 'Super!', 'Knap gedaan!', 'Yes, energie!', 'Top!'];
+export { PRAISE } from './talk.js';
 
 // Vonkjes over een element. `later` is de timer-functie van de machine,
 // zodat alles stopt als hij het scherm verlaat.
@@ -42,7 +43,7 @@ export function renderRoundEnd(root, { energy, onAgain, onHome }) {
     </div>`;
   showBliep(root.querySelector('#end-bliep'), { mood: 'juicht', charge: dayCharge() }, 'jump');
   const name = getName();
-  say(`Super${name ? `, ${name}` : ''}! Je hebt ${energy} energie verdiend. Bliep is blij!`);
+  say(roundEnd(name, energy));
   root.querySelector('#end-again').addEventListener('click', onAgain);
   root.querySelector('#end-home').addEventListener('click', onHome);
 }

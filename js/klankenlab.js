@@ -5,6 +5,7 @@ import { splitUnits, isCluster } from './clusters.js';
 import { showBliep } from './bliep.js';
 import { speak, say, stopSpeaking } from './speech.js';
 import { rand, shuffle, pickRound } from './rounds.js';
+import { SAY } from './talk.js';
 import { PRAISE, sparks, renderRoundEnd, timerGroup, tell } from './ui.js';
 import { getState, addEnergy, recordWord, getLastRound, setLastRound } from './storage.js';
 
@@ -108,8 +109,8 @@ export function startKlankenlab(root, { onExit }) {
 
     drawProgress();
     $('#kl-emoji').textContent = target.emoji;
-    if (index === 0) tell(message, 'Luister goed en bouw het woord met de tegels!');
-    else tell(message, 'Luister!');
+    if (index === 0) tell(message, SAY.klIntro);
+    else tell(message, SAY.klListen);
     bliep('blij');
     draw();
     say(target.word);
@@ -177,11 +178,11 @@ export function startKlankenlab(root, { onExit }) {
     // Alleen de verkeerde tegels gaan terug; de goede blijven staan.
     okPerSlot.forEach((ok, i) => { if (!ok) slots[i] = null; });
     if (checks === 1) {
-      tell(message, 'Probeer nog eens!');
+      tell(message, SAY.tryAgain);
       bliep('denkt', 'wiggle');
     } else {
       hintOn = true;
-      tell(message, 'Kijk, de letters staan er al een beetje. Maak het af!');
+      tell(message, SAY.klHint);
       bliep('blij');
       say(target.word);
     }

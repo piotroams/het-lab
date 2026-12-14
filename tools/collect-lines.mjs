@@ -1,0 +1,48 @@
+// Verzamelt alles wat Bliep kan zeggen in tools/lines.json.
+// Gebruik (in de projectmap): node tools/collect-lines.mjs
+// Daarna: tools/make_audio.py maakt de opnames.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { allSpoken } from '../js/talk.js';
+import { WORDS } from '../js/words.js';
+import { STORIES, tokens, isWord } from '../js/stories.js';
+import { NAME, NUM, splitName, speechKey, spokenPart } from '../js/speechkey.js';
+
+const dir = new URL('.', import.meta.url);
+const lines = new Map(); // sleutel → tekst om in te spreken
+
+function addPart(text) {
+  const say = spokenPart(text);
+  if (!say) return;
+  const key = speechKey(say);
+  if (!lines.has(key)) lines.set(key, say);
+}
+
+function addSentence(text) {
+  for (const part of splitName(text, NAME)) {
+    if (part.name) continue;
+    if (part.text.includes(NUM)) part.text.split(NUM).forEach(addPart);
+    else addPart(part.text);
+  }
+}
+
+allSpoken(NAME, NUM).forEach(addSentence);
+for (let n = 0; n <= 200; n++) addPart(String(n));     // losse getallen
+WORDS.forEach(w => addPart(w.word));                     // woordenbank
+for (const s of STORIES) {                               // verhaaltjes
+  [s.title, ...s.lines].forEach(addPart);
+  for (const t of tokens([s.title, ...s.lines, s.question].join(' '))) {
+    if (isWord(t)) addPart(t.toLowerCase());
+  }
+}
+
+// Namen: een lange lijst gangbare voornamen. Het lab weet alleen op het
+// apparaat zelf welke naam gebruikt wordt.
+const names = readFileSync(new URL('names.txt', dir), 'utf8')
+  .split('\n').map(s => s.trim()).filter(s => s && !s.startsWith('#'));
+
+const out = {
+  lines: [...lines].map(([key, text]) => ({ key, text })),
+  names: [...new Set(names)],
+};
+writeFileSync(new URL('lines.json', dir), JSON.stringify(out, null, 1) + '\n');
+console.log(`${out.lines.length} zinnen en woorden, ${out.names.length} namen → tools/lines.json`);

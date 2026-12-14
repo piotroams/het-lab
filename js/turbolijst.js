@@ -3,7 +3,8 @@
 import { availableTurboLists } from './words.js';
 import { wordHTML } from './clusters.js';
 import { showBliep } from './bliep.js';
-import { speak, stopSpeaking } from './speech.js';
+import { speak, say, stopSpeaking } from './speech.js';
+import { SAY, TURBO } from './talk.js';
 import { shuffle } from './rounds.js';
 import { sparks, timerGroup } from './ui.js';
 import {
@@ -50,7 +51,7 @@ export function startTurbolijst(root, { onExit }) {
         }).join('')}
       </div>`;
     showBliep(root.querySelector('#tl-bliep'), { mood: 'blij', charge: dayCharge(), small: true });
-    speak('Lees elk woord hardop en tik het aan. Kies een lijst!');
+    speak(SAY.tlChoose);
     root.querySelector('#tl-back').addEventListener('click', exit);
     root.querySelectorAll('.tl-list').forEach(btn => {
       btn.addEventListener('click', () => ready(lists.find(l => l.id === btn.dataset.id)));
@@ -68,8 +69,8 @@ export function startTurbolijst(root, { onExit }) {
       <div class="wf-bliep-row">
         <div id="tl-bliep"></div>
         <p class="wf-message">${best === null
-          ? 'Lees de woorden hardop. Tik elk woord aan als je het gelezen hebt.'
-          : `Jouw record: ${seconds(best)} seconden. Lukt het nog sneller?`}</p>
+          ? SAY.tlFirst
+          : TURBO.record(seconds(best))}</p>
       </div>
       <div class="wf-actions"><button class="btn" id="tl-start">Start 🚀</button></div>`;
     showBliep(root.querySelector('#tl-bliep'), { mood: 'blij', charge: dayCharge(), small: true });
@@ -131,26 +132,27 @@ export function startTurbolijst(root, { onExit }) {
   // ---------- Klaar! ----------
   function finish(list, ms, perWord) {
     const tooFast = ms < list.words.length * MIN_MS_PER_WORD;
-    let title, text, mood = 'juicht', energy = 0;
+    let title, text, mood = 'juicht', energy = 0, trophy = false;
 
     if (tooFast) {
-      title = 'Woesh, dat ging wel héél snel!';
-      text = 'Lees je elk woord hardop? Probeer het nog eens rustig.';
+      title = SAY.tlTooFast;
+      text = SAY.tlTooFastText;
       mood = 'denkt';
     } else {
       recordReadTimes(perWord);
       const { isRecord, prevBest } = recordTurbo(list.id, ms);
       energy = ENERGY_DONE + (isRecord ? ENERGY_RECORD : 0);
       addEnergy(energy);
+      trophy = isRecord;
       if (isRecord && prevBest !== null) {
-        title = `Nieuw record! 🏆 ${seconds(ms)} seconden`;
-        text = `Je oude record was ${seconds(prevBest)} seconden.`;
+        title = TURBO.newRecord(seconds(ms));
+        text = TURBO.oldRecord(seconds(prevBest));
       } else if (isRecord) {
-        title = `Je eerste record! 🏆 ${seconds(ms)} seconden`;
-        text = 'Volgende keer nog sneller?';
+        title = TURBO.firstRecord(seconds(ms));
+        text = SAY.tlFirstRecordText;
       } else {
-        title = `Goed gelezen! ${seconds(ms)} seconden`;
-        text = `Je record is ${seconds(prevBest)} seconden. Zet hem op!`;
+        title = TURBO.good(seconds(ms));
+        text = TURBO.yourRecord(seconds(prevBest));
         mood = 'blij';
       }
     }
@@ -158,7 +160,7 @@ export function startTurbolijst(root, { onExit }) {
     root.innerHTML = `
       <div class="wf-end" id="tl-end">
         <div id="tl-end-bliep"></div>
-        <p class="big">${title}</p>
+        <p class="big">${trophy ? '🏆 ' : ''}${title}</p>
         <p class="wf-message">${text}</p>
         ${energy ? `<p class="tl-energy">+${energy} ⚡</p>` : ''}
         <button class="btn" id="tl-again">Nog een keer</button>
@@ -167,7 +169,8 @@ export function startTurbolijst(root, { onExit }) {
       </div>`;
     showBliep(root.querySelector('#tl-end-bliep'), { mood, charge: dayCharge() }, mood === 'juicht' ? 'jump' : 'wiggle');
     if (energy) sparks(root.querySelector('#tl-end'), later);
-    speak(`${title} ${text}`);
+    speak(title);
+    say(text);
     root.querySelector('#tl-again').addEventListener('click', () => ready(list));
     root.querySelector('#tl-other').addEventListener('click', chooseList);
     root.querySelector('#tl-home').addEventListener('click', exit);

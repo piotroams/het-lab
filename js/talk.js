@@ -1,37 +1,70 @@
-// Wat Bliep zegt: begroetingen en reacties als je hem aantikt.
+// Alles wat Bliep zegt staat in dit bestand. Zo kunnen we voor elke zin
+// een opname maken (tools/collect-lines.mjs verzamelt ze via allSpoken()).
 import { rand } from './rounds.js';
 
 const comma = name => (name ? `, ${name}` : '');
 
+export const HELLOS = ['Goedemorgen', 'Goedemiddag', 'Goedenavond'];
 function hello() {
   const h = new Date().getHours();
-  if (h < 12) return 'Goedemorgen';
-  if (h < 18) return 'Goedemiddag';
-  return 'Goedenavond';
+  return HELLOS[h < 12 ? 0 : h < 18 ? 1 : 2];
 }
 
 // info komt van recordVisit() in storage.js.
-export function greeting(info, name) {
+export function greeting(info, name, hi = hello()) {
   const n = comma(name);
   if (info.firstEver) return `Hoi${n}! Ik ben Bliep, jouw robot. Samen maken we het lab!`;
   if (info.todayEnergy > 0) return `Daar ben je weer${n}! Zullen we verder gaan?`;
-  if (info.daysAway !== null && info.daysAway >= 4) return `${hello()}${n}! Ik heb je gemist! Fijn dat je er weer bent.`;
-  if (info.streak >= 2) return `${hello()}${n}! Al ${info.streak} dagen op rij in het lab. Knap hoor!`;
+  if (info.daysAway !== null && info.daysAway >= 4) return `${hi}${n}! Ik heb je gemist! Fijn dat je er weer bent.`;
+  if (info.streak >= 2) return `${hi}${n}! Al ${info.streak} dagen op rij in het lab. Knap hoor!`;
   if (info.daysAway === 1 && info.prevEnergy > 0) {
-    return `${hello()}${n}! Gisteren heb je ${info.prevEnergy} energie voor mij verdiend. Dank je wel!`;
+    return `${hi}${n}! Gisteren heb je ${info.prevEnergy} energie voor mij verdiend. Dank je wel!`;
   }
-  return `${hello()}${n}! Zullen we samen aan het werk gaan?`;
+  return `${hi}${n}! Zullen we samen aan het werk gaan?`;
 }
 
 // Terug in het lab na een machine.
+const backHomeLines = name => [
+  `Goed gewerkt${comma(name)}! Welke machine nu?`,
+  'Ik voel de energie! Kies nog een machine.',
+  'Bliep bliep, dat ging goed! Wat gaan we nu doen?',
+];
 export function backHome(name) {
-  const lines = [
-    `Goed gewerkt${comma(name)}! Welke machine nu?`,
-    'Ik voel de energie! Kies nog een machine.',
-    'Bliep bliep, dat ging goed! Wat gaan we nu doen?',
-  ];
+  const lines = backHomeLines(name);
   return lines[rand(lines.length)];
 }
+
+// Vaste zinnen in de machines.
+export const SAY = {
+  askName: 'Hoi! Ik ben Bliep. Hoe heet jij?',
+  tryAgain: 'Probeer nog eens!',
+  wfIntro: 'Het woord flitst maar heel even. Tik op Start!',
+  wfHint: 'Kijk, hier staat het woord. Welk plaatje hoort erbij?',
+  klIntro: 'Luister goed en bouw het woord met de tegels!',
+  klListen: 'Luister!',
+  klHint: 'Kijk, de letters staan er al een beetje. Maak het af!',
+  tlChoose: 'Lees elk woord hardop en tik het aan. Kies een lijst!',
+  tlFirst: 'Lees de woorden hardop. Tik elk woord aan als je het gelezen hebt.',
+  tlTooFast: 'Woesh, dat ging wel héél snel!',
+  tlTooFastText: 'Lees je elk woord hardop? Probeer het nog eens rustig.',
+  tlFirstRecordText: 'Volgende keer nog sneller?',
+  vhIntro: 'Lees het verhaal. Weet je een woord niet? Tik erop!',
+  vhHint: 'Kijk naar de gele zin. Welk plaatje past erbij?',
+};
+
+export const PRAISE = ['Goed zo!', 'Super!', 'Knap gedaan!', 'Yes, energie!', 'Top!'];
+
+// Zinnen met een getal (seconden of energie).
+export const TURBO = {
+  record: s => `Jouw record: ${s} seconden. Lukt het nog sneller?`,
+  newRecord: s => `Nieuw record! ${s} seconden`,
+  oldRecord: s => `Je oude record was ${s} seconden.`,
+  firstRecord: s => `Je eerste record! ${s} seconden`,
+  good: s => `Goed gelezen! ${s} seconden`,
+  yourRecord: s => `Je record is ${s} seconden. Zet hem op!`,
+};
+export const roundEnd = (name, energy) =>
+  `Super${comma(name)}! Je hebt ${energy} energie verdiend. Bliep is blij!`;
 
 // Bliep aantikken: om en om een grapje en een leestip.
 // say: wat Bliep hardop zegt, als dat anders moet dan de tekst. Telefoonstemmen
@@ -87,4 +120,32 @@ let taps = 0;
 export function tapLine() {
   taps++;
   return taps % 2 ? nextJoke() : nextTip();
+}
+
+// Alle zinnen die Bliep kan zeggen, voor de opnames.
+// NAME en NUM zijn plekken waar later een naam of getal komt.
+export function allSpoken(NAME, NUM) {
+  const out = [];
+  const add = (...xs) => out.push(...xs);
+  add(...Object.values(SAY), ...PRAISE);
+  for (const t of [...JOKES, ...TIPS]) add(t.say || t.text);
+  for (const n of [NAME, '']) {
+    add(...backHomeLines(n));
+    for (const hi of HELLOS) {
+      const base = { firstEver: false, todayEnergy: 0, daysAway: 2, streak: 1, prevEnergy: 0 };
+      add(greeting({ ...base, firstEver: true }, n, hi), greeting({ ...base, todayEnergy: 1 }, n, hi),
+          greeting({ ...base, daysAway: 5 }, n, hi), greeting(base, n, hi));
+      for (const k of range(2, 30)) add(greeting({ ...base, streak: k }, n, hi));
+      for (const k of range(1, 40)) add(greeting({ ...base, daysAway: 1, prevEnergy: k }, n, hi));
+      // Grotere getallen: de zin wordt rond het getal geknipt.
+      add(greeting({ ...base, streak: 999 }, n, hi).replace('999', NUM));
+      add(greeting({ ...base, daysAway: 1, prevEnergy: 999 }, n, hi).replace('999', NUM));
+    }
+    for (const k of [...range(1, 30), NUM]) add(roundEnd(n, k));
+  }
+  for (const f of Object.values(TURBO)) add(f(NUM));
+  return out;
+}
+function range(a, b) {
+  return Array.from({ length: b - a + 1 }, (_, i) => a + i);
 }

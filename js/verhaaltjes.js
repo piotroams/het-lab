@@ -5,6 +5,7 @@ import { wordHTML } from './clusters.js';
 import { showBliep } from './bliep.js';
 import { speak, say, stopSpeaking } from './speech.js';
 import { rand, shuffle } from './rounds.js';
+import { SAY } from './talk.js';
 import { PRAISE, sparks, renderRoundEnd, timerGroup, tell } from './ui.js';
 import {
   addEnergy, recordStory, storyReads, getLastRound, setLastRound,
@@ -69,7 +70,7 @@ export function startVerhaaltjes(root, { onExit }) {
       </div>
       <div class="wf-bliep-row">
         <div id="vh-bliep"></div>
-        <p class="wf-message" id="vh-message">${index === 0 ? 'Lees het verhaal. Weet je een woord niet? Tik erop!' : 'Nog een verhaal!'}</p>
+        <p class="wf-message" id="vh-message">${index === 0 ? SAY.vhIntro : 'Nog een verhaal!'}</p>
       </div>
       <div class="wf-actions" id="vh-actions"></div>`;
 
@@ -99,12 +100,12 @@ export function startVerhaaltjes(root, { onExit }) {
       wrong += 1;
       btn.classList.add('gone');
       if (wrong === 1) {
-        tell(message, 'Probeer nog eens!');
+        tell(message, SAY.tryAgain);
         bliep('denkt', 'wiggle');
       } else {
         const line = root.querySelector(`.vh-line[data-line="${story.hintLine}"]`);
         line.classList.add('hint');
-        tell(message, 'Kijk naar de gele zin. Welk plaatje past erbij?');
+        tell(message, SAY.vhHint);
         bliep('blij');
         say(story.lines[story.hintLine]);
       }
@@ -126,7 +127,10 @@ export function startVerhaaltjes(root, { onExit }) {
       $('#vh-actions').innerHTML = `
         <button class="btn secondary" id="vh-listen">🔊 Hoor het verhaal</button>
         <button class="btn" id="vh-next">${last ? 'Klaar!' : 'Verder ➜'}</button>`;
-      $('#vh-listen').addEventListener('click', () => speak([story.title, ...story.lines].join(' ')));
+      $('#vh-listen').addEventListener('click', () => {
+        speak(story.title);
+        story.lines.forEach(l => say(l));
+      });
       $('#vh-next').addEventListener('click', () => {
         stopSpeaking();
         index += 1;

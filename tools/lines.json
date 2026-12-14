@@ -1,0 +1,3351 @@
+{
+ "lines": [
+  {
+   "key": "hoi! ik ben bliep. hoe heet jij?",
+   "text": "Hoi! Ik ben Bliep. Hoe heet jij?"
+  },
+  {
+   "key": "probeer nog eens!",
+   "text": "Probeer nog eens!"
+  },
+  {
+   "key": "het woord flitst maar heel even. tik op start!",
+   "text": "Het woord flitst maar heel even. Tik op Start!"
+  },
+  {
+   "key": "kijk, hier staat het woord. welk plaatje hoort erbij?",
+   "text": "Kijk, hier staat het woord. Welk plaatje hoort erbij?"
+  },
+  {
+   "key": "luister goed en bouw het woord met de tegels!",
+   "text": "Luister goed en bouw het woord met de tegels!"
+  },
+  {
+   "key": "luister!",
+   "text": "Luister!"
+  },
+  {
+   "key": "kijk, de letters staan er al een beetje. maak het af!",
+   "text": "Kijk, de letters staan er al een beetje. Maak het af!"
+  },
+  {
+   "key": "lees elk woord hardop en tik het aan. kies een lijst!",
+   "text": "Lees elk woord hardop en tik het aan. Kies een lijst!"
+  },
+  {
+   "key": "lees de woorden hardop. tik elk woord aan als je het gelezen hebt.",
+   "text": "Lees de woorden hardop. Tik elk woord aan als je het gelezen hebt."
+  },
+  {
+   "key": "woesh, dat ging wel héél snel!",
+   "text": "Woesh, dat ging wel héél snel!"
+  },
+  {
+   "key": "lees je elk woord hardop? probeer het nog eens rustig.",
+   "text": "Lees je elk woord hardop? Probeer het nog eens rustig."
+  },
+  {
+   "key": "volgende keer nog sneller?",
+   "text": "Volgende keer nog sneller?"
+  },
+  {
+   "key": "lees het verhaal. weet je een woord niet? tik erop!",
+   "text": "Lees het verhaal. Weet je een woord niet? Tik erop!"
+  },
+  {
+   "key": "kijk naar de gele zin. welk plaatje past erbij?",
+   "text": "Kijk naar de gele zin. Welk plaatje past erbij?"
+  },
+  {
+   "key": "goed zo!",
+   "text": "Goed zo!"
+  },
+  {
+   "key": "super!",
+   "text": "Super!"
+  },
+  {
+   "key": "knap gedaan!",
+   "text": "Knap gedaan!"
+  },
+  {
+   "key": "yes, energie!",
+   "text": "Yes, energie!"
+  },
+  {
+   "key": "top!",
+   "text": "Top!"
+  },
+  {
+   "key": "bliep bliep! dat kietelt!",
+   "text": "Bliep bliep! Dat kietelt!"
+  },
+  {
+   "key": "kijk, ik kan dansen!",
+   "text": "Kijk, ik kan dansen!"
+  },
+  {
+   "key": "weet je wat ik het liefst eet? letters! mmm, een lekkere ui.",
+   "text": "Weet je wat ik het liefst eet? Letters! Mmm, een lekkere ui."
+  },
+  {
+   "key": "ik ben een robot. jij bent een uitvinder. samen zijn wij een team!",
+   "text": "Ik ben een robot. Jij bent een uitvinder. Samen zijn wij een team!"
+  },
+  {
+   "key": "hihi, niet op mijn neus drukken!",
+   "text": "Hihi, niet op mijn neus drukken!"
+  },
+  {
+   "key": "bieb... bliep... ik laad op!",
+   "text": "Bieb... bliep... ik laad op!"
+  },
+  {
+   "key": "mijn antenne gloeit als ik blij ben. en nu ben ik heel blij!",
+   "text": "Mijn antenne gloeit als ik blij ben. En nu ben ik heel blij!"
+  },
+  {
+   "key": "weet je wat een robot eet als ontbijt? bouten en moeren met melk!",
+   "text": "Weet je wat een robot eet als ontbijt? Bouten en moeren met melk!"
+  },
+  {
+   "key": "tip: kijk naar het hele woord, niet letter voor letter.",
+   "text": "Tip: kijk naar het hele woord, niet letter voor letter."
+  },
+  {
+   "key": "tip: plak de klanken aan elkaar, zoals de wagons van een trein. niet hakken!",
+   "text": "Tip: plak de klanken aan elkaar, zoals de wagons van een trein. Niet hakken!"
+  },
+  {
+   "key": "tip: twee letters die samen één klank maken, zoals in koe en in muis, lees je in één keer. ze hebben een streep eronder.",
+   "text": "Tip: twee letters die samen één klank maken, zoals in koe en in muis, lees je in één keer. Ze hebben een streep eronder."
+  },
+  {
+   "key": "tip: lees een woord twee keer. de tweede keer gaat het vast sneller!",
+   "text": "Tip: lees een woord twee keer. De tweede keer gaat het vast sneller!"
+  },
+  {
+   "key": "tip: zet je vinger onder het woord. dan blijven je ogen op de goede plek.",
+   "text": "Tip: zet je vinger onder het woord. Dan blijven je ogen op de goede plek."
+  },
+  {
+   "key": "tip: kijk eerst naar het begin van het woord. kijk dan naar het eind.",
+   "text": "Tip: kijk eerst naar het begin van het woord. Kijk dan naar het eind."
+  },
+  {
+   "key": "tip: ken je al een stukje van het woord? zoals ijs in ijsje? dan ben je al bijna klaar!",
+   "text": "Tip: ken je al een stukje van het woord? Zoals ijs in ijsje? Dan ben je al bijna klaar!"
+  },
+  {
+   "key": "tip: lees het woord eerst stil in je hoofd. zeg het dan hardop.",
+   "text": "Tip: lees het woord eerst stil in je hoofd. Zeg het dan hardop."
+  },
+  {
+   "key": "tip: klopt het woord niet met de zin? lees het dan nog eens.",
+   "text": "Tip: klopt het woord niet met de zin? Lees het dan nog eens."
+  },
+  {
+   "key": "tip: bij een punt is de zin klaar. daar mag je even ademen.",
+   "text": "Tip: bij een punt is de zin klaar. Daar mag je even ademen."
+  },
+  {
+   "key": "tip: in geit en in ijs hoor je dezelfde klank. maar je schrijft het anders.",
+   "text": "Tip: in geit en in ijs hoor je dezelfde klank. Maar je schrijft het anders."
+  },
+  {
+   "key": "tip: in auto en in kou hoor je ook dezelfde klank. maar je schrijft het anders.",
+   "text": "Tip: in auto en in kou hoor je ook dezelfde klank. Maar je schrijft het anders."
+  },
+  {
+   "key": "tip: kat heeft één a, dat klinkt kort. maan heeft er twee, dat klinkt lang.",
+   "text": "Tip: kat heeft één a, dat klinkt kort. Maan heeft er twee, dat klinkt lang."
+  },
+  {
+   "key": "pas op: muis en neus lijken op elkaar. kijk goed naar de middelste letters!",
+   "text": "Pas op: muis en neus lijken op elkaar. Kijk goed naar de middelste letters!"
+  },
+  {
+   "key": "foutjes maken mag! daar leer je van. ik maak ook foutjes. bliep!",
+   "text": "Foutjes maken mag! Daar leer je van. Ik maak ook foutjes. Bliep!"
+  },
+  {
+   "key": "elke dag een beetje lezen maakt je supersnel. echt waar!",
+   "text": "Elke dag een beetje lezen maakt je supersnel. Echt waar!"
+  },
+  {
+   "key": "goed gewerkt,",
+   "text": "Goed gewerkt,"
+  },
+  {
+   "key": "welke machine nu?",
+   "text": "Welke machine nu?"
+  },
+  {
+   "key": "ik voel de energie! kies nog een machine.",
+   "text": "Ik voel de energie! Kies nog een machine."
+  },
+  {
+   "key": "bliep bliep, dat ging goed! wat gaan we nu doen?",
+   "text": "Bliep bliep, dat ging goed! Wat gaan we nu doen?"
+  },
+  {
+   "key": "hoi,",
+   "text": "Hoi,"
+  },
+  {
+   "key": "ik ben bliep, jouw robot. samen maken we het lab!",
+   "text": "Ik ben Bliep, jouw robot. Samen maken we het lab!"
+  },
+  {
+   "key": "daar ben je weer,",
+   "text": "Daar ben je weer,"
+  },
+  {
+   "key": "zullen we verder gaan?",
+   "text": "Zullen we verder gaan?"
+  },
+  {
+   "key": "goedemorgen,",
+   "text": "Goedemorgen,"
+  },
+  {
+   "key": "ik heb je gemist! fijn dat je er weer bent.",
+   "text": "Ik heb je gemist! Fijn dat je er weer bent."
+  },
+  {
+   "key": "zullen we samen aan het werk gaan?",
+   "text": "Zullen we samen aan het werk gaan?"
+  },
+  {
+   "key": "al 2 dagen op rij in het lab. knap hoor!",
+   "text": "Al 2 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "al 3 dagen op rij in het lab. knap hoor!",
+   "text": "Al 3 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "al 4 dagen op rij in het lab. knap hoor!",
+   "text": "Al 4 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "al 5 dagen op rij in het lab. knap hoor!",
+   "text": "Al 5 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "al 6 dagen op rij in het lab. knap hoor!",
+   "text": "Al 6 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "al 7 dagen op rij in het lab. knap hoor!",
+   "text": "Al 7 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "al 8 dagen op rij in het lab. knap hoor!",
+   "text": "Al 8 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "al 9 dagen op rij in het lab. knap hoor!",
+   "text": "Al 9 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "al 10 dagen op rij in het lab. knap hoor!",
+   "text": "Al 10 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "al 11 dagen op rij in het lab. knap hoor!",
+   "text": "Al 11 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "al 12 dagen op rij in het lab. knap hoor!",
+   "text": "Al 12 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "al 13 dagen op rij in het lab. knap hoor!",
+   "text": "Al 13 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "al 14 dagen op rij in het lab. knap hoor!",
+   "text": "Al 14 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "al 15 dagen op rij in het lab. knap hoor!",
+   "text": "Al 15 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "al 16 dagen op rij in het lab. knap hoor!",
+   "text": "Al 16 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "al 17 dagen op rij in het lab. knap hoor!",
+   "text": "Al 17 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "al 18 dagen op rij in het lab. knap hoor!",
+   "text": "Al 18 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "al 19 dagen op rij in het lab. knap hoor!",
+   "text": "Al 19 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "al 20 dagen op rij in het lab. knap hoor!",
+   "text": "Al 20 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "al 21 dagen op rij in het lab. knap hoor!",
+   "text": "Al 21 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "al 22 dagen op rij in het lab. knap hoor!",
+   "text": "Al 22 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "al 23 dagen op rij in het lab. knap hoor!",
+   "text": "Al 23 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "al 24 dagen op rij in het lab. knap hoor!",
+   "text": "Al 24 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "al 25 dagen op rij in het lab. knap hoor!",
+   "text": "Al 25 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "al 26 dagen op rij in het lab. knap hoor!",
+   "text": "Al 26 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "al 27 dagen op rij in het lab. knap hoor!",
+   "text": "Al 27 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "al 28 dagen op rij in het lab. knap hoor!",
+   "text": "Al 28 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "al 29 dagen op rij in het lab. knap hoor!",
+   "text": "Al 29 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "al 30 dagen op rij in het lab. knap hoor!",
+   "text": "Al 30 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "gisteren heb je 1 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 1 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 2 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 2 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 3 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 3 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 4 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 4 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 5 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 5 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 6 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 6 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 7 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 7 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 8 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 8 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 9 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 9 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 10 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 10 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 11 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 11 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 12 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 12 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 13 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 13 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 14 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 14 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 15 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 15 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 16 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 16 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 17 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 17 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 18 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 18 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 19 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 19 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 20 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 20 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 21 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 21 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 22 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 22 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 23 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 23 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 24 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 24 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 25 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 25 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 26 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 26 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 27 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 27 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 28 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 28 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 29 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 29 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 30 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 30 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 31 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 31 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 32 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 32 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 33 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 33 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 34 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 34 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 35 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 35 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 36 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 36 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 37 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 37 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 38 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 38 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 39 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 39 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "gisteren heb je 40 energie voor mij verdiend. dank je wel!",
+   "text": "Gisteren heb je 40 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "al",
+   "text": "Al"
+  },
+  {
+   "key": "dagen op rij in het lab. knap hoor!",
+   "text": "dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "gisteren heb je",
+   "text": "Gisteren heb je"
+  },
+  {
+   "key": "energie voor mij verdiend. dank je wel!",
+   "text": "energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag,",
+   "text": "Goedemiddag,"
+  },
+  {
+   "key": "goedenavond,",
+   "text": "Goedenavond,"
+  },
+  {
+   "key": "super,",
+   "text": "Super,"
+  },
+  {
+   "key": "je hebt 1 energie verdiend. bliep is blij!",
+   "text": "Je hebt 1 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "je hebt 2 energie verdiend. bliep is blij!",
+   "text": "Je hebt 2 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "je hebt 3 energie verdiend. bliep is blij!",
+   "text": "Je hebt 3 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "je hebt 4 energie verdiend. bliep is blij!",
+   "text": "Je hebt 4 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "je hebt 5 energie verdiend. bliep is blij!",
+   "text": "Je hebt 5 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "je hebt 6 energie verdiend. bliep is blij!",
+   "text": "Je hebt 6 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "je hebt 7 energie verdiend. bliep is blij!",
+   "text": "Je hebt 7 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "je hebt 8 energie verdiend. bliep is blij!",
+   "text": "Je hebt 8 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "je hebt 9 energie verdiend. bliep is blij!",
+   "text": "Je hebt 9 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "je hebt 10 energie verdiend. bliep is blij!",
+   "text": "Je hebt 10 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "je hebt 11 energie verdiend. bliep is blij!",
+   "text": "Je hebt 11 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "je hebt 12 energie verdiend. bliep is blij!",
+   "text": "Je hebt 12 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "je hebt 13 energie verdiend. bliep is blij!",
+   "text": "Je hebt 13 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "je hebt 14 energie verdiend. bliep is blij!",
+   "text": "Je hebt 14 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "je hebt 15 energie verdiend. bliep is blij!",
+   "text": "Je hebt 15 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "je hebt 16 energie verdiend. bliep is blij!",
+   "text": "Je hebt 16 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "je hebt 17 energie verdiend. bliep is blij!",
+   "text": "Je hebt 17 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "je hebt 18 energie verdiend. bliep is blij!",
+   "text": "Je hebt 18 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "je hebt 19 energie verdiend. bliep is blij!",
+   "text": "Je hebt 19 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "je hebt 20 energie verdiend. bliep is blij!",
+   "text": "Je hebt 20 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "je hebt 21 energie verdiend. bliep is blij!",
+   "text": "Je hebt 21 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "je hebt 22 energie verdiend. bliep is blij!",
+   "text": "Je hebt 22 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "je hebt 23 energie verdiend. bliep is blij!",
+   "text": "Je hebt 23 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "je hebt 24 energie verdiend. bliep is blij!",
+   "text": "Je hebt 24 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "je hebt 25 energie verdiend. bliep is blij!",
+   "text": "Je hebt 25 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "je hebt 26 energie verdiend. bliep is blij!",
+   "text": "Je hebt 26 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "je hebt 27 energie verdiend. bliep is blij!",
+   "text": "Je hebt 27 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "je hebt 28 energie verdiend. bliep is blij!",
+   "text": "Je hebt 28 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "je hebt 29 energie verdiend. bliep is blij!",
+   "text": "Je hebt 29 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "je hebt 30 energie verdiend. bliep is blij!",
+   "text": "Je hebt 30 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "je hebt",
+   "text": "Je hebt"
+  },
+  {
+   "key": "energie verdiend. bliep is blij!",
+   "text": "energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "goed gewerkt! welke machine nu?",
+   "text": "Goed gewerkt! Welke machine nu?"
+  },
+  {
+   "key": "hoi! ik ben bliep, jouw robot. samen maken we het lab!",
+   "text": "Hoi! Ik ben Bliep, jouw robot. Samen maken we het lab!"
+  },
+  {
+   "key": "daar ben je weer! zullen we verder gaan?",
+   "text": "Daar ben je weer! Zullen we verder gaan?"
+  },
+  {
+   "key": "goedemorgen! ik heb je gemist! fijn dat je er weer bent.",
+   "text": "Goedemorgen! Ik heb je gemist! Fijn dat je er weer bent."
+  },
+  {
+   "key": "goedemorgen! zullen we samen aan het werk gaan?",
+   "text": "Goedemorgen! Zullen we samen aan het werk gaan?"
+  },
+  {
+   "key": "goedemorgen! al 2 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemorgen! Al 2 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemorgen! al 3 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemorgen! Al 3 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemorgen! al 4 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemorgen! Al 4 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemorgen! al 5 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemorgen! Al 5 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemorgen! al 6 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemorgen! Al 6 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemorgen! al 7 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemorgen! Al 7 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemorgen! al 8 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemorgen! Al 8 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemorgen! al 9 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemorgen! Al 9 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemorgen! al 10 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemorgen! Al 10 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemorgen! al 11 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemorgen! Al 11 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemorgen! al 12 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemorgen! Al 12 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemorgen! al 13 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemorgen! Al 13 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemorgen! al 14 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemorgen! Al 14 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemorgen! al 15 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemorgen! Al 15 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemorgen! al 16 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemorgen! Al 16 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemorgen! al 17 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemorgen! Al 17 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemorgen! al 18 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemorgen! Al 18 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemorgen! al 19 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemorgen! Al 19 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemorgen! al 20 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemorgen! Al 20 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemorgen! al 21 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemorgen! Al 21 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemorgen! al 22 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemorgen! Al 22 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemorgen! al 23 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemorgen! Al 23 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemorgen! al 24 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemorgen! Al 24 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemorgen! al 25 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemorgen! Al 25 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemorgen! al 26 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemorgen! Al 26 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemorgen! al 27 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemorgen! Al 27 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemorgen! al 28 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemorgen! Al 28 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemorgen! al 29 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemorgen! Al 29 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemorgen! al 30 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemorgen! Al 30 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 1 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 1 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 2 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 2 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 3 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 3 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 4 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 4 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 5 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 5 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 6 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 6 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 7 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 7 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 8 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 8 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 9 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 9 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 10 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 10 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 11 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 11 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 12 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 12 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 13 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 13 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 14 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 14 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 15 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 15 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 16 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 16 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 17 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 17 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 18 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 18 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 19 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 19 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 20 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 20 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 21 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 21 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 22 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 22 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 23 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 23 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 24 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 24 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 25 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 25 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 26 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 26 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 27 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 27 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 28 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 28 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 29 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 29 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 30 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 30 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 31 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 31 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 32 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 32 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 33 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 33 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 34 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 34 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 35 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 35 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 36 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 36 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 37 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 37 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 38 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 38 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 39 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 39 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je 40 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemorgen! Gisteren heb je 40 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemorgen! al",
+   "text": "Goedemorgen! Al"
+  },
+  {
+   "key": "goedemorgen! gisteren heb je",
+   "text": "Goedemorgen! Gisteren heb je"
+  },
+  {
+   "key": "goedemiddag! ik heb je gemist! fijn dat je er weer bent.",
+   "text": "Goedemiddag! Ik heb je gemist! Fijn dat je er weer bent."
+  },
+  {
+   "key": "goedemiddag! zullen we samen aan het werk gaan?",
+   "text": "Goedemiddag! Zullen we samen aan het werk gaan?"
+  },
+  {
+   "key": "goedemiddag! al 2 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemiddag! Al 2 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemiddag! al 3 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemiddag! Al 3 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemiddag! al 4 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemiddag! Al 4 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemiddag! al 5 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemiddag! Al 5 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemiddag! al 6 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemiddag! Al 6 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemiddag! al 7 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemiddag! Al 7 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemiddag! al 8 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemiddag! Al 8 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemiddag! al 9 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemiddag! Al 9 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemiddag! al 10 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemiddag! Al 10 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemiddag! al 11 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemiddag! Al 11 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemiddag! al 12 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemiddag! Al 12 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemiddag! al 13 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemiddag! Al 13 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemiddag! al 14 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemiddag! Al 14 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemiddag! al 15 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemiddag! Al 15 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemiddag! al 16 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemiddag! Al 16 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemiddag! al 17 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemiddag! Al 17 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemiddag! al 18 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemiddag! Al 18 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemiddag! al 19 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemiddag! Al 19 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemiddag! al 20 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemiddag! Al 20 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemiddag! al 21 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemiddag! Al 21 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemiddag! al 22 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemiddag! Al 22 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemiddag! al 23 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemiddag! Al 23 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemiddag! al 24 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemiddag! Al 24 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemiddag! al 25 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemiddag! Al 25 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemiddag! al 26 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemiddag! Al 26 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemiddag! al 27 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemiddag! Al 27 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemiddag! al 28 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemiddag! Al 28 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemiddag! al 29 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemiddag! Al 29 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemiddag! al 30 dagen op rij in het lab. knap hoor!",
+   "text": "Goedemiddag! Al 30 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 1 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 1 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 2 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 2 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 3 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 3 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 4 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 4 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 5 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 5 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 6 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 6 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 7 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 7 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 8 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 8 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 9 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 9 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 10 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 10 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 11 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 11 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 12 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 12 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 13 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 13 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 14 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 14 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 15 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 15 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 16 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 16 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 17 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 17 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 18 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 18 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 19 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 19 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 20 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 20 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 21 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 21 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 22 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 22 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 23 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 23 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 24 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 24 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 25 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 25 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 26 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 26 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 27 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 27 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 28 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 28 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 29 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 29 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 30 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 30 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 31 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 31 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 32 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 32 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 33 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 33 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 34 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 34 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 35 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 35 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 36 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 36 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 37 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 37 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 38 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 38 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 39 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 39 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je 40 energie voor mij verdiend. dank je wel!",
+   "text": "Goedemiddag! Gisteren heb je 40 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedemiddag! al",
+   "text": "Goedemiddag! Al"
+  },
+  {
+   "key": "goedemiddag! gisteren heb je",
+   "text": "Goedemiddag! Gisteren heb je"
+  },
+  {
+   "key": "goedenavond! ik heb je gemist! fijn dat je er weer bent.",
+   "text": "Goedenavond! Ik heb je gemist! Fijn dat je er weer bent."
+  },
+  {
+   "key": "goedenavond! zullen we samen aan het werk gaan?",
+   "text": "Goedenavond! Zullen we samen aan het werk gaan?"
+  },
+  {
+   "key": "goedenavond! al 2 dagen op rij in het lab. knap hoor!",
+   "text": "Goedenavond! Al 2 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedenavond! al 3 dagen op rij in het lab. knap hoor!",
+   "text": "Goedenavond! Al 3 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedenavond! al 4 dagen op rij in het lab. knap hoor!",
+   "text": "Goedenavond! Al 4 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedenavond! al 5 dagen op rij in het lab. knap hoor!",
+   "text": "Goedenavond! Al 5 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedenavond! al 6 dagen op rij in het lab. knap hoor!",
+   "text": "Goedenavond! Al 6 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedenavond! al 7 dagen op rij in het lab. knap hoor!",
+   "text": "Goedenavond! Al 7 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedenavond! al 8 dagen op rij in het lab. knap hoor!",
+   "text": "Goedenavond! Al 8 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedenavond! al 9 dagen op rij in het lab. knap hoor!",
+   "text": "Goedenavond! Al 9 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedenavond! al 10 dagen op rij in het lab. knap hoor!",
+   "text": "Goedenavond! Al 10 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedenavond! al 11 dagen op rij in het lab. knap hoor!",
+   "text": "Goedenavond! Al 11 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedenavond! al 12 dagen op rij in het lab. knap hoor!",
+   "text": "Goedenavond! Al 12 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedenavond! al 13 dagen op rij in het lab. knap hoor!",
+   "text": "Goedenavond! Al 13 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedenavond! al 14 dagen op rij in het lab. knap hoor!",
+   "text": "Goedenavond! Al 14 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedenavond! al 15 dagen op rij in het lab. knap hoor!",
+   "text": "Goedenavond! Al 15 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedenavond! al 16 dagen op rij in het lab. knap hoor!",
+   "text": "Goedenavond! Al 16 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedenavond! al 17 dagen op rij in het lab. knap hoor!",
+   "text": "Goedenavond! Al 17 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedenavond! al 18 dagen op rij in het lab. knap hoor!",
+   "text": "Goedenavond! Al 18 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedenavond! al 19 dagen op rij in het lab. knap hoor!",
+   "text": "Goedenavond! Al 19 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedenavond! al 20 dagen op rij in het lab. knap hoor!",
+   "text": "Goedenavond! Al 20 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedenavond! al 21 dagen op rij in het lab. knap hoor!",
+   "text": "Goedenavond! Al 21 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedenavond! al 22 dagen op rij in het lab. knap hoor!",
+   "text": "Goedenavond! Al 22 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedenavond! al 23 dagen op rij in het lab. knap hoor!",
+   "text": "Goedenavond! Al 23 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedenavond! al 24 dagen op rij in het lab. knap hoor!",
+   "text": "Goedenavond! Al 24 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedenavond! al 25 dagen op rij in het lab. knap hoor!",
+   "text": "Goedenavond! Al 25 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedenavond! al 26 dagen op rij in het lab. knap hoor!",
+   "text": "Goedenavond! Al 26 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedenavond! al 27 dagen op rij in het lab. knap hoor!",
+   "text": "Goedenavond! Al 27 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedenavond! al 28 dagen op rij in het lab. knap hoor!",
+   "text": "Goedenavond! Al 28 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedenavond! al 29 dagen op rij in het lab. knap hoor!",
+   "text": "Goedenavond! Al 29 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedenavond! al 30 dagen op rij in het lab. knap hoor!",
+   "text": "Goedenavond! Al 30 dagen op rij in het lab. Knap hoor!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 1 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 1 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 2 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 2 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 3 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 3 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 4 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 4 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 5 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 5 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 6 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 6 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 7 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 7 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 8 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 8 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 9 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 9 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 10 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 10 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 11 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 11 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 12 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 12 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 13 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 13 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 14 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 14 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 15 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 15 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 16 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 16 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 17 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 17 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 18 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 18 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 19 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 19 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 20 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 20 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 21 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 21 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 22 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 22 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 23 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 23 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 24 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 24 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 25 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 25 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 26 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 26 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 27 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 27 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 28 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 28 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 29 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 29 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 30 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 30 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 31 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 31 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 32 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 32 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 33 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 33 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 34 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 34 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 35 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 35 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 36 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 36 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 37 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 37 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 38 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 38 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 39 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 39 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! gisteren heb je 40 energie voor mij verdiend. dank je wel!",
+   "text": "Goedenavond! Gisteren heb je 40 energie voor mij verdiend. Dank je wel!"
+  },
+  {
+   "key": "goedenavond! al",
+   "text": "Goedenavond! Al"
+  },
+  {
+   "key": "goedenavond! gisteren heb je",
+   "text": "Goedenavond! Gisteren heb je"
+  },
+  {
+   "key": "super! je hebt 1 energie verdiend. bliep is blij!",
+   "text": "Super! Je hebt 1 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "super! je hebt 2 energie verdiend. bliep is blij!",
+   "text": "Super! Je hebt 2 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "super! je hebt 3 energie verdiend. bliep is blij!",
+   "text": "Super! Je hebt 3 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "super! je hebt 4 energie verdiend. bliep is blij!",
+   "text": "Super! Je hebt 4 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "super! je hebt 5 energie verdiend. bliep is blij!",
+   "text": "Super! Je hebt 5 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "super! je hebt 6 energie verdiend. bliep is blij!",
+   "text": "Super! Je hebt 6 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "super! je hebt 7 energie verdiend. bliep is blij!",
+   "text": "Super! Je hebt 7 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "super! je hebt 8 energie verdiend. bliep is blij!",
+   "text": "Super! Je hebt 8 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "super! je hebt 9 energie verdiend. bliep is blij!",
+   "text": "Super! Je hebt 9 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "super! je hebt 10 energie verdiend. bliep is blij!",
+   "text": "Super! Je hebt 10 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "super! je hebt 11 energie verdiend. bliep is blij!",
+   "text": "Super! Je hebt 11 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "super! je hebt 12 energie verdiend. bliep is blij!",
+   "text": "Super! Je hebt 12 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "super! je hebt 13 energie verdiend. bliep is blij!",
+   "text": "Super! Je hebt 13 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "super! je hebt 14 energie verdiend. bliep is blij!",
+   "text": "Super! Je hebt 14 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "super! je hebt 15 energie verdiend. bliep is blij!",
+   "text": "Super! Je hebt 15 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "super! je hebt 16 energie verdiend. bliep is blij!",
+   "text": "Super! Je hebt 16 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "super! je hebt 17 energie verdiend. bliep is blij!",
+   "text": "Super! Je hebt 17 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "super! je hebt 18 energie verdiend. bliep is blij!",
+   "text": "Super! Je hebt 18 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "super! je hebt 19 energie verdiend. bliep is blij!",
+   "text": "Super! Je hebt 19 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "super! je hebt 20 energie verdiend. bliep is blij!",
+   "text": "Super! Je hebt 20 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "super! je hebt 21 energie verdiend. bliep is blij!",
+   "text": "Super! Je hebt 21 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "super! je hebt 22 energie verdiend. bliep is blij!",
+   "text": "Super! Je hebt 22 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "super! je hebt 23 energie verdiend. bliep is blij!",
+   "text": "Super! Je hebt 23 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "super! je hebt 24 energie verdiend. bliep is blij!",
+   "text": "Super! Je hebt 24 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "super! je hebt 25 energie verdiend. bliep is blij!",
+   "text": "Super! Je hebt 25 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "super! je hebt 26 energie verdiend. bliep is blij!",
+   "text": "Super! Je hebt 26 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "super! je hebt 27 energie verdiend. bliep is blij!",
+   "text": "Super! Je hebt 27 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "super! je hebt 28 energie verdiend. bliep is blij!",
+   "text": "Super! Je hebt 28 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "super! je hebt 29 energie verdiend. bliep is blij!",
+   "text": "Super! Je hebt 29 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "super! je hebt 30 energie verdiend. bliep is blij!",
+   "text": "Super! Je hebt 30 energie verdiend. Bliep is blij!"
+  },
+  {
+   "key": "super! je hebt",
+   "text": "Super! Je hebt"
+  },
+  {
+   "key": "jouw record:",
+   "text": "Jouw record:"
+  },
+  {
+   "key": "seconden. lukt het nog sneller?",
+   "text": "seconden. Lukt het nog sneller?"
+  },
+  {
+   "key": "nieuw record!",
+   "text": "Nieuw record!"
+  },
+  {
+   "key": "seconden",
+   "text": "seconden"
+  },
+  {
+   "key": "je oude record was",
+   "text": "Je oude record was"
+  },
+  {
+   "key": "seconden.",
+   "text": "seconden."
+  },
+  {
+   "key": "je eerste record!",
+   "text": "Je eerste record!"
+  },
+  {
+   "key": "goed gelezen!",
+   "text": "Goed gelezen!"
+  },
+  {
+   "key": "je record is",
+   "text": "Je record is"
+  },
+  {
+   "key": "seconden. zet hem op!",
+   "text": "seconden. Zet hem op!"
+  },
+  {
+   "key": "0",
+   "text": "0"
+  },
+  {
+   "key": "1",
+   "text": "1"
+  },
+  {
+   "key": "2",
+   "text": "2"
+  },
+  {
+   "key": "3",
+   "text": "3"
+  },
+  {
+   "key": "4",
+   "text": "4"
+  },
+  {
+   "key": "5",
+   "text": "5"
+  },
+  {
+   "key": "6",
+   "text": "6"
+  },
+  {
+   "key": "7",
+   "text": "7"
+  },
+  {
+   "key": "8",
+   "text": "8"
+  },
+  {
+   "key": "9",
+   "text": "9"
+  },
+  {
+   "key": "10",
+   "text": "10"
+  },
+  {
+   "key": "11",
+   "text": "11"
+  },
+  {
+   "key": "12",
+   "text": "12"
+  },
+  {
+   "key": "13",
+   "text": "13"
+  },
+  {
+   "key": "14",
+   "text": "14"
+  },
+  {
+   "key": "15",
+   "text": "15"
+  },
+  {
+   "key": "16",
+   "text": "16"
+  },
+  {
+   "key": "17",
+   "text": "17"
+  },
+  {
+   "key": "18",
+   "text": "18"
+  },
+  {
+   "key": "19",
+   "text": "19"
+  },
+  {
+   "key": "20",
+   "text": "20"
+  },
+  {
+   "key": "21",
+   "text": "21"
+  },
+  {
+   "key": "22",
+   "text": "22"
+  },
+  {
+   "key": "23",
+   "text": "23"
+  },
+  {
+   "key": "24",
+   "text": "24"
+  },
+  {
+   "key": "25",
+   "text": "25"
+  },
+  {
+   "key": "26",
+   "text": "26"
+  },
+  {
+   "key": "27",
+   "text": "27"
+  },
+  {
+   "key": "28",
+   "text": "28"
+  },
+  {
+   "key": "29",
+   "text": "29"
+  },
+  {
+   "key": "30",
+   "text": "30"
+  },
+  {
+   "key": "31",
+   "text": "31"
+  },
+  {
+   "key": "32",
+   "text": "32"
+  },
+  {
+   "key": "33",
+   "text": "33"
+  },
+  {
+   "key": "34",
+   "text": "34"
+  },
+  {
+   "key": "35",
+   "text": "35"
+  },
+  {
+   "key": "36",
+   "text": "36"
+  },
+  {
+   "key": "37",
+   "text": "37"
+  },
+  {
+   "key": "38",
+   "text": "38"
+  },
+  {
+   "key": "39",
+   "text": "39"
+  },
+  {
+   "key": "40",
+   "text": "40"
+  },
+  {
+   "key": "41",
+   "text": "41"
+  },
+  {
+   "key": "42",
+   "text": "42"
+  },
+  {
+   "key": "43",
+   "text": "43"
+  },
+  {
+   "key": "44",
+   "text": "44"
+  },
+  {
+   "key": "45",
+   "text": "45"
+  },
+  {
+   "key": "46",
+   "text": "46"
+  },
+  {
+   "key": "47",
+   "text": "47"
+  },
+  {
+   "key": "48",
+   "text": "48"
+  },
+  {
+   "key": "49",
+   "text": "49"
+  },
+  {
+   "key": "50",
+   "text": "50"
+  },
+  {
+   "key": "51",
+   "text": "51"
+  },
+  {
+   "key": "52",
+   "text": "52"
+  },
+  {
+   "key": "53",
+   "text": "53"
+  },
+  {
+   "key": "54",
+   "text": "54"
+  },
+  {
+   "key": "55",
+   "text": "55"
+  },
+  {
+   "key": "56",
+   "text": "56"
+  },
+  {
+   "key": "57",
+   "text": "57"
+  },
+  {
+   "key": "58",
+   "text": "58"
+  },
+  {
+   "key": "59",
+   "text": "59"
+  },
+  {
+   "key": "60",
+   "text": "60"
+  },
+  {
+   "key": "61",
+   "text": "61"
+  },
+  {
+   "key": "62",
+   "text": "62"
+  },
+  {
+   "key": "63",
+   "text": "63"
+  },
+  {
+   "key": "64",
+   "text": "64"
+  },
+  {
+   "key": "65",
+   "text": "65"
+  },
+  {
+   "key": "66",
+   "text": "66"
+  },
+  {
+   "key": "67",
+   "text": "67"
+  },
+  {
+   "key": "68",
+   "text": "68"
+  },
+  {
+   "key": "69",
+   "text": "69"
+  },
+  {
+   "key": "70",
+   "text": "70"
+  },
+  {
+   "key": "71",
+   "text": "71"
+  },
+  {
+   "key": "72",
+   "text": "72"
+  },
+  {
+   "key": "73",
+   "text": "73"
+  },
+  {
+   "key": "74",
+   "text": "74"
+  },
+  {
+   "key": "75",
+   "text": "75"
+  },
+  {
+   "key": "76",
+   "text": "76"
+  },
+  {
+   "key": "77",
+   "text": "77"
+  },
+  {
+   "key": "78",
+   "text": "78"
+  },
+  {
+   "key": "79",
+   "text": "79"
+  },
+  {
+   "key": "80",
+   "text": "80"
+  },
+  {
+   "key": "81",
+   "text": "81"
+  },
+  {
+   "key": "82",
+   "text": "82"
+  },
+  {
+   "key": "83",
+   "text": "83"
+  },
+  {
+   "key": "84",
+   "text": "84"
+  },
+  {
+   "key": "85",
+   "text": "85"
+  },
+  {
+   "key": "86",
+   "text": "86"
+  },
+  {
+   "key": "87",
+   "text": "87"
+  },
+  {
+   "key": "88",
+   "text": "88"
+  },
+  {
+   "key": "89",
+   "text": "89"
+  },
+  {
+   "key": "90",
+   "text": "90"
+  },
+  {
+   "key": "91",
+   "text": "91"
+  },
+  {
+   "key": "92",
+   "text": "92"
+  },
+  {
+   "key": "93",
+   "text": "93"
+  },
+  {
+   "key": "94",
+   "text": "94"
+  },
+  {
+   "key": "95",
+   "text": "95"
+  },
+  {
+   "key": "96",
+   "text": "96"
+  },
+  {
+   "key": "97",
+   "text": "97"
+  },
+  {
+   "key": "98",
+   "text": "98"
+  },
+  {
+   "key": "99",
+   "text": "99"
+  },
+  {
+   "key": "100",
+   "text": "100"
+  },
+  {
+   "key": "101",
+   "text": "101"
+  },
+  {
+   "key": "102",
+   "text": "102"
+  },
+  {
+   "key": "103",
+   "text": "103"
+  },
+  {
+   "key": "104",
+   "text": "104"
+  },
+  {
+   "key": "105",
+   "text": "105"
+  },
+  {
+   "key": "106",
+   "text": "106"
+  },
+  {
+   "key": "107",
+   "text": "107"
+  },
+  {
+   "key": "108",
+   "text": "108"
+  },
+  {
+   "key": "109",
+   "text": "109"
+  },
+  {
+   "key": "110",
+   "text": "110"
+  },
+  {
+   "key": "111",
+   "text": "111"
+  },
+  {
+   "key": "112",
+   "text": "112"
+  },
+  {
+   "key": "113",
+   "text": "113"
+  },
+  {
+   "key": "114",
+   "text": "114"
+  },
+  {
+   "key": "115",
+   "text": "115"
+  },
+  {
+   "key": "116",
+   "text": "116"
+  },
+  {
+   "key": "117",
+   "text": "117"
+  },
+  {
+   "key": "118",
+   "text": "118"
+  },
+  {
+   "key": "119",
+   "text": "119"
+  },
+  {
+   "key": "120",
+   "text": "120"
+  },
+  {
+   "key": "121",
+   "text": "121"
+  },
+  {
+   "key": "122",
+   "text": "122"
+  },
+  {
+   "key": "123",
+   "text": "123"
+  },
+  {
+   "key": "124",
+   "text": "124"
+  },
+  {
+   "key": "125",
+   "text": "125"
+  },
+  {
+   "key": "126",
+   "text": "126"
+  },
+  {
+   "key": "127",
+   "text": "127"
+  },
+  {
+   "key": "128",
+   "text": "128"
+  },
+  {
+   "key": "129",
+   "text": "129"
+  },
+  {
+   "key": "130",
+   "text": "130"
+  },
+  {
+   "key": "131",
+   "text": "131"
+  },
+  {
+   "key": "132",
+   "text": "132"
+  },
+  {
+   "key": "133",
+   "text": "133"
+  },
+  {
+   "key": "134",
+   "text": "134"
+  },
+  {
+   "key": "135",
+   "text": "135"
+  },
+  {
+   "key": "136",
+   "text": "136"
+  },
+  {
+   "key": "137",
+   "text": "137"
+  },
+  {
+   "key": "138",
+   "text": "138"
+  },
+  {
+   "key": "139",
+   "text": "139"
+  },
+  {
+   "key": "140",
+   "text": "140"
+  },
+  {
+   "key": "141",
+   "text": "141"
+  },
+  {
+   "key": "142",
+   "text": "142"
+  },
+  {
+   "key": "143",
+   "text": "143"
+  },
+  {
+   "key": "144",
+   "text": "144"
+  },
+  {
+   "key": "145",
+   "text": "145"
+  },
+  {
+   "key": "146",
+   "text": "146"
+  },
+  {
+   "key": "147",
+   "text": "147"
+  },
+  {
+   "key": "148",
+   "text": "148"
+  },
+  {
+   "key": "149",
+   "text": "149"
+  },
+  {
+   "key": "150",
+   "text": "150"
+  },
+  {
+   "key": "151",
+   "text": "151"
+  },
+  {
+   "key": "152",
+   "text": "152"
+  },
+  {
+   "key": "153",
+   "text": "153"
+  },
+  {
+   "key": "154",
+   "text": "154"
+  },
+  {
+   "key": "155",
+   "text": "155"
+  },
+  {
+   "key": "156",
+   "text": "156"
+  },
+  {
+   "key": "157",
+   "text": "157"
+  },
+  {
+   "key": "158",
+   "text": "158"
+  },
+  {
+   "key": "159",
+   "text": "159"
+  },
+  {
+   "key": "160",
+   "text": "160"
+  },
+  {
+   "key": "161",
+   "text": "161"
+  },
+  {
+   "key": "162",
+   "text": "162"
+  },
+  {
+   "key": "163",
+   "text": "163"
+  },
+  {
+   "key": "164",
+   "text": "164"
+  },
+  {
+   "key": "165",
+   "text": "165"
+  },
+  {
+   "key": "166",
+   "text": "166"
+  },
+  {
+   "key": "167",
+   "text": "167"
+  },
+  {
+   "key": "168",
+   "text": "168"
+  },
+  {
+   "key": "169",
+   "text": "169"
+  },
+  {
+   "key": "170",
+   "text": "170"
+  },
+  {
+   "key": "171",
+   "text": "171"
+  },
+  {
+   "key": "172",
+   "text": "172"
+  },
+  {
+   "key": "173",
+   "text": "173"
+  },
+  {
+   "key": "174",
+   "text": "174"
+  },
+  {
+   "key": "175",
+   "text": "175"
+  },
+  {
+   "key": "176",
+   "text": "176"
+  },
+  {
+   "key": "177",
+   "text": "177"
+  },
+  {
+   "key": "178",
+   "text": "178"
+  },
+  {
+   "key": "179",
+   "text": "179"
+  },
+  {
+   "key": "180",
+   "text": "180"
+  },
+  {
+   "key": "181",
+   "text": "181"
+  },
+  {
+   "key": "182",
+   "text": "182"
+  },
+  {
+   "key": "183",
+   "text": "183"
+  },
+  {
+   "key": "184",
+   "text": "184"
+  },
+  {
+   "key": "185",
+   "text": "185"
+  },
+  {
+   "key": "186",
+   "text": "186"
+  },
+  {
+   "key": "187",
+   "text": "187"
+  },
+  {
+   "key": "188",
+   "text": "188"
+  },
+  {
+   "key": "189",
+   "text": "189"
+  },
+  {
+   "key": "190",
+   "text": "190"
+  },
+  {
+   "key": "191",
+   "text": "191"
+  },
+  {
+   "key": "192",
+   "text": "192"
+  },
+  {
+   "key": "193",
+   "text": "193"
+  },
+  {
+   "key": "194",
+   "text": "194"
+  },
+  {
+   "key": "195",
+   "text": "195"
+  },
+  {
+   "key": "196",
+   "text": "196"
+  },
+  {
+   "key": "197",
+   "text": "197"
+  },
+  {
+   "key": "198",
+   "text": "198"
+  },
+  {
+   "key": "199",
+   "text": "199"
+  },
+  {
+   "key": "200",
+   "text": "200"
+  },
+  {
+   "key": "vis",
+   "text": "vis"
+  },
+  {
+   "key": "kaas",
+   "text": "kaas"
+  },
+  {
+   "key": "raam",
+   "text": "raam"
+  },
+  {
+   "key": "aap",
+   "text": "aap"
+  },
+  {
+   "key": "kip",
+   "text": "kip"
+  },
+  {
+   "key": "maan",
+   "text": "maan"
+  },
+  {
+   "key": "taart",
+   "text": "taart"
+  },
+  {
+   "key": "roos",
+   "text": "roos"
+  },
+  {
+   "key": "oor",
+   "text": "oor"
+  },
+  {
+   "key": "peer",
+   "text": "peer"
+  },
+  {
+   "key": "pet",
+   "text": "pet"
+  },
+  {
+   "key": "pen",
+   "text": "pen"
+  },
+  {
+   "key": "boot",
+   "text": "boot"
+  },
+  {
+   "key": "boom",
+   "text": "boom"
+  },
+  {
+   "key": "koe",
+   "text": "koe"
+  },
+  {
+   "key": "bed",
+   "text": "bed"
+  },
+  {
+   "key": "hoed",
+   "text": "hoed"
+  },
+  {
+   "key": "ijs",
+   "text": "ijs"
+  },
+  {
+   "key": "zeep",
+   "text": "zeep"
+  },
+  {
+   "key": "kat",
+   "text": "kat"
+  },
+  {
+   "key": "hond",
+   "text": "hond"
+  },
+  {
+   "key": "bus",
+   "text": "bus"
+  },
+  {
+   "key": "sok",
+   "text": "sok"
+  },
+  {
+   "key": "jas",
+   "text": "jas"
+  },
+  {
+   "key": "neus",
+   "text": "neus"
+  },
+  {
+   "key": "deur",
+   "text": "deur"
+  },
+  {
+   "key": "vuur",
+   "text": "vuur"
+  },
+  {
+   "key": "lamp",
+   "text": "lamp"
+  },
+  {
+   "key": "bel",
+   "text": "bel"
+  },
+  {
+   "key": "muis",
+   "text": "muis"
+  },
+  {
+   "key": "ei",
+   "text": "ei"
+  },
+  {
+   "key": "geit",
+   "text": "geit"
+  },
+  {
+   "key": "fiets",
+   "text": "fiets"
+  },
+  {
+   "key": "auto",
+   "text": "auto"
+  },
+  {
+   "key": "ik",
+   "text": "ik"
+  },
+  {
+   "key": "is",
+   "text": "is"
+  },
+  {
+   "key": "maar",
+   "text": "maar"
+  },
+  {
+   "key": "ver",
+   "text": "ver"
+  },
+  {
+   "key": "rem",
+   "text": "rem"
+  },
+  {
+   "key": "en",
+   "text": "en"
+  },
+  {
+   "key": "een",
+   "text": "een"
+  },
+  {
+   "key": "nee",
+   "text": "nee"
+  },
+  {
+   "key": "ook",
+   "text": "ook"
+  },
+  {
+   "key": "ster",
+   "text": "ster"
+  },
+  {
+   "key": "de",
+   "text": "de"
+  },
+  {
+   "key": "het",
+   "text": "het"
+  },
+  {
+   "key": "hij",
+   "text": "hij"
+  },
+  {
+   "key": "zij",
+   "text": "zij"
+  },
+  {
+   "key": "kijk",
+   "text": "kijk"
+  },
+  {
+   "key": "mijn",
+   "text": "mijn"
+  },
+  {
+   "key": "wat",
+   "text": "wat"
+  },
+  {
+   "key": "nu",
+   "text": "nu"
+  },
+  {
+   "key": "ja",
+   "text": "ja"
+  },
+  {
+   "key": "op",
+   "text": "op"
+  },
+  {
+   "key": "dat",
+   "text": "dat"
+  },
+  {
+   "key": "wij",
+   "text": "wij"
+  },
+  {
+   "key": "niet",
+   "text": "niet"
+  },
+  {
+   "key": "leuk",
+   "text": "leuk"
+  },
+  {
+   "key": "hier",
+   "text": "hier"
+  },
+  {
+   "key": "loop",
+   "text": "loop"
+  },
+  {
+   "key": "kou",
+   "text": "kou"
+  },
+  {
+   "key": "goed",
+   "text": "goed"
+  },
+  {
+   "key": "gaan",
+   "text": "gaan"
+  },
+  {
+   "key": "uit",
+   "text": "uit"
+  },
+  {
+   "key": "fijn",
+   "text": "fijn"
+  },
+  {
+   "key": "mag",
+   "text": "mag"
+  },
+  {
+   "key": "nog",
+   "text": "nog"
+  },
+  {
+   "key": "doos",
+   "text": "doos"
+  },
+  {
+   "key": "bal",
+   "text": "bal"
+  },
+  {
+   "key": "huis",
+   "text": "huis"
+  },
+  {
+   "key": "er",
+   "text": "er"
+  },
+  {
+   "key": "in",
+   "text": "in"
+  },
+  {
+   "key": "naar",
+   "text": "naar"
+  },
+  {
+   "key": "aan",
+   "text": "aan"
+  },
+  {
+   "key": "eet",
+   "text": "eet"
+  },
+  {
+   "key": "met",
+   "text": "met"
+  },
+  {
+   "key": "zit",
+   "text": "zit"
+  },
+  {
+   "key": "moe",
+   "text": "moe"
+  },
+  {
+   "key": "rood",
+   "text": "rood"
+  },
+  {
+   "key": "daar",
+   "text": "daar"
+  },
+  {
+   "key": "zijn",
+   "text": "zijn"
+  },
+  {
+   "key": "hoe",
+   "text": "hoe"
+  },
+  {
+   "key": "doe",
+   "text": "doe"
+  },
+  {
+   "key": "pak",
+   "text": "pak"
+  },
+  {
+   "key": "pakt",
+   "text": "pakt"
+  },
+  {
+   "key": "zwemt",
+   "text": "zwemt"
+  },
+  {
+   "key": "zo",
+   "text": "zo"
+  },
+  {
+   "key": "warm",
+   "text": "warm"
+  },
+  {
+   "key": "dan",
+   "text": "dan"
+  },
+  {
+   "key": "bliep",
+   "text": "bliep"
+  },
+  {
+   "key": "wil",
+   "text": "wil"
+  },
+  {
+   "key": "lab",
+   "text": "lab"
+  },
+  {
+   "key": "blij",
+   "text": "blij"
+  },
+  {
+   "key": "zie",
+   "text": "zie"
+  },
+  {
+   "key": "ziet",
+   "text": "ziet"
+  },
+  {
+   "key": "zien",
+   "text": "zien"
+  },
+  {
+   "key": "sloot",
+   "text": "sloot"
+  },
+  {
+   "key": "rolt",
+   "text": "rolt"
+  },
+  {
+   "key": "wie",
+   "text": "wie"
+  },
+  {
+   "key": "koud",
+   "text": "koud"
+  },
+  {
+   "key": "piep",
+   "text": "piep"
+  },
+  {
+   "key": "vol",
+   "text": "vol"
+  },
+  {
+   "key": "weg",
+   "text": "weg"
+  },
+  {
+   "key": "heeft",
+   "text": "heeft"
+  },
+  {
+   "key": "krijgt",
+   "text": "krijgt"
+  },
+  {
+   "key": "klein",
+   "text": "klein"
+  },
+  {
+   "key": "zegt",
+   "text": "zegt"
+  },
+  {
+   "key": "thuis",
+   "text": "thuis"
+  },
+  {
+   "key": "bliep wil een ei",
+   "text": "Bliep wil een ei"
+  },
+  {
+   "key": "bliep zit in het lab.",
+   "text": "Bliep zit in het lab."
+  },
+  {
+   "key": "hij is moe.",
+   "text": "Hij is moe."
+  },
+  {
+   "key": "hij wil een ei.",
+   "text": "Hij wil een ei."
+  },
+  {
+   "key": "ik pak een ei uit de doos.",
+   "text": "Ik pak een ei uit de doos."
+  },
+  {
+   "key": "nu is bliep blij!",
+   "text": "Nu is Bliep blij!"
+  },
+  {
+   "key": "de vis",
+   "text": "De vis"
+  },
+  {
+   "key": "ik zie een vis in de sloot.",
+   "text": "Ik zie een vis in de sloot."
+  },
+  {
+   "key": "de vis is rood.",
+   "text": "De vis is rood."
+  },
+  {
+   "key": "hij zwemt.",
+   "text": "Hij zwemt."
+  },
+  {
+   "key": "bliep wil de vis zien.",
+   "text": "Bliep wil de vis zien."
+  },
+  {
+   "key": "maar de vis is weg!",
+   "text": "Maar de vis is weg!"
+  },
+  {
+   "key": "bliep en de bal",
+   "text": "Bliep en de bal"
+  },
+  {
+   "key": "bliep heeft een bal.",
+   "text": "Bliep heeft een bal."
+  },
+  {
+   "key": "hij rolt de bal.",
+   "text": "Hij rolt de bal."
+  },
+  {
+   "key": "de bal rolt naar de deur.",
+   "text": "De bal rolt naar de deur."
+  },
+  {
+   "key": "daar zit de kat.",
+   "text": "Daar zit de kat."
+  },
+  {
+   "key": "de kat pakt de bal!",
+   "text": "De kat pakt de bal!"
+  },
+  {
+   "key": "het is koud",
+   "text": "Het is koud"
+  },
+  {
+   "key": "het is koud in het lab.",
+   "text": "Het is koud in het lab."
+  },
+  {
+   "key": "bliep is zo koud.",
+   "text": "Bliep is zo koud."
+  },
+  {
+   "key": "ik pak een jas.",
+   "text": "Ik pak een jas."
+  },
+  {
+   "key": "ik doe bliep een jas aan.",
+   "text": "Ik doe Bliep een jas aan."
+  },
+  {
+   "key": "nu is bliep warm.",
+   "text": "Nu is Bliep warm."
+  },
+  {
+   "key": "de muis",
+   "text": "De muis"
+  },
+  {
+   "key": "er zit een muis in het lab.",
+   "text": "Er zit een muis in het lab."
+  },
+  {
+   "key": "de muis is klein.",
+   "text": "De muis is klein."
+  },
+  {
+   "key": "hij eet kaas.",
+   "text": "Hij eet kaas."
+  },
+  {
+   "key": "de muis zegt: piep!",
+   "text": "De muis zegt: piep!"
+  },
+  {
+   "key": "bliep zegt: bliep!",
+   "text": "Bliep zegt: bliep!"
+  },
+  {
+   "key": "naar huis",
+   "text": "Naar huis"
+  },
+  {
+   "key": "bliep en ik gaan naar huis.",
+   "text": "Bliep en ik gaan naar huis."
+  },
+  {
+   "key": "wij gaan met de bus.",
+   "text": "Wij gaan met de bus."
+  },
+  {
+   "key": "de bus is vol.",
+   "text": "De bus is vol."
+  },
+  {
+   "key": "wij zien een boom en een koe.",
+   "text": "Wij zien een boom en een koe."
+  },
+  {
+   "key": "dan zijn wij thuis.",
+   "text": "Dan zijn wij thuis."
+  }
+ ],
+ "names": [
+  "Aaron",
+  "Abdel",
+  "Adam",
+  "Ahmed",
+  "Aiden",
+  "Alexander",
+  "Ali",
+  "Amir",
+  "Anas",
+  "Andries",
+  "Arjen",
+  "Arthur",
+  "Ayoub",
+  "Bart",
+  "Bas",
+  "Bastiaan",
+  "Ben",
+  "Benjamin",
+  "Bilal",
+  "Bob",
+  "Boaz",
+  "Boris",
+  "Bram",
+  "Brent",
+  "Casper",
+  "Cas",
+  "Daan",
+  "Dani",
+  "David",
+  "Dean",
+  "Dex",
+  "Dirk",
+  "Dylan",
+  "Elias",
+  "Emir",
+  "Emre",
+  "Erik",
+  "Ezra",
+  "Fabian",
+  "Fedde",
+  "Felix",
+  "Finn",
+  "Floris",
+  "Gijs",
+  "Guus",
+  "Hamza",
+  "Hidde",
+  "Hugo",
+  "Ibrahim",
+  "Ilyas",
+  "Isa",
+  "Ivan",
+  "Jack",
+  "Jacob",
+  "Jaap",
+  "James",
+  "Jan",
+  "Jasper",
+  "Jayden",
+  "Jens",
+  "Jesse",
+  "Jim",
+  "Job",
+  "Joep",
+  "Johannes",
+  "Jonas",
+  "Joris",
+  "Josh",
+  "Joshua",
+  "Jurre",
+  "Kai",
+  "Kasper",
+  "Kees",
+  "Kevin",
+  "Koen",
+  "Lars",
+  "Lasse",
+  "Lauren",
+  "Lenn",
+  "Leo",
+  "Levi",
+  "Liam",
+  "Lex",
+  "Lorenzo",
+  "Loek",
+  "Luca",
+  "Lucas",
+  "Luuk",
+  "Maarten",
+  "Max",
+  "Mats",
+  "Matteo",
+  "Mees",
+  "Mehmet",
+  "Melle",
+  "Merijn",
+  "Micha",
+  "Milan",
+  "Mike",
+  "Mohamed",
+  "Morris",
+  "Mustafa",
+  "Naud",
+  "Nick",
+  "Niek",
+  "Niels",
+  "Noah",
+  "Noud",
+  "Nout",
+  "Olivier",
+  "Omar",
+  "Oscar",
+  "Otis",
+  "Owen",
+  "Pepijn",
+  "Pieter",
+  "Piet",
+  "Pim",
+  "Quinn",
+  "Rayan",
+  "Rens",
+  "Rick",
+  "Robin",
+  "Roman",
+  "Ruben",
+  "Rutger",
+  "Sam",
+  "Sami",
+  "Sander",
+  "Sem",
+  "Senn",
+  "Siem",
+  "Simon",
+  "Sepp",
+  "Sven",
+  "Teun",
+  "Thijs",
+  "Thomas",
+  "Tijn",
+  "Tim",
+  "Timo",
+  "Tobias",
+  "Tom",
+  "Tommy",
+  "Twan",
+  "Vince",
+  "Wessel",
+  "Willem",
+  "Wout",
+  "Wouter",
+  "Xavi",
+  "Yassin",
+  "Yusuf",
+  "Zayd",
+  "Aisha",
+  "Amber",
+  "Amira",
+  "Amy",
+  "Anna",
+  "Anne",
+  "Annabel",
+  "Babette",
+  "Bente",
+  "Benthe",
+  "Bo",
+  "Britt",
+  "Carmen",
+  "Charlotte",
+  "Chloe",
+  "Daphne",
+  "Dewi",
+  "Dina",
+  "Dunya",
+  "Ella",
+  "Elif",
+  "Elin",
+  "Eline",
+  "Elise",
+  "Eliza",
+  "Emma",
+  "Esmee",
+  "Esther",
+  "Eva",
+  "Evi",
+  "Evy",
+  "Fay",
+  "Fenna",
+  "Femke",
+  "Fien",
+  "Fleur",
+  "Floor",
+  "Frederique",
+  "Hanna",
+  "Hannah",
+  "Hailey",
+  "Imane",
+  "Ilse",
+  "Iris",
+  "Isabel",
+  "Isabella",
+  "Ivy",
+  "Jade",
+  "Jasmijn",
+  "Jet",
+  "Jill",
+  "Julia",
+  "Juul",
+  "Kiki",
+  "Laura",
+  "Layla",
+  "Lena",
+  "Lieke",
+  "Lina",
+  "Linde",
+  "Lisa",
+  "Liv",
+  "Lize",
+  "Lot",
+  "Lotte",
+  "Lou",
+  "Louise",
+  "Luna",
+  "Lynn",
+  "Maartje",
+  "Maria",
+  "Marit",
+  "Maud",
+  "Maya",
+  "Meis",
+  "Merel",
+  "Mila",
+  "Milou",
+  "Mira",
+  "Mirthe",
+  "Nina",
+  "Noor",
+  "Noa",
+  "Nora",
+  "Norah",
+  "Olivia",
+  "Puck",
+  "Rosa",
+  "Roos",
+  "Rosalie",
+  "Saar",
+  "Sara",
+  "Sarah",
+  "Selin",
+  "Sofie",
+  "Sophie",
+  "Sophia",
+  "Sanne",
+  "Sterre",
+  "Suze",
+  "Tess",
+  "Tessa",
+  "Valerie",
+  "Vera",
+  "Veerle",
+  "Vajen",
+  "Yara",
+  "Yasmin",
+  "Zara",
+  "Zoë",
+  "Zoey"
+ ]
+}

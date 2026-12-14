@@ -5,6 +5,7 @@ import { wordHTML, splitUnits } from './clusters.js';
 import { showBliep } from './bliep.js';
 import { speak, say, stopSpeaking } from './speech.js';
 import { rand, shuffle, pickRound } from './rounds.js';
+import { SAY } from './talk.js';
 import { PRAISE, sparks, renderRoundEnd, timerGroup, tell } from './ui.js';
 import {
   getState, addEnergy, recordWord, setFlashMs, getLastRound, setLastRound,
@@ -92,7 +93,7 @@ export function startWoordflits(root, { onExit }) {
   function readyTurn() {
     drawProgress();
     stage.innerHTML = '<p class="placeholder">Klaar? Kijk goed!</p>';
-    if (index === 0) tell(message, 'Het woord flitst maar heel even. Tik op Start!');
+    if (index === 0) tell(message, SAY.wfIntro);
     else message.textContent = 'Volgende woord!';
     choicesEl.innerHTML = '';
     bliep('blij');
@@ -128,7 +129,7 @@ export function startWoordflits(root, { onExit }) {
           wrong += 1;
           btn.classList.add('gone');
           if (wrong === 1) {
-            tell(message, 'Probeer nog eens!');
+            tell(message, SAY.tryAgain);
             bliep('denkt', 'wiggle');
           } else {
             showHint(target);
@@ -141,7 +142,7 @@ export function startWoordflits(root, { onExit }) {
   function showHint(target) {
     stage.innerHTML = `<span class="hint-tag">Kijk, hier staat het:</span>${wordHTML(target.word)}`;
     stage.onclick = () => speak(target.word);
-    tell(message, 'Kijk, hier staat het woord. Welk plaatje hoort erbij?');
+    tell(message, SAY.wfHint);
     bliep('blij');
     say(target.word);
   }
