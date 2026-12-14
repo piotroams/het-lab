@@ -28,6 +28,8 @@ function fresh() {
     stories: {},        // per verhaal: { read, firstTry, hints, totalMs }
     flashMs: 1500,      // Woordflits: hoe lang het woord zichtbaar is
     lastRounds: {},     // per machine: woorden uit de vorige ronde
+    levelDrop: {},      // per machine: hoeveel niveaus lager (vangnet)
+    lastModes: {},      // per machine: soort oefening van de laatste rondes
   };
 }
 
@@ -235,5 +237,40 @@ export function getLastRound(machine) {
 }
 export function setLastRound(machine, words) {
   state.lastRounds[machine] = words;
+  save();
+}
+
+// ---------- Niveaus ----------
+// Het niveau volgt de missie: Lichtmachine 1, Muziekmachine 2, IJsjesmachine 3,
+// Raket 4 (en als alles af is blijft het 4).
+export function missionLevel() {
+  return Math.min(4, mission().index + 1);
+}
+
+// Vangnet: ging een ronde moeizaam (minder dan de helft meteen goed), dan is de
+// volgende ronde van die machine één niveau lager. Gaat het weer goed (80% of
+// meer), dan klimt hij terug. Dit zeggen we niet hardop.
+export function machineLevel(machine) {
+  const drop = state.levelDrop?.[machine] || 0;
+  return Math.max(1, missionLevel() - drop);
+}
+
+export function recordRound(machine, good, total) {
+  if (!total) return;
+  state.levelDrop ||= {};
+  const drop = state.levelDrop[machine] || 0;
+  const ratio = good / total;
+  if (ratio < 0.5) state.levelDrop[machine] = Math.min(drop + 1, missionLevel() - 1);
+  else if (ratio >= 0.8 && drop > 0) state.levelDrop[machine] = drop - 1;
+  save();
+}
+
+// Welke soort oefening de laatste rondes was (om af te wisselen).
+export function getLastModes(machine) {
+  return state.lastModes?.[machine] || [];
+}
+export function setLastMode(machine, mode) {
+  state.lastModes ||= {};
+  state.lastModes[machine] = [mode, ...getLastModes(machine)].slice(0, 3);
   save();
 }

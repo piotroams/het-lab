@@ -4,7 +4,7 @@
 import { showBliep } from './bliep.js';
 import { speak, say } from './speech.js';
 import { tapLine, MISSION } from './talk.js';
-import { getState, getName, practisedToday } from './storage.js';
+import { getState, getName, practisedToday, missionLevel } from './storage.js';
 import { MISSIONS, currentMission, missionCharge, installNextPart } from './missions.js';
 import { machineSVG } from './machine-art.js';
 import { meterHTML, growMeters, meterHint, missionLine } from './mission-ui.js';
@@ -34,6 +34,7 @@ export function renderHome(root, opts) {
   const { energyTotal } = getState();
   const m = currentMission();
   const lit = practisedToday();
+  const stars = '⭐'.repeat(missionLevel());
 
   root.innerHTML = `
     <header class="topbar">
@@ -57,6 +58,7 @@ export function renderHome(root, opts) {
       ${MACHINES.map(x => `
         <button class="machine ready" data-id="${x.id}">
           <span class="light ${lit[x.id] ? 'on' : ''}" aria-hidden="true"></span>
+          <span class="stars" aria-label="niveau ${stars.length}">${stars}</span>
           <span class="icon" aria-hidden="true">${x.icon}</span>
           <span class="name">${x.name}</span>
         </button>`).join('')}
@@ -136,9 +138,10 @@ function celebrate(root, opts, mission) {
   root.querySelector('#cel-shelf').addEventListener('click', () => {
     const next = currentMission();
     renderHome(root, {
-      ...opts, withMission: !next.allDone, fresh: -1, then: [],
+      ...opts, withMission: !next.allDone, fresh: -1,
       made: mission.index,
       message: next.allDone ? MISSION.allDone : MISSION.next(next),
+      then: next.allDone ? [] : [MISSION.levelUp],
     });
   });
 }

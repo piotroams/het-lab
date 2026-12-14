@@ -446,3 +446,7 @@ button {
 #tl-end .wf-message { font-size: 1.1rem; margin: 0; }
 .btn-row { display: flex; gap: 10px; width: 100%; }
 .btn-row .btn { flex: 1; min-width: 0; padding-left: 6px; padding-right: 6px; font-size: 1.1rem; }
+
+/* Niveau: sterretjes op de oefenmachines. */
+.machine { position: relative; }
+.machine .stars { position: absolute; top: 6px; left: 8px; font-size: 0.75rem; letter-spacing: -2px; line-height: 1; }

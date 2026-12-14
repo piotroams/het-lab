@@ -68,6 +68,7 @@ export const MISSION = {
     : `Klik! Het onderdeel zit erin. Nog ${left} te gaan!`),
   done: (m, name) => `Hij doet het${comma(name)}! De ${m.name} is klaar. Wat knap van jou!`,
   next: m => `Op naar de volgende missie: de ${m.name}!`,
+  levelUp: 'Alle oefenmachines zijn nu een sterretje moeilijker. Jij kunt het!',
   allDone: 'Alle machines in het lab doen het! Jij bent een echte uitvinder!',
   gain: m => `Die energie gaat naar de ${m.name}!`,
   roundReady: 'Er is een onderdeel klaar! Ga terug naar het lab om het erin te zetten.',
@@ -150,7 +151,7 @@ export function allSpoken(NAME, NUM) {
   const add = (...xs) => out.push(...xs);
   add(...Object.values(SAY), ...PRAISE);
   add(...MISSIONS.map(MISSION.intro), ...MISSIONS.map(MISSION.next), ...MISSIONS.map(MISSION.gain));
-  add(MISSION.how, MISSION.shelf, MISSION.ready, MISSION.readyMore, MISSION.allDone, MISSION.roundReady);
+  add(MISSION.levelUp, MISSION.how, MISSION.shelf, MISSION.ready, MISSION.readyMore, MISSION.allDone, MISSION.roundReady);
   for (const k of range(1, 15)) add(MISSION.need(k));
   for (const k of range(1, 6)) add(MISSION.installed(k));
   for (const n of [NAME, '']) add(...MISSIONS.map(m => MISSION.done(m, n)));
