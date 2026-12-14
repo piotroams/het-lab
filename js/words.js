@@ -43,7 +43,7 @@ const BANK = {
     vis🐟 kip🐔 aap🐒 koe🐄 kat🐱 hond🐶 muis🐭 geit🐐 bij🐝 mier🐜 rat🐀 uil🦉
     vos🦊 beer🐻 haan🐓 duif🕊️ eend🦆 tor🪲 mus🐦 os🐂
     wolf🐺 zwaan🦢 slak🐌 spin🕷️ vlieg🪰 hert🦌 paard🐴 worm🪱 draak🐉
-    kreeft🦞 hamster🐹
+    kreeft🦞 hamster🐹 krab🦀
     zee+hond🦭 ijs+beer🐻‍❄️ wal+vis🐋 eek+hoorn🐿️
     poes bok vlo`,
   eten: `
@@ -106,7 +106,8 @@ const BANK = {
     hel kaal kraan sap
     hoek bloed baan stal pijn lijn mis grap zoen trap stap kap rond band kant
     keer veer meer leer buis boer
-    los tuin wei traag trekt tikt boe mam pap was`,
+    los tuin wei traag trekt tikt boe mam pap was
+    geen luid stuk komt hard vast slaat boem kruipt drup laat gat lek pomp park neer`,
 };
 
 // Woorden met meer klinkers die toch mogen: geen spellingregel die hij nog niet kent.

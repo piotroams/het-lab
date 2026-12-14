@@ -59,6 +59,18 @@ export const SAY = {
   tlFirstRecordText: 'Volgende keer nog sneller?',
   vhIntro: 'Lees het verhaal. Weet je een woord niet? Tik erop!',
   vhHint: 'Kijk naar de gele zin. Welk plaatje past erbij?',
+  vhPlaatjeIntro: 'Lees de zin. Welk plaatje past erbij?',
+  vhReadAloud: 'Luister, ik lees de zin voor.',
+  vhKloptIntro: 'Klopt de zin bij het plaatje? Tik op het blije gezicht. Klopt hij niet? Tik op het sippe gezicht.',
+  vhKloptHint: 'Kijk nog eens goed naar het plaatje.',
+  vhKoppelIntro: 'Tik op het begin van een zin. Tik dan op het eind dat erbij past.',
+  vhKoppelFirst: 'Tik eerst op een begin, links.',
+  vhKoppelTry: 'Die past niet. Lees de hele zin. Klopt hij?',
+  vhKoppelHint: 'Kijk, dat stukje past erbij!',
+  vhVolgordeIntro: 'Wat gebeurt er eerst? Tik de zin bij plaatje één.',
+  vhVolgorde2: 'En nu de zin bij plaatje twee.',
+  vhVolgorde3: 'En de zin bij plaatje drie.',
+  vhVolgordeHint: 'Kijk, deze zin hoort bij dit plaatje.',
 };
 
 // De missie in het lab.

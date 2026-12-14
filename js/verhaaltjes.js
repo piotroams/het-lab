@@ -1,27 +1,67 @@
-// Machine 4: Verhaaltjes.
-// Hij leest een kort verhaal en beantwoordt één vraag met een plaatje.
+// Machine 4: Verhaaltjes. Lezen en begrijpen, zoals in zijn leesboek.
+// Soorten oefening (komen erbij met het niveau):
+//   verhaal  – kort verhaal + één plaatjesvraag                    (niveau 1+)
+//   plaatje  – lees een zin, kies het plaatje dat past              (niveau 1+)
+//   klopt    – een plaatje en drie zinnen: klopt het? 🙂 / 🙁       (niveau 2+)
+//   koppel   – begin en eind van een zin aan elkaar koppelen        (niveau 3+)
+//   volgorde – drie plaatjes: welke zin hoort bij 1, 2 en 3?        (niveau 4)
 import { availableStories, tokens, isWord, wordInfo } from './stories.js';
+import { PLAATJE, KLOPT, KOPPEL, VOLGORDE, sentenceWords, sentenceKern } from './zinnen.js';
+import { CURRENT_KERN } from './words.js';
 import { wordHTML } from './clusters.js';
 import { showBliep } from './bliep.js';
 import { speak, say, stopSpeaking } from './speech.js';
 import { rand, shuffle } from './rounds.js';
 import { SAY } from './talk.js';
+import { pickMode } from './levels.js';
 import { PRAISE, sparks, renderRoundEnd, timerGroup, tell } from './ui.js';
 import {
-  addEnergy, recordStory, storyReads, getLastRound, setLastRound,
+  addEnergy, recordStory, storyReads, getLastRound, setLastRound, machineLevel, recordRound,
 } from './storage.js';
 
-const ROUND_SIZE = 2;
-const ENERGY = 2;
+export const MODES = { verhaal: 1, plaatje: 1, klopt: 2, koppel: 3, volgorde: 4 };
+const TITLE = {
+  verhaal: 'Verhaaltjes', plaatje: 'Welk plaatje?', klopt: 'Klopt het?',
+  koppel: 'Zinnen koppelen', volgorde: 'Op volgorde',
+};
+const SIZE = { verhaal: 2, plaatje: 4, klopt: 2, koppel: 2, volgorde: 3 };
+const STORY_ENERGY = 2;
 
-// Verhalen die hij het minst gelezen heeft eerst; niet die van de vorige ronde.
-function pickStories() {
+// Hoe moeilijk is een stukje tekst? Het moeilijkste woord telt.
+function textLevel(texts) {
+  const words = texts.flatMap(sentenceWords);
+  return Math.max(1, ...words.map(w => wordInfo(w)?.level ?? 1));
+}
+const fits = (texts, level) => textLevel(texts) <= level && Math.max(...texts.map(sentenceKern)) <= CURRENT_KERN;
+
+const itemTexts = {
+  plaatje: p => [p.text],
+  klopt: k => k.lines.map(([t]) => t),
+  koppel: k => k.pairs.flat(),
+  volgorde: v => v.lines,
+};
+const SOURCE = { plaatje: PLAATJE, klopt: KLOPT, koppel: KOPPEL, volgorde: VOLGORDE };
+
+// Items kiezen: niet die van de vorige ronde, liefst van zijn eigen niveau.
+function pickItems(mode, level) {
   const last = getLastRound('verhaaltjes');
-  const all = availableStories();
-  const fresh = all.filter(s => !last.includes(s.id));
-  const pool = fresh.length >= ROUND_SIZE ? fresh : all;
-  const ordered = shuffle(pool).sort((a, b) => storyReads(a.id) - storyReads(b.id));
-  return ordered.slice(0, ROUND_SIZE);
+  const id = x => (mode === 'verhaal' ? x.id : itemTexts[mode](x)[0]);
+  let all;
+  if (mode === 'verhaal') {
+    all = availableStories(level);
+    const near = all.filter(s => s.level >= level - 1);
+    if (near.length >= SIZE.verhaal) all = near;
+  } else {
+    all = SOURCE[mode].filter(x => fits(itemTexts[mode](x), level));
+    if (mode === 'plaatje' && level === 1) all = all.filter(p => sentenceWords(p.text).length <= 6);
+  }
+  const fresh = all.filter(x => !last.includes(id(x)));
+  const pool = fresh.length >= SIZE[mode] ? fresh : all;
+  let items = shuffle(pool);
+  if (mode === 'verhaal') items = items.sort((a, b) => storyReads(a.id) - storyReads(b.id));
+  items = items.slice(0, SIZE[mode]);
+  setLastRound('verhaaltjes', items.map(id));
+  return items;
 }
 
 // Tekst met elk woord als aantikbaar stukje (met klankclusters gekleurd).
@@ -34,10 +74,13 @@ function textHTML(text) {
 export function startVerhaaltjes(root, { onExit }) {
   const timers = timerGroup();
   const later = timers.later;
-  const round = pickStories();
-  setLastRound('verhaaltjes', round.map(s => s.id));
+  const level = machineLevel('verhaaltjes');
+  const mode = pickMode('verhaaltjes', MODES, level);
+  const round = pickItems(mode, level);
   let index = 0;
   let roundEnergy = 0;
+  let good = 0;   // meteen goed
+  let total = 0;  // aantal beurten
 
   const exit = () => {
     timers.stop();
@@ -46,102 +89,327 @@ export function startVerhaaltjes(root, { onExit }) {
     onExit();
   };
 
-  function showStory() {
-    const story = round[index];
-    const shownAt = performance.now();
-    let wrong = 0;
-    let answered = false;
+  // Een woord aantikken: Bliep zegt het. (onclick: zo is er altijd maar één.)
+  // In de koppel- en volgorde-knoppen kiest een tik de zin, dus daar niet.
+  root.onclick = e => {
+    const w = e.target.closest('.vh-word');
+    if (w && !w.closest('.kp, .vo')) speak(w.dataset.say);
+  };
 
+  const $ = sel => root.querySelector(sel);
+
+  // Gedeelde opbouw van elk scherm.
+  function frame(body, intro) {
     root.innerHTML = `
       <header class="topbar">
         <button class="back-btn" id="vh-back">← Lab</button>
+        <span class="mode-chip">${TITLE[mode]}</span>
         <span class="energy-chip"><span class="bolt">⚡</span><span id="vh-energy">${roundEnergy}</span></span>
       </header>
       <div class="wf-progress">
         ${round.map((_, i) => `<span class="dot ${i < index ? 'done' : i === index ? 'now' : ''}"></span>`).join('')}
       </div>
-      <article class="vh-story" id="vh-story">
+      ${body}
+      <div class="wf-bliep-row">
+        <div id="vh-bliep"></div>
+        <p class="wf-message" id="vh-message"></p>
+      </div>
+      <div class="wf-actions" id="vh-actions"></div>`;
+    $('#vh-back').addEventListener('click', exit);
+    const message = $('#vh-message');
+    if (index === 0) tell(message, intro.text, { spoken: intro.say || intro.text });
+    else message.textContent = intro.next || 'Nog een!';
+    bliep('blij');
+  }
+
+  const maxEnergy = { verhaal: SIZE.verhaal * STORY_ENERGY, plaatje: SIZE.plaatje, klopt: 6, koppel: 6, volgorde: 6 }[mode];
+  function bliep(mood, anim) {
+    const el = $('#vh-bliep');
+    if (el) showBliep(el, { mood, charge: roundEnergy / maxEnergy, small: true }, anim);
+  }
+
+  function gain(n, firstTry) {
+    addEnergy(n, 'verhaaltjes');
+    roundEnergy += n;
+    total += 1;
+    if (firstTry) good += 1;
+    $('#vh-energy').textContent = roundEnergy;
+  }
+
+  function praise(extra = '') {
+    const p = PRAISE[rand(PRAISE.length)];
+    tell($('#vh-message'), `${p}${extra}`, { spoken: p, queue: true });
+    bliep('juicht', 'jump');
+  }
+
+  function next(ms = 1800) {
+    later(() => {
+      stopSpeaking();
+      index += 1;
+      if (index < round.length) show();
+      else endRound();
+    }, ms);
+  }
+
+  // ---------- verhaal: kort verhaal + plaatjesvraag ----------
+
+  function showStory() {
+    const story = round[index];
+    const shownAt = performance.now();
+    let wrong = 0;
+    let answered = false;
+    frame(`
+      <article class="vh-story ${story.lines.length > 5 ? 'long' : ''}" id="vh-story">
         <h2 class="vh-title">${textHTML(story.title)}</h2>
         ${story.lines.map((l, i) => `<p class="vh-line" data-line="${i}">${textHTML(l)}</p>`).join('')}
       </article>
       <p class="vh-question">${textHTML(story.question)}</p>
       <div class="choices" id="vh-choices">
         ${shuffle(story.choices).map(c => `<button class="choice" data-word="${c}" aria-label="${c}">${wordInfo(c).emoji}</button>`).join('')}
-      </div>
-      <div class="wf-bliep-row">
-        <div id="vh-bliep"></div>
-        <p class="wf-message" id="vh-message">${index === 0 ? SAY.vhIntro : 'Nog een verhaal!'}</p>
-      </div>
-      <div class="wf-actions" id="vh-actions"></div>`;
+      </div>`, { text: SAY.vhIntro, next: 'Nog een verhaal!' });
 
-    const $ = id => root.querySelector(id);
-    const message = $('#vh-message');
-    const choicesEl = $('#vh-choices');
-    const bliep = (mood, anim) =>
-      showBliep($('#vh-bliep'), { mood, charge: roundEnergy / (round.length * ENERGY), small: true }, anim);
-    bliep('blij');
-    if (index === 0) speak(message.textContent);
-    $('#vh-back').addEventListener('click', exit);
-
-    // Een woord aantikken: Bliep zegt het. (onclick: zo is er altijd maar één.)
-    root.onclick = e => {
-      const w = e.target.closest('.vh-word');
-      if (w) speak(w.dataset.say);
-    };
-
-    choicesEl.addEventListener('click', e => {
+    $('#vh-choices').addEventListener('click', e => {
       const btn = e.target.closest('.choice');
       if (!btn || answered) return;
       if (btn.dataset.word === story.answer) {
         answered = true;
-        correct(btn);
+        $('#vh-choices').classList.add('locked');
+        btn.classList.add('right');
+        sparks($('#vh-story'), later);
+        gain(STORY_ENERGY, wrong === 0);
+        recordStory(story.id, { firstTry: wrong === 0, hint: wrong >= 2, ms: performance.now() - shownAt });
+        praise(` +${STORY_ENERGY} ⚡`);
+        const last = index === round.length - 1;
+        $('#vh-actions').innerHTML = `
+          <button class="btn secondary" id="vh-listen">🔊 Hoor het verhaal</button>
+          <button class="btn" id="vh-next">${last ? 'Klaar!' : 'Verder ➜'}</button>`;
+        $('#vh-listen').addEventListener('click', () => {
+          speak(story.title);
+          story.lines.forEach(l => say(l));
+        });
+        $('#vh-next').addEventListener('click', () => next(0));
+        $('#vh-actions').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         return;
       }
       wrong += 1;
       btn.classList.add('gone');
       if (wrong === 1) {
-        tell(message, SAY.tryAgain);
+        tell($('#vh-message'), SAY.tryAgain);
         bliep('denkt', 'wiggle');
       } else {
-        const line = root.querySelector(`.vh-line[data-line="${story.hintLine}"]`);
-        line.classList.add('hint');
-        tell(message, SAY.vhHint);
+        $(`.vh-line[data-line="${story.hintLine}"]`).classList.add('hint');
+        tell($('#vh-message'), SAY.vhHint);
         bliep('blij');
         say(story.lines[story.hintLine]);
       }
     });
+  }
 
-    function correct(btn) {
-      choicesEl.classList.add('locked');
-      btn.classList.add('right');
-      sparks($('#vh-story'), later);
-      addEnergy(ENERGY, 'verhaaltjes');
-      roundEnergy += ENERGY;
-      $('#vh-energy').textContent = roundEnergy;
-      recordStory(story.id, { firstTry: wrong === 0, hint: wrong >= 2, ms: performance.now() - shownAt });
-      const praise = PRAISE[rand(PRAISE.length)];
-      tell(message, `${praise} +${ENERGY} ⚡`, { spoken: praise });
-      bliep('juicht', 'jump');
+  // ---------- plaatje: welk plaatje past bij de zin? ----------
 
-      const last = index === round.length - 1;
-      $('#vh-actions').innerHTML = `
-        <button class="btn secondary" id="vh-listen">🔊 Hoor het verhaal</button>
-        <button class="btn" id="vh-next">${last ? 'Klaar!' : 'Verder ➜'}</button>`;
-      $('#vh-listen').addEventListener('click', () => {
-        speak(story.title);
-        story.lines.forEach(l => say(l));
+  function showPlaatje() {
+    const item = round[index];
+    let wrong = 0;
+    frame(`
+      <article class="vh-story vh-sentence" id="vh-story"><p class="vh-line">${textHTML(item.text)}</p></article>
+      <div class="choices scenes" id="vh-choices">
+        ${shuffle([item.pic, ...item.wrong]).map(p => `<button class="choice" data-pic="${p}">${p}</button>`).join('')}
+      </div>`, { text: SAY.vhPlaatjeIntro, next: 'Lees de zin.' });
+
+    $('#vh-choices').addEventListener('click', e => {
+      const btn = e.target.closest('.choice');
+      if (!btn) return;
+      if (btn.dataset.pic === item.pic) {
+        $('#vh-choices').classList.add('locked');
+        btn.classList.add('right');
+        sparks($('#vh-story'), later);
+        say(item.text);
+        gain(1, wrong === 0);
+        praise();
+        return next(2600);
+      }
+      wrong += 1;
+      btn.classList.add('gone');
+      if (wrong === 1) {
+        tell($('#vh-message'), SAY.tryAgain);
+        bliep('denkt', 'wiggle');
+      } else {
+        tell($('#vh-message'), SAY.vhReadAloud);
+        bliep('blij');
+        say(item.text);
+      }
+    });
+  }
+
+  // ---------- klopt: klopt de zin bij het plaatje? ----------
+
+  function showKlopt() {
+    const card = round[index];
+    let open = card.lines.length;
+    frame(`
+      <div class="vh-scene" id="vh-story">${card.pic}</div>
+      <div class="vh-judge">
+        ${shuffle(card.lines.map((l, i) => [l[0], i])).map(([text, i]) => `
+          <div class="vh-judge-row" data-i="${i}">
+            <p class="vh-line">${textHTML(text)}</p>
+            <button class="judge yes" data-v="1" aria-label="klopt">🙂</button>
+            <button class="judge no" data-v="0" aria-label="klopt niet">🙁</button>
+          </div>`).join('')}
+      </div>`, { text: SAY.vhKloptIntro, next: 'Kijk goed naar het plaatje.' });
+
+    root.querySelectorAll('.vh-judge-row').forEach(row => {
+      const [text, truth] = card.lines[Number(row.dataset.i)];
+      let wrong = 0;
+      row.addEventListener('click', e => {
+        const btn = e.target.closest('.judge');
+        if (!btn || row.classList.contains('done')) return;
+        if ((btn.dataset.v === '1') === truth) {
+          row.classList.add('done');
+          btn.classList.add('right');
+          gain(1, wrong === 0);
+          open -= 1;
+          if (open === 0) {
+            sparks($('#vh-story'), later);
+            praise();
+            next(2000);
+          } else {
+            $('#vh-message').textContent = PRAISE[rand(PRAISE.length)];
+            bliep('juicht', 'jump');
+          }
+          return;
+        }
+        wrong += 1;
+        btn.classList.add('gone');
+        tell($('#vh-message'), SAY.vhKloptHint);
+        bliep('denkt', 'wiggle');
+        say(text);
       });
-      $('#vh-next').addEventListener('click', () => {
-        stopSpeaking();
-        index += 1;
-        if (index < round.length) showStory();
-        else endRound();
-      });
-      $('#vh-actions').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
+    });
+  }
+
+  // ---------- koppel: begin en eind van een zin aan elkaar ----------
+
+  function showKoppel() {
+    const set = round[index];
+    const colors = shuffle(['c1', 'c2', 'c3']);
+    let picked = null;   // nummer van het gekozen begin
+    let done = 0;
+    const wrongs = set.pairs.map(() => 0);
+    frame(`
+      <div class="vh-scene small" id="vh-story">${set.pic}</div>
+      <div class="vh-koppel">
+        <div class="col left">
+          ${set.pairs.map(([a], i) => `<button class="kp" data-i="${i}"><span>${textHTML(a)}</span><span class="plug"></span></button>`).join('')}
+        </div>
+        <div class="col right">
+          ${shuffle(set.pairs.map(([, b], i) => [b, i])).map(([b, i]) => `<button class="kp" data-i="${i}"><span class="plug"></span><span>${textHTML(b)}</span></button>`).join('')}
+        </div>
+      </div>`, { text: SAY.vhKoppelIntro, next: 'Koppel de zinnen.' });
+
+    const left = [...root.querySelectorAll('.col.left .kp')];
+    const right = [...root.querySelectorAll('.col.right .kp')];
+    left.forEach(btn => btn.addEventListener('click', () => {
+      if (btn.classList.contains('linked')) return;
+      left.forEach(b => b.classList.remove('picked'));
+      right.forEach(b => b.classList.remove('pulse'));
+      btn.classList.add('picked');
+      picked = Number(btn.dataset.i);
+    }));
+    right.forEach(btn => btn.addEventListener('click', () => {
+      if (btn.classList.contains('linked')) return;
+      if (picked === null) {
+        tell($('#vh-message'), SAY.vhKoppelFirst);
+        return;
+      }
+      const i = Number(btn.dataset.i);
+      if (i === picked) {
+        const c = colors[i];
+        left[i].classList.remove('picked');
+        left[i].classList.add('linked', c);
+        btn.classList.add('linked', c);
+        btn.classList.remove('pulse');
+        say(`${set.pairs[i][0]} ${set.pairs[i][1]}`);
+        gain(1, wrongs[i] === 0);
+        picked = null;
+        done += 1;
+        if (done === set.pairs.length) {
+          sparks($('#vh-story'), later);
+          praise();
+          next(3400);
+        } else {
+          $('#vh-message').textContent = PRAISE[rand(PRAISE.length)];
+          bliep('juicht', 'jump');
+        }
+        return;
+      }
+      wrongs[picked] += 1;
+      if (wrongs[picked] === 1) {
+        tell($('#vh-message'), SAY.vhKoppelTry);
+        bliep('denkt', 'wiggle');
+      } else {
+        // Hint: het goede eind gaat zachtjes kloppen.
+        right.find(b => Number(b.dataset.i) === picked).classList.add('pulse');
+        tell($('#vh-message'), SAY.vhKoppelHint);
+        bliep('blij');
+      }
+    }));
+  }
+
+  // ---------- volgorde: welke zin hoort bij plaatje 1, 2, 3? ----------
+
+  function showVolgorde() {
+    const set = round[index];
+    let step = 0;
+    let wrong = 0;
+    frame(`
+      <div class="vh-strip" id="vh-story">
+        ${set.pics.map((p, i) => `<div class="panel" data-i="${i}"><span class="num">${i + 1}</span><span class="pic">${p}</span></div>`).join('')}
+      </div>
+      <div class="vh-order">
+        ${shuffle(set.lines.map((l, i) => [l, i])).map(([l, i]) => `<button class="vo" data-i="${i}"><span class="num"></span><span>${textHTML(l)}</span></button>`).join('')}
+      </div>`, { text: SAY.vhVolgordeIntro, next: 'Wat gebeurt er eerst?' });
+
+    const mark = () => root.querySelectorAll('.panel').forEach((p, i) => p.classList.toggle('now', i === step));
+    mark();
+    root.querySelectorAll('.vo').forEach(btn => btn.addEventListener('click', () => {
+      if (btn.classList.contains('placed')) return;
+      const i = Number(btn.dataset.i);
+      if (i === step) {
+        btn.classList.add('placed');
+        btn.classList.remove('pulse');
+        btn.querySelector('.num').textContent = step + 1;
+        say(set.lines[i]);
+        step += 1;
+        mark();
+        if (step === set.lines.length) {
+          gain(2, wrong === 0);
+          sparks($('#vh-story'), later);
+          praise(' +2 ⚡');
+          next(3600);
+        } else {
+          $('#vh-message').textContent = step === 1 ? SAY.vhVolgorde2 : SAY.vhVolgorde3;
+        }
+        return;
+      }
+      wrong += 1;
+      if (wrong === 1) {
+        tell($('#vh-message'), SAY.tryAgain);
+        bliep('denkt', 'wiggle');
+      } else {
+        root.querySelector(`.vo[data-i="${step}"]`).classList.add('pulse');
+        tell($('#vh-message'), SAY.vhVolgordeHint);
+        bliep('blij');
+      }
+    }));
+  }
+
+  function show() {
+    ({ verhaal: showStory, plaatje: showPlaatje, klopt: showKlopt, koppel: showKoppel, volgorde: showVolgorde })[mode]();
   }
 
   function endRound() {
+    recordRound('verhaaltjes', good, total);
+    root.onclick = null;
     renderRoundEnd(root, {
       energy: roundEnergy,
       onAgain: () => startVerhaaltjes(root, { onExit }),
@@ -149,5 +417,5 @@ export function startVerhaaltjes(root, { onExit }) {
     });
   }
 
-  showStory();
+  show();
 }
