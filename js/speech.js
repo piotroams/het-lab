@@ -70,7 +70,10 @@ let finishCurrent = null;    // laat het stuk dat nu speelt meteen eindigen
 
 function playFile(id) {
   return new Promise(resolve => {
+    // Vangnet: blijft een opname hangen, dan na 20 seconden toch verder.
+    const guard = setTimeout(() => done(), 20000);
     const done = () => {
+      clearTimeout(guard);
       audio.onended = audio.onerror = null;
       finishCurrent = null;
       resolve();

@@ -5,10 +5,12 @@ import { wordHTML } from './clusters.js';
 import { showBliep } from './bliep.js';
 import { speak, say, stopSpeaking } from './speech.js';
 import { SAY, TURBO } from './talk.js';
+import { missionCharge } from './missions.js';
+import { missionMoment, growMeters } from './mission-ui.js';
 import { shuffle } from './rounds.js';
 import { sparks, timerGroup } from './ui.js';
 import {
-  addEnergy, dayCharge, getTurboBest, recordTurbo, recordReadTimes,
+  addEnergy, getTurboBest, recordTurbo, recordReadTimes,
 } from './storage.js';
 
 const MIN_MS_PER_WORD = 500;  // sneller is niet echt lezen
@@ -50,7 +52,7 @@ export function startTurbolijst(root, { onExit }) {
           </button>`;
         }).join('')}
       </div>`;
-    showBliep(root.querySelector('#tl-bliep'), { mood: 'blij', charge: dayCharge(), small: true });
+    showBliep(root.querySelector('#tl-bliep'), { mood: 'blij', charge: missionCharge(), small: true });
     speak(SAY.tlChoose);
     root.querySelector('#tl-back').addEventListener('click', exit);
     root.querySelectorAll('.tl-list').forEach(btn => {
@@ -73,7 +75,7 @@ export function startTurbolijst(root, { onExit }) {
           : TURBO.record(seconds(best))}</p>
       </div>
       <div class="wf-actions"><button class="btn" id="tl-start">Start 🚀</button></div>`;
-    showBliep(root.querySelector('#tl-bliep'), { mood: 'blij', charge: dayCharge(), small: true });
+    showBliep(root.querySelector('#tl-bliep'), { mood: 'blij', charge: missionCharge(), small: true });
     speak(root.querySelector('.wf-message').textContent);
     root.querySelector('#tl-back').addEventListener('click', chooseList);
     root.querySelector('#tl-start').addEventListener('click', () => run(list));
@@ -157,20 +159,25 @@ export function startTurbolijst(root, { onExit }) {
       }
     }
 
+    const moment = energy ? missionMoment(energy) : { html: '', lines: [] };
     root.innerHTML = `
       <div class="wf-end" id="tl-end">
         <div id="tl-end-bliep"></div>
         <p class="big">${trophy ? '🏆 ' : ''}${title}</p>
         <p class="wf-message">${text}</p>
-        ${energy ? `<p class="tl-energy">+${energy} ⚡</p>` : ''}
-        <button class="btn" id="tl-again">Nog een keer</button>
-        <button class="btn secondary" id="tl-other">Andere lijst</button>
+        ${moment.html || (energy ? `<p class="tl-energy">+${energy} ⚡</p>` : '')}
+        <div class="btn-row">
+          <button class="btn" id="tl-again">Nog een keer</button>
+          <button class="btn secondary" id="tl-other">Andere lijst</button>
+        </div>
         <button class="btn secondary" id="tl-home">Terug naar het lab</button>
       </div>`;
-    showBliep(root.querySelector('#tl-end-bliep'), { mood, charge: dayCharge() }, mood === 'juicht' ? 'jump' : 'wiggle');
+    showBliep(root.querySelector('#tl-end-bliep'), { mood, charge: missionCharge(), small: true }, mood === 'juicht' ? 'jump' : 'wiggle');
     if (energy) sparks(root.querySelector('#tl-end'), later);
     speak(title);
     say(text);
+    moment.lines.forEach(l => say(l));
+    growMeters(root);
     root.querySelector('#tl-again').addEventListener('click', () => ready(list));
     root.querySelector('#tl-other').addEventListener('click', chooseList);
     root.querySelector('#tl-home').addEventListener('click', exit);

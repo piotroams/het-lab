@@ -123,10 +123,31 @@ export function practisedToday() {
   return { ...state.day.machines };
 }
 
-// Missie: welke machine we nu maken en hoeveel onderdelen er al in zitten.
+// Missie: welke machine we nu maken, hoeveel onderdelen er al in zitten en
+// hoeveel energie er al in onderdelen is gestopt. Alle energie die ooit
+// verdiend is telt mee; wat nog niet gebruikt is, gaat naar het volgende onderdeel.
+function mission() {
+  state.mission = { index: 0, parts: 0, spent: 0, ...state.mission };
+  return state.mission;
+}
+
 export function getMission() {
-  state.mission ||= { index: 0, parts: 0 };
-  return { ...state.mission };
+  const m = mission();
+  return { ...m, available: Math.max(0, state.energyTotal - m.spent) };
+}
+
+// Een onderdeel erin zetten. Is de machine daarmee af, dan begint de volgende.
+export function installPart(cost, total) {
+  const m = mission();
+  m.spent += cost;
+  m.parts += 1;
+  const completed = m.parts >= total;
+  if (completed) {
+    m.index += 1;
+    m.parts = 0;
+  }
+  save();
+  return { completed };
 }
 
 export function dayCharge() {

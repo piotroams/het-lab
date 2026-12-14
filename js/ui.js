@@ -1,6 +1,8 @@
 // Gedeelde schermonderdelen voor de machines.
 import { showBliep } from './bliep.js';
-import { dayCharge, getName } from './storage.js';
+import { getName } from './storage.js';
+import { missionCharge } from './missions.js';
+import { missionMoment, growMeters } from './mission-ui.js';
 import { rand } from './rounds.js';
 import { speak, say } from './speech.js';
 import { roundEnd } from './talk.js';
@@ -33,17 +35,20 @@ export function sparks(container, later) {
 
 // Eindscherm van een ronde.
 export function renderRoundEnd(root, { energy, onAgain, onHome }) {
+  const moment = missionMoment(energy);
   root.innerHTML = `
     <div class="wf-end">
       <div id="end-bliep"></div>
       <p class="big">Super! +${energy} ⚡</p>
-      <p class="wf-message">Bliep heeft weer letterenergie!</p>
+      ${moment.html || '<p class="wf-message">Bliep heeft weer letterenergie!</p>'}
       <button class="btn" id="end-again">Nog een ronde</button>
       <button class="btn secondary" id="end-home">Terug naar het lab</button>
     </div>`;
-  showBliep(root.querySelector('#end-bliep'), { mood: 'juicht', charge: dayCharge() }, 'jump');
+  showBliep(root.querySelector('#end-bliep'), { mood: 'juicht', charge: missionCharge(), small: true }, 'jump');
+  growMeters(root);
   const name = getName();
   say(roundEnd(name, energy));
+  moment.lines.forEach(l => say(l));
   root.querySelector('#end-again').addEventListener('click', onAgain);
   root.querySelector('#end-home').addEventListener('click', onHome);
 }

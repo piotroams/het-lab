@@ -182,7 +182,7 @@ button {
   box-shadow: 0 6px 0 #10264a, inset 0 0 0 3px #3c5e96;
 }
 .mission-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #10264a, inset 0 0 0 3px #3c5e96; }
-.mission-art { width: 100%; height: 140px; }
+.mission-art { width: 100%; height: 112px; }
 .mission-art.on .glow { animation: glow 1.6s ease-in-out infinite; }
 .mission-name { font-weight: 700; font-size: 1.15rem; }
 .mission-parts {
@@ -369,7 +369,7 @@ button {
 /* Het lab op een tablet: alles wat groter. */
 @media (min-width: 700px) {
   .lab-row .bliep.small { width: 180px; }
-  .mission-art { height: 240px; }
+  .mission-art { height: 180px; }
   .mission-name { font-size: 1.5rem; }
   .lab .bubble { font-size: 1.4rem; }
   .lab.long .bubble { font-size: 1.2rem; }
@@ -379,3 +379,70 @@ button {
   .shelf-slot { font-size: 2.2rem; }
   .shelf { min-height: 64px; padding: 6px; }
 }
+
+/* ---------- Missie: energiebalk, onderdeel klaar, machine af ---------- */
+.meter-row { display: flex; align-items: center; gap: 8px; width: 100%; }
+.meter {
+  display: block; flex: 1; height: 16px; border-radius: 999px; background: #0e2140;
+  box-shadow: inset 0 0 0 2px #3c5e96; overflow: hidden;
+}
+.meter-fill {
+  display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ffd93d, #ff9f43);
+  transition: width 1.2s ease-out;
+}
+.meter.full .meter-fill { animation: glow 1.2s ease-in-out infinite; }
+.meter-label { flex: none; font-weight: 700; font-size: 0.95rem; }
+.mission-hint { font-size: 0.9rem; color: var(--muted); text-align: center; line-height: 1.2; }
+.mission-btn .meter-row { margin-top: 2px; }
+.mission-btn.ready { box-shadow: 0 6px 0 #10264a, inset 0 0 0 3px var(--yellow), 0 0 18px 2px rgba(255, 217, 61, 0.55);
+  animation: pulse 1.4s ease-in-out infinite; }
+.mission-btn.ready .mission-hint { color: var(--yellow); font-weight: 700; }
+@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+.part-in { transform-box: fill-box; transform-origin: center; animation: partIn 0.8s ease-out; }
+@keyframes partIn {
+  0% { transform: translateY(-40px) scale(1.6); opacity: 0; }
+  60% { transform: translateY(4px) scale(0.95); opacity: 1; }
+  100% { transform: none; }
+}
+.mission-art .note { animation: floatNote 1.6s ease-in-out infinite; }
+.mission-art .note.n2 { animation-delay: 0.8s; }
+@keyframes floatNote { 0%,100% { transform: translateY(0); opacity: 1; } 50% { transform: translateY(-8px); opacity: 0.6; } }
+.mission-art .flame { transform-box: fill-box; transform-origin: top; animation: flame 0.4s ease-in-out infinite alternate; }
+@keyframes flame { from { transform: scaleY(0.85); } to { transform: scaleY(1.15); } }
+.shelf-slot.just-made { animation: pop 0.9s ease-out; }
+@keyframes pop { 0% { transform: scale(0.2); } 60% { transform: scale(1.6); } 100% { transform: scale(1); } }
+
+/* Missie-moment op het eindscherm */
+.moment {
+  width: 100%; display: flex; align-items: center; gap: 10px; background: var(--panel);
+  border-radius: var(--radius); padding: 10px 12px; text-align: left;
+}
+.moment.ready { box-shadow: inset 0 0 0 3px var(--yellow); }
+.moment-art { flex: none; width: 96px; }
+.moment-art .mission-art { height: 90px; }
+.moment-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.moment-title { margin: 0; font-weight: 700; font-size: 1.1rem; }
+.moment-hint { margin: 0; font-size: 0.95rem; color: var(--muted); }
+.moment.ready .moment-hint { color: var(--yellow); font-weight: 700; }
+
+/* Machine af: feest */
+.celebrate {
+  position: relative; flex: 1; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 14px; text-align: center;
+}
+.celebrate .big { font-size: 1.9rem; font-weight: 700; margin: 0; }
+.celebrate-art .mission-art { height: 260px; }
+.celebrate .btn { min-width: 80%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mission-btn.ready, .meter.full .meter-fill, .part-in, .shelf-slot.just-made,
+  .mission-art .note, .mission-art .flame { animation: none; }
+  .meter-fill { transition: none; }
+}
+
+/* Turbo-lijst eindscherm: compact, zodat de missie erbij past. */
+#tl-end { gap: 10px; }
+#tl-end .big { font-size: 1.6rem; }
+#tl-end .wf-message { font-size: 1.1rem; margin: 0; }
+.btn-row { display: flex; gap: 10px; width: 100%; }
+.btn-row .btn { flex: 1; min-width: 0; padding-left: 6px; padding-right: 6px; font-size: 1.1rem; }

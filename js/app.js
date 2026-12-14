@@ -35,7 +35,7 @@ function show(name) {
   window.scrollTo(0, 0);
 }
 
-function goHome(message = backHome(getName()), withMission = false) {
+function goHome(message = backHome(getName()), withMission = true) {
   renderHome(screens.home, { onOpen: openMachine, message, withMission, parentNote });
   show('home');
 }
