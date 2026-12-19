@@ -13,13 +13,10 @@ import { SAY } from './talk.js';
 import { PRAISE, sparks, renderRoundEnd, timerGroup, tell } from './ui.js';
 import { pickMode } from './levels.js';
 import {
-  getState, addEnergy, recordWord, setFlashMs, getLastRound, setLastRound,
+  getState, addEnergy, recordWord, getLastRound, setLastRound,
   machineLevel, recordRound,
 } from './storage.js';
 
-const FLASH_MIN = 1000;
-const FLASH_MAX = 2200;
-const FLASH_STEP = 200;
 
 export const MODES = { flits: 1, raar: 2, rijm: 3, duo: 4 };
 const SIZE = { flits: 8, raar: 6, rijm: 6, duo: 6 };
@@ -136,8 +133,6 @@ export function startWoordflits(root, { onExit, session = null }) {
   const mode = pickMode('woordflits', MODES, level);
   const timers = timerGroup();
   const later = timers.later;
-  let flashMs = state.flashMs || 1500;
-  let streak = 0;
   let index = 0;
   let roundEnergy = 0;
   let firstTries = 0;
@@ -213,6 +208,8 @@ export function startWoordflits(root, { onExit, session = null }) {
     choicesEl.innerHTML = '';
     choicesEl.className = 'choices';
     bliep('blij');
+    // Eerste woord: even op Start tikken. Daarna gaat het vanzelf door.
+    if (index > 0) return flash();
     actions.innerHTML = '<button class="btn" id="wf-start">Start</button>';
     $('#wf-start').addEventListener('click', flash);
   }
@@ -221,17 +218,14 @@ export function startWoordflits(root, { onExit, session = null }) {
     const item = round[index];
     actions.innerHTML = '';
     message.textContent = '';
+    // Het woord blijft staan, ook als de plaatjes er zijn (zo kan hij rustig lezen).
     stage.innerHTML = mode === 'duo' ? phraseHTML(item.text) : wordHTML(item.word);
-    const extra = mode === 'duo' ? 900 : item.compound ? 500 : 0;
-    later(() => {
-      stage.innerHTML = '<p class="placeholder">Welk plaatje was het?</p>';
-      if (mode === 'duo') pictureChoices(item.options.map(p => ({ key: p, pic: p })), item.answer, item);
-      else {
-        const pool = flitsPool.length >= 6 ? flitsPool : availableWords();
-        const options = shuffle([item, ...similarTo(item, pool, choicesN - 1, w => !!w.emoji)]);
-        pictureChoices(options.map(w => ({ key: w.word, pic: w.emoji })), item.word, item);
-      }
-    }, flashMs + extra);
+    if (mode === 'duo') pictureChoices(item.options.map(p => ({ key: p, pic: p })), item.answer, item);
+    else {
+      const pool = flitsPool.length >= 6 ? flitsPool : availableWords();
+      const options = shuffle([item, ...similarTo(item, pool, choicesN - 1, w => !!w.emoji)]);
+      pictureChoices(options.map(w => ({ key: w.word, pic: w.emoji })), item.word, item);
+    }
   }
 
   function pictureChoices(options, answer, item) {
@@ -281,18 +275,6 @@ export function startWoordflits(root, { onExit, session = null }) {
       });
     }
 
-    // Flitstijd past zich rustig aan.
-    if (wrong === 0) {
-      streak += 1;
-      if (streak >= 3) {
-        flashMs = Math.max(FLASH_MIN, flashMs - FLASH_STEP);
-        streak = 0;
-      }
-    } else {
-      streak = 0;
-      if (wrong >= 2) flashMs = Math.min(FLASH_MAX, flashMs + FLASH_STEP);
-    }
-    setFlashMs(flashMs);
     praiseAndNext(1600);
   }
 

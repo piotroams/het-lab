@@ -39,9 +39,9 @@ export function backHome(name) {
 export const SAY = {
   askName: 'Hoi! Ik ben Bliep. Hoe heet jij?',
   tryAgain: 'Probeer nog eens!',
-  wfIntro: 'Het woord flitst maar heel even. Tik op Start!',
-  wfHint: 'Kijk, hier staat het woord. Welk plaatje hoort erbij?',
-  wfDuoIntro: 'Nu flitsen er twee woorden tegelijk. Kijk goed!',
+  wfIntro: 'Lees het woord en tik op het plaatje dat erbij hoort. Tik op Start!',
+  wfHint: 'Luister maar. Welk plaatje hoort erbij?',
+  wfDuoIntro: 'Nu staan er twee woorden. Zoek het plaatje met allebei!',
   wfRaarIntro: 'Drie woorden horen bij elkaar. Welk woord hoort er niet bij?',
   wfRaarHint: 'Kijk naar de plaatjes. Welke hoort er niet bij?',
   wfRijmIntro: 'Drie woorden rijmen. Welk woord rijmt niet?',

@@ -11,19 +11,19 @@
    "since": "eerder"
   },
   {
-   "key": "het woord flitst maar heel even. tik op start!",
-   "text": "Het woord flitst maar heel even. Tik op Start!",
-   "since": "eerder"
+   "key": "lees het woord en tik op het plaatje dat erbij hoort. tik op start!",
+   "text": "Lees het woord en tik op het plaatje dat erbij hoort. Tik op Start!",
+   "since": "2026-12-19"
   },
   {
-   "key": "kijk, hier staat het woord. welk plaatje hoort erbij?",
-   "text": "Kijk, hier staat het woord. Welk plaatje hoort erbij?",
-   "since": "eerder"
+   "key": "luister maar. welk plaatje hoort erbij?",
+   "text": "Luister maar. Welk plaatje hoort erbij?",
+   "since": "2026-12-19"
   },
   {
-   "key": "nu flitsen er twee woorden tegelijk. kijk goed!",
-   "text": "Nu flitsen er twee woorden tegelijk. Kijk goed!",
-   "since": "2026-12-14"
+   "key": "nu staan er twee woorden. zoek het plaatje met allebei!",
+   "text": "Nu staan er twee woorden. Zoek het plaatje met allebei!",
+   "since": "2026-12-19"
   },
   {
    "key": "drie woorden horen bij elkaar. welk woord hoort er niet bij?",
