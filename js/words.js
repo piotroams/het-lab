@@ -143,7 +143,10 @@ const BANK = {
     zon-nig vro-lijk bui-ten bin-nen ze-ven ne-gen och-tend a-vond
     va-der moe-der mees-ter ma-ma pa-pa vrien-den kin-de-ren ie-der-een ie-mand
     waar-om om-dat wan-neer eer-ste ge-luk
-    huis-je boom-pje kat-je vis-je boek-je beer-tje bal-le-tje`,
+    huis-je boom-pje kat-je vis-je boek-je beer-tje bal-le-tje
+    als wees nest eerst slurf moet jaar oud wordt niets schrikt help
+    blij-ven ha-ven te-rug daar-na te-kent die-ren hal-lo la-chen laat-ste ijs-je
+    ja-rig aard-bei-en o-ver za-ter-dag re-gent lamp-je draad-je`,
 };
 
 

@@ -646,3 +646,26 @@ button {
 .tiles.syl .tile-space { width: 78px; }
 .tl-words.xlong .tl-word, .tl-words.xlong .tl-word .word { font-size: 1.2rem; letter-spacing: 0; }
 .tl-words.long-sent { gap: 8px; } .tl-words.long-sent .tl-word.sentence, .tl-words.long-sent .tl-word.sentence .word { font-size: 1.2rem; letter-spacing: 0; } .tl-words.long-sent .tl-word.sentence { min-height: 46px; padding: 4px 8px; gap: 0.25em; }
+/* Lang verhaal */
+.vh-story.lang .vh-line { margin: 0 0 4px; }
+.vh-q-card { background: var(--card); color: var(--ink); border-radius: var(--radius); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.vh-q-kind { margin: 0; font-size: 0.95rem; font-weight: 700; color: #3c5e96; }
+.vh-q-card .vh-question { margin: 0; font-size: 1.6rem; font-weight: 700; }
+.vh-hint-line { margin: 0; background: #fff4c2; border-radius: 10px; padding: 6px 10px; font-size: 1.25rem; }
+.vh-answers { display: flex; flex-direction: column; gap: 10px; }
+.vh-answers.tf { flex-direction: row; }
+.vh-answers .vh-answer { width: 100%; min-height: 64px; font-size: 1.5rem; font-weight: 700; background: var(--card); color: var(--ink); border-radius: 18px; box-shadow: 0 5px 0 #b8c6dc; padding: 8px 12px; }
+.vh-answers.tf .vh-answer { flex: 1; font-size: 1.4rem; }
+.vh-answers .vh-answer.right { background: var(--teal); box-shadow: 0 5px 0 #2f8f88; }
+.vh-answers .vh-answer.gone { opacity: 0.25; pointer-events: none; }
+#vh-again { align-self: center; }
+.vh-answers .vh-answer { min-height: 58px; }
+.vh-answers .vh-answer .ans { font-size: 1.45rem; line-height: 1.2; white-space: normal; }
+.vh-answers.tf .vh-answer .ans { font-size: 1.3rem; }
+.vh-q-card .vh-question { font-size: 1.45rem; }
+#vh-again { min-height: 46px; font-size: 1rem; }
+.vh-answers { gap: 8px; }
+.vh-answers .vh-answer { min-height: 54px; padding: 6px 10px; }
+.vh-q-card { padding: 10px 14px; gap: 6px; }
+.vh-q-card .vh-hint-line { font-size: 1.1rem; }
+.vh-q-card .cl { color: var(--cluster); border-color: var(--cluster); }
