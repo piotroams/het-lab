@@ -46,6 +46,8 @@ export const SAY = {
   wfRaarHint: 'Kijk naar de plaatjes. Welke hoort er niet bij?',
   wfRijmIntro: 'Drie woorden rijmen. Welk woord rijmt niet?',
   wfRijmHint: 'Luister goed naar het eind van elk woord.',
+  wfPreciesIntro: 'Welk woord hoort bij het plaatje? Lees heel precies!',
+  wfPreciesHint: 'Luister maar. Welk woord hoort bij wat ik zeg?',
   klIntro: 'Luister goed en bouw het woord met de tegels!',
   klListen: 'Luister!',
   klLookIntro: 'Bouw het woord bij het plaatje. Lukt het zonder luisteren?',

@@ -633,3 +633,7 @@ button {
 #screen-home .machines .machine .name { font-size: 0.7rem; }
 .ses-round { margin: 0; font-weight: 700; font-size: 1.15rem; color: var(--yellow); }
 .shelf-slot { font-size: 1.55rem; }
+.wf-stage .big-pic { font-size: 4.6rem; line-height: 1; }
+.choices.words.long .word-choice .word { font-size: 1.55rem; letter-spacing: 0; }
+.choices.words.xlong .word-choice .word { font-size: 1.12rem; letter-spacing: 0; }
+.choices.words .word-choice { min-width: 0; overflow: hidden; padding-left: 4px; padding-right: 4px; }

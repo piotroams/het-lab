@@ -4,6 +4,7 @@
 //   raar  – vier woorden: welk woord hoort er niet bij? (dier, eten, ...)   (niveau 2+)
 //   rijm  – vier woorden: welk woord rijmt niet?                           (niveau 3+)
 //   duo   – twee woorden flitsen ('kat en muis'), kies het goede plaatje   (niveau 4)
+//   precies – een plaatje en vier woorden die erop lijken (maan, man, mann…): welke klopt? (niveau 5+)
 import { availableWords, WORDS, CURRENT_KERN } from './words.js';
 import { wordHTML, splitUnits } from './clusters.js';
 import { showBliep } from './bliep.js';
@@ -18,9 +19,9 @@ import {
 } from './storage.js';
 
 
-export const MODES = { flits: 1, raar: 2, rijm: 3, duo: 4 };
-const SIZE = { flits: 8, raar: 6, rijm: 6, duo: 6 };
-const TITLE = { flits: 'Woordflits', raar: 'Hoort er niet bij', rijm: 'Rijmt niet', duo: 'Dubbele flits' };
+export const MODES = { flits: 1, raar: 2, rijm: 3, duo: 4, precies: 5 };
+const SIZE = { flits: 8, raar: 6, rijm: 6, duo: 6, precies: 8 };
+const TITLE = { flits: 'Woordflits', raar: 'Hoort er niet bij', rijm: 'Rijmt niet', duo: 'Dubbele flits', precies: 'Lees precies' };
 
 // ---------- Afleiders die op het woord lijken ----------
 
@@ -63,7 +64,7 @@ function textPool(level) {
 }
 
 export function makeRaar(level, used = new Set()) {
-  const pool = textPool(Math.min(level, 3));
+  const pool = textPool(level >= 5 ? 6 : Math.min(level, 3));
   for (const g of shuffle(Object.keys(ODD_FROM))) {
     const members = shuffle(pool.filter(w => w.group === g && !used.has(w.word))).slice(0, 3);
     if (members.length < 3) continue;
@@ -77,7 +78,7 @@ export function makeRaar(level, used = new Set()) {
 
 // ---------- 'Wat rijmt niet?' ----------
 
-const VOWEL = /^(a|e|i|o|u|aa|ee|oo|uu|ie|oe|eu|ui|au|ou|ei|ij)$/;
+const VOWEL = /^(a|e|i|o|u|y|uw|aa|ee|oo|uu|ie|oe|eu|ui|au|ou|ei|ij|eeuw|ieuw|aai|ooi|oei)$/;
 // Het rijmstuk: vanaf de laatste klinker. Wat hetzelfde klinkt telt als hetzelfde
 // (ei = ij, au = ou, d aan het eind = t).
 export function rhymeKey(word) {
@@ -106,6 +107,46 @@ export function makeRijm(level, used = new Set()) {
     const [odd] = similarTo(members[rand(3)], others, 1);
     if (!odd) continue;
     return { words: shuffle([...members, odd]), odd, key: k };
+  }
+  return null;
+}
+
+// ---------- 'Lees precies' ----------
+// Woorden die bijna hetzelfde zijn: lange/korte klank (maan/man), een dubbele
+// letter erbij of eraf (kikker/kiker), een klank die erop lijkt (huis/heus),
+// letters die op elkaar lijken (b/d), een letter weg (strand/stand).
+const LONG_SHORT = { aa: 'a', ee: 'e', oo: 'o', uu: 'u', a: 'aa', e: 'ee', o: 'oo', u: 'uu' };
+const LOOKS = {
+  ui: ['eu', 'uu'], eu: ['ui', 'u'], oe: ['ou', 'o'], ou: ['oe', 'o'], ie: ['ei', 'i'], ei: ['ie', 'e'], ij: ['ie', 'i'],
+  au: ['aa', 'ou'], b: ['d', 'p'], d: ['b', 't'], p: ['b'], m: ['n'], n: ['m'], ng: ['nk', 'n'], nk: ['ng', 'k'],
+  sch: ['s', 'sg'], ch: ['g'], g: ['ch'], v: ['f'], f: ['v'], z: ['s'], s: ['z'], aai: ['ai', 'ooi'], ooi: ['oi', 'aai'],
+  eeuw: ['euw', 'ieuw'], ij: ['ei', 'i'],
+};
+export function lookalikes(word) {
+  const units = splitUnits(word);
+  const out = new Set();
+  const swap = (i, u) => out.add([...units.slice(0, i), u, ...units.slice(i + 1)].join(''));
+  units.forEach((u, i) => {
+    const vowels = units.filter(x => VOWEL.test(x)).length;
+    const schwa = u === 'e' && vowels > 1; // de stomme e (kikker) niet verlengen
+    if (LONG_SHORT[u] && !schwa && !(u.length === 1 && i === units.length - 1)) swap(i, LONG_SHORT[u]);
+    (LOOKS[u] || []).forEach(x => swap(i, x));
+    const next = units[i + 1];
+    if (next && /^[bdfgklmnprst]$/.test(next) && units[i + 2] === next) swap(i + 1, ''); // dubbele letter eraf
+    else if (next && /^[bdfklmnprst]$/.test(next) && u.length === 1 && VOWEL.test(u) && units[i + 2] && VOWEL.test(units[i + 2])) swap(i + 1, next + next); // erbij
+    if (!VOWEL.test(u) && units.length > 3 && i > 0 && !VOWEL.test(units[i - 1] || '')) swap(i, ''); // letter uit een rijtje weg
+  });
+  out.delete(word);
+  return [...out].filter(w => w.length > 1);
+}
+
+function makePrecies(pool, used) {
+  for (const target of shuffle(pool.filter(w => !used.has(w.word)))) {
+    const looks = shuffle(lookalikes(target.word));
+    // Liefst verschillende soorten fouten: neem er drie die niet op elkaar lijken.
+    if (looks.length < 3) continue;
+    const words = shuffle([target, ...looks.slice(0, 3).map(word => ({ word }))]);
+    return { target, odd: target, words };
   }
   return null;
 }
@@ -149,8 +190,9 @@ export function startWoordflits(root, { onExit, session = null }) {
     setLastRound('woordflits', round.map(w => w.word));
   } else {
     round = [];
-    const duoPool = availableWords(undefined, { maxLevel: 2 });
-    const make = mode === 'raar' ? makeRaar : mode === 'rijm' ? makeRijm : () => makeDuo(duoPool, used);
+    const duoPool = availableWords(undefined, { maxLevel: level >= 5 ? 6 : 2 }).filter(w => w.word.length <= 7);
+    const make = mode === 'raar' ? makeRaar : mode === 'rijm' ? makeRijm
+      : mode === 'precies' ? () => makePrecies(flitsPool, used) : () => makeDuo(duoPool, used);
     for (let i = 0; i < SIZE[mode] * 4 && round.length < SIZE[mode]; i++) {
       const item = make(level, used);
       if (!item) continue;
@@ -286,11 +328,15 @@ export function startWoordflits(root, { onExit, session = null }) {
     let wrong = 0;
     actions.innerHTML = '';
     stage.onclick = null;
-    stage.innerHTML = `<p class="placeholder big-q">${mode === 'raar' ? 'Welk woord hoort er niet bij?' : 'Welk woord rijmt niet?'}</p>`;
-    if (index === 0) tell(message, mode === 'raar' ? SAY.wfRaarIntro : SAY.wfRijmIntro);
-    else message.textContent = 'Lees alle vier de woorden.';
+    stage.innerHTML = mode === 'precies'
+      ? `<span class="big-pic" aria-hidden="true">${item.target.emoji}</span>`
+      : `<p class="placeholder big-q">${mode === 'raar' ? 'Welk woord hoort er niet bij?' : 'Welk woord rijmt niet?'}</p>`;
+    const intro = { raar: SAY.wfRaarIntro, rijm: SAY.wfRijmIntro, precies: SAY.wfPreciesIntro }[mode];
+    if (index === 0) tell(message, intro);
+    else message.textContent = mode === 'precies' ? 'Welk woord staat er goed?' : 'Lees alle vier de woorden.';
     bliep('denkt');
-    choicesEl.className = 'choices words';
+    const longest = Math.max(...item.words.map(w => w.word.length));
+    choicesEl.className = `choices words ${longest > 8 ? 'xlong' : longest > 6 ? 'long' : ''}`;
     choicesEl.innerHTML = item.words.map(w => `
       <button class="choice word-choice" data-word="${w.word}">
         ${wordHTML(w.word)}<span class="pic">${w.emoji || ''}</span>
@@ -311,6 +357,10 @@ export function startWoordflits(root, { onExit, session = null }) {
         if (wrong === 1) {
           tell(message, SAY.tryAgain);
           bliep('denkt', 'wiggle');
+        } else if (mode === 'precies') {
+          tell(message, SAY.wfPreciesHint);
+          bliep('blij');
+          say(item.target.word);
         } else if (mode === 'raar') {
           choicesEl.classList.add('reveal'); // plaatjes erbij als hint
           tell(message, SAY.wfRaarHint);
@@ -344,7 +394,7 @@ export function startWoordflits(root, { onExit, session = null }) {
   }
 
   function turn() {
-    if (mode === 'raar' || mode === 'rijm') oddTurn();
+    if (mode === 'raar' || mode === 'rijm' || mode === 'precies') oddTurn();
     else readyTurn();
   }
 
