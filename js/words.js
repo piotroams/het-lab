@@ -11,7 +11,7 @@ import { splitUnits } from './clusters.js';
 
 // In welke kern zit hij nu op school? De machines gebruiken alleen
 // woorden tot en met deze kern. (Komt later in het oudergedeelte.)
-export const CURRENT_KERN = 6;
+export const CURRENT_KERN = 12; // eind groep 3 (besloten 19-12-2026)
 
 // Welke letters en klanken in welke kern nieuw zijn.
 // Bron start + kern 1–4 en 6: overzicht voor ouders (babyhelp.nl), kern 6
@@ -35,52 +35,72 @@ export const KERN_UNITS = {
 
 // De woorden per groep. Schrijfwijze: woord + plaatje, of alleen het woord.
 // Een + in het woord: samengesteld woord (zee+hond), dat telt als niveau 4.
-// Bewust (nog) niet: woorden als tomaat en konijn (open lettergreep, komt
-// later op school) en woorden met ch, ng, nk, sch.
+// Een - in het woord: grens tussen lettergrepen (ko-nijn). Elk woord met meer
+// klinkers moet zo gehakt zijn; checkWordBank controleert dat.
+// Niveau 5: nieuwe klanken (ch, ng, nk, sch, eeuw, aai, ...) en verkleinwoorden.
+// Niveau 6: woorden met meer lettergrepen (to-maat, kik-ker, o-li-fant).
 // De groep (dier, eten, ...) gebruikt Woordflits voor 'wat hoort er niet bij?'.
 const BANK = {
   dier: `
     vis🐟 kip🐔 aap🐒 koe🐄 kat🐱 hond🐶 muis🐭 geit🐐 bij🐝 mier🐜 rat🐀 uil🦉
     vos🦊 beer🐻 haan🐓 duif🕊️ eend🦆 tor🪲 mus🐦 os🐂
     wolf🐺 zwaan🦢 slak🐌 spin🕷️ vlieg🪰 hert🦌 paard🐴 worm🪱 draak🐉
-    kreeft🦞 hamster🐹 krab🦀
+    kreeft🦞 ham-ster🐹 krab🦀
     zee+hond🦭 ijs+beer🐻‍❄️ wal+vis🐋 eek+hoorn🐿️
-    poes bok vlo`,
+    poes bok vlo
+    slang🐍 haai🦈 leeuw🦁 schaap🐑 kraai🐦‍⬛
+    ko-nijn🐰 ka-meel🐪 tij-ger🐯 o-li-fant🐘 kro-ko-dil🐊 pa-pe-gaai🦜 ze-bra🦓
+    pan-da🐼 dol-fijn🐬 kui-ken🐥 kik-ker🐸 e-zel🫏 var-ken🐷 kan-ga-roe🦘
+    fla-min-go🦩 vlin-der🦋 schild+pad🐢
+    meeuw vo-gel`,
   eten: `
     kaas🧀 peer🍐 ei🥚 ijs🍦 soep🍲 koek🍪 ui🧅 noot🥜 sla🥬 thee🍵 sap🧃 vla🍮
     taart🎂 brood🍞 melk🥛 druif🍇 friet🍟 snoep🍬 kers🍒 vlees🥩
     worst🌭
     thee+pot🫖 melk+fles🍼
-    jam room zout suiker`,
+    jam room zout sui-ker
+    to-maat🍅 ba-naan🍌 ap-pel🍎 bo-ter🧈 wor-tel🥕 cit-roen🍋 pop-corn🍿
+    pan-nen-koek🥞 a-na-nas🍍 ki-wi🥝 me-loen🍈 pa-pri-ka🫑 kom-kom-mer🥒 aard+bei🍓`,
   lijf: `
     oor👂 neus👃 oog👁️ voet🦶 been🦵 duim👍 arm💪
     hand✋ tand🦷 mond👄
-    buik teen kin heup haar lip nek rug`,
+    buik teen kin heup haar lip nek rug
+    tong👅`,
   kleren: `
     pet🧢 sok🧦 jas🧥 hoed👒 rok👗 das🧣 tas👜
     broek👖 bril👓 laars👢 kroon👑 want🧤 helm⛑️
     strik🎀
     rug+zak🎒
-    jurk muts riem`,
+    jurk muts riem
+    schoen👟 ring💍`,
   ding: `
     bed🛏️ deur🚪 raam🪟 bel🔔 doos📦 pen🖊️ zeep🧼 huis🏠 bal⚽ boek📖 mes🔪 pot🍯 bout🔩
     lamp💡 klok🕰️ stoel🪑 vork🍴 kaars🕯️ tent⛺ trom🥁 vlag🚩 brief✉️ draad🧵 kaart🗺️
     kwast🖌️ krant📰 zwaard🗡️
     zeep+bel🫧 muis+val🪤 bloem+pot🪴 deur+bel🛎️ was+mand🧺 ijs+blok🧊
-    knop kast lijm doek hok kom vaas mand hek`,
+    knop kast lijm doek hok kom vaas mand hek
+    schaar✂️ plank🪵 boei🛟 school🏫
+    bal-lon🎈 le-pel🥄 ha-mer🔨 kof-fer🧳 sleu-tel🔑 pi-a-no🎹 gi-taar🎸
+    te-le-foon📱 ca-me-ra📷 pa-ra-plu☂️ ro-bot🤖
+    kooi bank`,
   vervoer: `
     bus🚌 boot⛵ kar🛒 wiel🛞
-    fiets🚲 auto🚗 trein🚆 step🛴 tram🚋
-    vlieg+tuig✈️ brand+weer🚒`,
+    fiets🚲 au-to🚗 trein🚆 step🛴 tram🚋
+    vlieg+tuig✈️ brand+weer🚒
+    schip🚢 ra-ket🚀 mo-tor🏍️ trac-tor🚜 ta-xi🚕 he-li-kop-ter🚁`,
   natuur: `
     maan🌙 boom🌳 roos🌹 vuur🔥 zon☀️ zee🌊 bos🌲
     ster⭐ wolk☁️ blad🍃 bloem🌸 berg⛰️ tulp🌷
     plant🌱 struik🌿 strand🏖️
     kerst+boom🎄 kamp+vuur🏕️ vuur+werk🎆 voet+stap👣
-    tak gras zand beuk`,
+    tak gras zand beuk
+    nacht🌃 sneeuw❄️ schelp🐚 re-gen🌧️ on-weer⛈️ re-gen+boog🌈 ei-land🏝️
+    lucht hooi`,
   feest: `
     feest🎉 spook👻
-    kerst+man🎅 speel+tuin🛝`,
+    kerst+man🎅 speel+tuin🛝
+    sneeuw+pop⛄ kas-teel🏰 ko-ning🤴 prin-ses👸
+    o-ma👵 o-pa👴 meis-je👧`,
   kleur: `rood geel groen blauw wit zwart bruin paars grijs`,
   getal: `twee drie vier vijf zes tien elf twaalf`,
   naam: `bliep tim bas saar jet wim loes fien teun mees jip`,
@@ -107,11 +127,25 @@ const BANK = {
     hoek bloed baan stal pijn lijn mis grap zoen trap stap kap rond band kant
     keer veer meer leer buis boer
     los tuin wei traag trekt tikt boe mam pap was
-    geen luid stuk komt hard vast slaat boem kruipt drup laat gat lek pomp park neer`,
+    geen luid stuk komt hard vast slaat boem kruipt drup laat gat lek pomp park neer
+    lach lacht licht acht zacht echt recht bocht pech kracht toch dicht
+    bang lang ding zingt zing jong eng gang hangt springt ging
+    dank drinkt drink denk pink stinkt zinkt vonk inkt klinkt
+    schep schrijft schat schuur schudt
+    duwt ruw nieuw schreeuwt
+    draait waait zaait saai taai maait
+    mooi nooit gooit groeit bloeit roeit gloeit zei
+    vriend broer zus juf klas eens
+    lo-pen spe-len ma-ken ko-men e-ten sla-pen le-zen zwem-men fiet-sen schrij-ven
+    te-ke-nen zin-gen sprin-gen dan-sen rij-den val-len kij-ken gin-gen heb-ben
+    wil-len kun-nen moe-ten wa-ren za-ten be-gint ver-telt
+    wa-ter bo-ven on-der ach-ter al-les sa-men mor-gen van-daag la-ter an-ders
+    zon-nig vro-lijk bui-ten bin-nen ze-ven ne-gen och-tend a-vond
+    va-der moe-der mees-ter ma-ma pa-pa vrien-den kin-de-ren ie-der-een ie-mand
+    waar-om om-dat wan-neer eer-ste ge-luk
+    huis-je boom-pje kat-je vis-je boek-je beer-tje bal-le-tje`,
 };
 
-// Woorden met meer klinkers die toch mogen: geen spellingregel die hij nog niet kent.
-const MULTI_OK = new Set(['auto', 'hamster', 'suiker']);
 
 // In welke kern elke letter/klank nieuw is: { i: 1, ..., ui: 6 }.
 function unitKernMap() {
@@ -122,18 +156,23 @@ function unitKernMap() {
   return map;
 }
 const UNIT_KERN = unitKernMap();
-const VOWELS = /^(a|e|i|o|u|aa|ee|oo|uu|ie|oe|eu|ui|au|ou|ei|ij|eeuw|ieuw|aai|ooi|oei)$/;
+const VOWELS = /^(a|e|i|o|u|y|uw|aa|ee|oo|uu|ie|oe|eu|ui|au|ou|ei|ij|eeuw|ieuw|aai|ooi|oei)$/;
 export const isVowelUnit = u => VOWELS.test(u);
 
 function makeWord(raw, group) {
-  const m = raw.match(/^([a-zë+]+)(.*)$/);
-  const parts = m[1].split('+');
+  const m = raw.match(/^([a-zë+-]+)(.*)$/);
+  const parts = m[1].split('+').map(p => p.replace(/-/g, ''));
   const word = parts.join('');
+  const syllables = m[1].split(/[+-]/);
   const units = splitUnits(word);
   const kern = Math.max(...units.map(u => UNIT_KERN[u] ?? 99));
   const compound = parts.length > 1;
-  const level = compound ? 4 : units.length <= 3 ? 1 : units.length === 4 ? 2 : 3;
+  const small = !compound && syllables.length === 2 && /(je|tje|pje)$/.test(word); // verkleinwoord
+  let level = compound ? 4 : units.length <= 3 ? 1 : units.length === 4 ? 2 : 3;
+  if (syllables.length > parts.length) level = small ? 5 : 6; // meer lettergrepen
+  if (kern >= 7) level = Math.max(level, 5);                    // nieuwe klanken
   return {
+    syllables,
     word,
     emoji: m[2] || null,
     group: ['woord', 'naam'].includes(group) ? null : group,
@@ -204,7 +243,7 @@ function itemKern(text) {
 
 // Woorden die hij nu mag krijgen. Standaard alleen woorden met een plaatje.
 // maxLevel: alleen woorden tot dit niveau.
-export function availableWords(kern = CURRENT_KERN, { needsPicture = true, maxLevel = 4 } = {}) {
+export function availableWords(kern = CURRENT_KERN, { needsPicture = true, maxLevel = 6 } = {}) {
   return WORDS.filter(w => w.kern <= kern && (!needsPicture || w.emoji) && w.level <= maxLevel && !w.name);
 }
 
@@ -224,8 +263,8 @@ export function checkWordBank() {
       emojis.set(w.emoji, w.word);
     }
     const vowels = splitUnits(w.word).filter(isVowelUnit).length;
-    if (!w.compound && vowels > 1 && !MULTI_OK.has(w.word)) problems.push(`${w.word}: meer lettergrepen`);
-    if (w.kern > 11) problems.push(`${w.word}: onbekende letters`);
+    if (vowels !== w.syllables.length) problems.push(`${w.word}: ${vowels} klinkers maar ${w.syllables.length} lettergrepen (${w.syllables.join('-')})`);
+    if (w.kern > 12) problems.push(`${w.word}: onbekende letters`);
   }
   for (const list of TURBO_LISTS) {
     for (const item of list.words) {
