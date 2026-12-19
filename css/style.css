@@ -632,3 +632,4 @@ button {
 #screen-home .session-btn { flex: none; margin-top: auto; }
 #screen-home .machines .machine .name { font-size: 0.7rem; }
 .ses-round { margin: 0; font-weight: 700; font-size: 1.15rem; color: var(--yellow); }
+.shelf-slot { font-size: 1.55rem; }

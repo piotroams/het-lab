@@ -93,6 +93,7 @@ export const MISSION = {
   gain: m => `Die energie gaat naar de ${m.name}!`,
   roundReady: 'Er is een onderdeel klaar! Ga terug naar het lab om het erin te zetten.',
   readyLater: 'Er is een onderdeel klaar! Na de missie zet je het erin.',
+  newMachines: 'Nieuws! Er staan vijf nieuwe kapotte machines in het lab. Ze zijn groter en moeilijker. De eerste is de Robothond!',
 };
 
 // De missie van vandaag (vier rondes).
@@ -186,12 +187,12 @@ export function allSpoken(NAME, NUM) {
   const add = (...xs) => out.push(...xs);
   add(...Object.values(SAY), ...PRAISE);
   add(...MISSIONS.map(MISSION.intro), ...MISSIONS.map(MISSION.next), ...MISSIONS.map(MISSION.gain));
-  add(MISSION.readyLater, SESSION.start, SESSION.resume, SESSION.doneToday,
+  add(MISSION.readyLater, MISSION.newMachines, SESSION.start, SESSION.resume, SESSION.doneToday,
       SESSION.pause, SESSION.bonusOffer, SESSION.bonusDone);
   for (const k of range(1, 4)) add(SESSION.step(k));
   for (const n of [NAME, '']) add(SESSION.done(n));
   add(MISSION.levelUp, MISSION.how, MISSION.shelf, MISSION.ready, MISSION.readyMore, MISSION.allDone, MISSION.roundReady);
-  for (const k of range(1, 15)) add(MISSION.need(k));
+  for (const k of range(1, 25)) add(MISSION.need(k));
   for (const k of range(1, 6)) add(MISSION.installed(k));
   for (const n of [NAME, '']) add(...MISSIONS.map(m => MISSION.done(m, n)));
   for (const t of [...JOKES, ...TIPS]) add(t.say || t.text);

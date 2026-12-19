@@ -6,8 +6,8 @@ import { startKlankenlab } from './klankenlab.js';
 import { startTurbolijst } from './turbolijst.js';
 import { startVerhaaltjes } from './verhaaltjes.js';
 import { hasDutchVoice } from './speech.js';
-import { greeting, backHome, SESSION } from './talk.js';
-import { getName, recordVisit, addTime, addEnergy, timeToday } from './storage.js';
+import { greeting, backHome, SESSION, MISSION } from './talk.js';
+import { getName, recordVisit, addTime, addEnergy, timeToday, takeAnnouncement } from './storage.js';
 import { startSession, currentSession, finishRound, bonusMachine, finishBonus } from './session.js';
 import { renderSessionDone, timerGroup } from './ui.js';
 
@@ -51,8 +51,8 @@ function show(name) {
   window.scrollTo(0, 0);
 }
 
-function goHome(message = backHome(getName()), withMission = true) {
-  renderHome(screens.home, { onOpen: openMachine, onSession: runSession, message, withMission, parentNote });
+function goHome(message = backHome(getName()), withMission = true, then = []) {
+  renderHome(screens.home, { onOpen: openMachine, onSession: runSession, message, withMission, parentNote, then });
   show('home');
 }
 
@@ -109,7 +109,7 @@ function sessionDone() {
 // Bliep wordt wakker: bezoek bijhouden en begroeten.
 function wake() {
   const info = recordVisit();
-  goHome(greeting(info, getName()), true);
+  goHome(greeting(info, getName()), true, takeAnnouncement() ? [MISSION.newMachines] : []);
 }
 
 renderStart(screens.start, { onAwake: wake });

@@ -7,7 +7,16 @@ export const MISSIONS = [
   { id: 'muziek', name: 'Muziekmachine', emoji: '🎵', cost: 12, parts: ['toeter', 'trommel', 'snaren', 'knop'] },
   { id: 'ijsjes', name: 'IJsjesmachine', emoji: '🍦', cost: 12, parts: ['bak', 'kraan', 'hoorntje', 'koeler'] },
   { id: 'raket', name: 'Raket', emoji: '🚀', cost: 15, parts: ['neus', 'vin', 'vin', 'raam', 'motor', 'vlam'] },
+  // Eind groep 3: grotere machines, meer onderdelen, en elk onderdeel kost meer.
+  { id: 'robothond', name: 'Robothond', emoji: '🐕', cost: 20, parts: ['kop', 'oor', 'staart', 'poten', 'neus', 'batterij'] },
+  { id: 'onderzeeer', name: 'Duikboot', emoji: '🐠', cost: 22, parts: ['toren', 'kijker', 'raam', 'raam', 'schroef', 'lamp'] },
+  { id: 'weer', name: 'Weermachine', emoji: '🌦️', cost: 22, parts: ['zon', 'wolk', 'regen', 'antenne', 'scherm', 'thermometer', 'molentje'] },
+  { id: 'trein', name: 'Treinbaan', emoji: '🚂', cost: 24, parts: ['schoorsteen', 'raam', 'wielen', 'wagon', 'wielen', 'lamp', 'haak'] },
+  { id: 'tijd', name: 'Tijdmachine', emoji: '⏰', cost: 25, parts: ['klok', 'zandloper', 'antenne', 'antenne', 'hendel', 'knop', 'knop', 'scherm'] },
 ];
+
+// Welk niveau (sterretjes) bij welke machine hoort: 1, 2, 3, 4, dan 5, 5, 6, 6, 6.
+export const MISSION_LEVEL = [1, 2, 3, 4, 5, 5, 6, 6, 6];
 
 // De missie van nu.
 // have: energie in de balk (0..cost); ready: er is een onderdeel klaar.

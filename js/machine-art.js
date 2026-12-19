@@ -110,7 +110,104 @@ function raket(done, on, fresh) {
     ${part(5, done, fresh, `<path class="${on ? 'flame' : ''}" d="${vlam}" fill="#ff9f43" ${S}/>`, `<path d="${vlam}" ${DASH}/>`)}`;
 }
 
-const ART = { licht, muziek, ijsjes, raket };
+
+// ---------- Nieuwe machines (eind groep 3) ----------
+// Een onderdeel als lijst van vormen; %A wordt de kleur (erin) of de stippellijn (nog niet).
+function P(i, done, fresh, fill, shapes, extra = '') {
+  const drawn = shapes.map(x => x.replace('%A', `fill="${fill}" ${S}`)).join('') + extra;
+  const dashed = shapes.map(x => x.replace('%A', DASH)).join('');
+  return part(i, done, fresh, drawn, dashed);
+}
+
+// Robothond: kop, oor, staart, poten, neus, batterij
+function robothond(done, on, fresh) {
+  const body = on ? '#5ad1c8' : GREY;
+  return `
+    <rect x="46" y="88" width="104" height="52" rx="22" fill="${body}" ${S}/>
+    ${P(3, done, fresh, '#3c5e96', ['<rect x="58" y="134" width="14" height="34" rx="5" %A/>', '<rect x="82" y="134" width="14" height="34" rx="5" %A/>',
+        '<rect x="110" y="134" width="14" height="34" rx="5" %A/>', '<rect x="132" y="134" width="14" height="34" rx="5" %A/>'])}
+    ${P(2, done, fresh, '#ff9f43', ['<path d="M48 104 Q24 90 30 62 Q40 74 54 96 Z" %A/>'])}
+    ${P(0, done, fresh, body, ['<rect x="118" y="46" width="56" height="48" rx="14" %A/>'],
+        `<circle cx="150" cy="66" r="7" fill="${on ? '#ffd93d' : '#e5ecf7'}" ${S}/>`)}
+    ${done <= 0 ? q(146, 76) : ''}
+    ${P(1, done, fresh, '#ff6b81', ['<path d="M124 50 L128 22 L146 48 Z" %A/>'])}
+    ${P(4, done, fresh, '#0b1b33', ['<circle cx="176" cy="80" r="7" %A/>'])}
+    ${P(5, done, fresh, '#ffd93d', ['<rect x="78" y="100" width="40" height="24" rx="5" %A/>'],
+        `<path d="M100 104 l-6 9 h8 l-6 9" fill="none" stroke="${INK}" stroke-width="2.5"/>`)}`;
+}
+
+// Onderzeeër: toren, periscoop, raam, raam, schroef, lamp
+function onderzeeer(done, on, fresh) {
+  const body = on ? '#ffd93d' : GREY;
+  const bubbles = on ? `<circle class="note" cx="40" cy="70" r="6" fill="none" stroke="#a5d8ff" stroke-width="3"/>
+    <circle class="note n2" cx="58" cy="50" r="9" fill="none" stroke="#a5d8ff" stroke-width="3"/>` : '';
+  return `
+    ${bubbles}
+    <ellipse cx="104" cy="126" rx="70" ry="34" fill="${body}" ${S}/>
+    ${P(0, done, fresh, body, ['<rect x="86" y="72" width="40" height="28" rx="8" %A/>'])}
+    ${done <= 0 ? q(106, 93) : ''}
+    ${P(1, done, fresh, '#b8c6dc', ['<path d="M112 74 V44 H132 V54 H122 V74 Z" %A/>'])}
+    ${P(2, done, fresh, '#a5d8ff', ['<circle cx="80" cy="126" r="12" %A/>'])}
+    ${P(3, done, fresh, '#a5d8ff', ['<circle cx="116" cy="126" r="12" %A/>'])}
+    ${P(4, done, fresh, '#ff6b81', ['<path d="M34 126 L16 108 L16 144 Z" %A/>'])}
+    ${P(5, done, fresh, on ? '#fff4c2' : '#e5ecf7', ['<circle cx="168" cy="120" r="8" %A/>'])}`;
+}
+
+// Weermachine: zon, wolk, regen, antenne, scherm, thermometer, molentje
+function weer(done, on, fresh) {
+  const body = on ? '#74c0fc' : GREY;
+  return `
+    <rect x="40" y="112" width="120" height="68" rx="12" fill="${body}" ${S}/>
+    ${P(0, done, fresh, '#ffd93d', ['<circle cx="62" cy="50" r="20" %A/>'])}
+    ${done <= 0 ? q(62, 57) : ''}
+    ${P(1, done, fresh, '#e5ecf7', ['<path d="M100 64 Q100 40 122 44 Q132 26 150 40 Q172 38 168 64 Z" %A/>'])}
+    ${P(2, done, fresh, '#4dabf7', ['<path d="M112 72 l-5 12 h6 Z" %A/>', '<path d="M134 72 l-5 12 h6 Z" %A/>', '<path d="M156 72 l-5 12 h6 Z" %A/>'])}
+    ${P(3, done, fresh, '#ff6b81', ['<path d="M98 112 V92 h4 V112 Z" %A/>', '<circle cx="100" cy="88" r="6" %A/>'])}
+    ${P(4, done, fresh, '#13294b', ['<rect x="54" y="124" width="62" height="38" rx="6" %A/>'],
+        on ? '<text x="85" y="150" text-anchor="middle" font-size="20">☀️</text>' : '')}
+    ${P(5, done, fresh, '#fff4c2', ['<rect x="130" y="120" width="14" height="50" rx="7" %A/>'],
+        `<rect x="134" y="140" width="6" height="26" fill="#ff6b81"/>`)}
+    ${P(6, done, fresh, '#5ad1c8', ['<rect x="25" y="84" width="6" height="28" rx="2" %A/>', '<path d="M28 84 L26 60 L42 74 Z" %A/>',
+        '<path d="M28 84 L52 86 L38 98 Z" %A/>', '<path d="M28 84 L8 76 L12 94 Z" %A/>'])}`;
+}
+
+// Treinbaan: schoorsteen, raam, wielen, wagon, wagonwielen, lamp, haak
+function trein(done, on, fresh) {
+  const body = on ? '#ff6b81' : GREY;
+  const smoke = on ? `<circle class="note" cx="50" cy="56" r="9" fill="#e5ecf7"/><circle class="note n2" cx="64" cy="40" r="12" fill="#e5ecf7"/>` : '';
+  return `
+    ${smoke}
+    <path d="M8 178 H192" stroke="${INK}" stroke-width="4"/>
+    <rect x="24" y="104" width="76" height="56" rx="8" fill="${body}" ${S}/>
+    ${P(0, done, fresh, '#3c5e96', ['<rect x="40" y="76" width="18" height="30" rx="3" %A/>'])}
+    ${done <= 0 ? q(49, 96) : ''}
+    ${P(1, done, fresh, '#a5d8ff', ['<rect x="68" y="112" width="24" height="20" rx="4" %A/>'])}
+    ${P(2, done, fresh, '#13294b', ['<circle cx="44" cy="164" r="11" %A/>', '<circle cx="80" cy="164" r="11" %A/>'])}
+    ${P(3, done, fresh, '#ffd93d', ['<rect x="116" y="116" width="70" height="44" rx="6" %A/>'])}
+    ${P(4, done, fresh, '#13294b', ['<circle cx="134" cy="164" r="10" %A/>', '<circle cx="168" cy="164" r="10" %A/>'])}
+    ${P(5, done, fresh, on ? '#fff4c2' : '#e5ecf7', ['<circle cx="24" cy="128" r="7" %A/>'])}
+    ${P(6, done, fresh, '#b8c6dc', ['<rect x="98" y="142" width="20" height="8" rx="3" %A/>'])}`;
+}
+
+// Tijdmachine: klok, zandloper, antenne, antenne, hendel, knop, knop, scherm
+function tijd(done, on, fresh) {
+  const body = on ? '#b197fc' : GREY;
+  return `
+    <rect x="40" y="62" width="120" height="118" rx="16" fill="${body}" ${S}/>
+    ${P(0, done, fresh, '#fff4c2', ['<circle cx="100" cy="108" r="30" %A/>'],
+        `<path d="M100 108 V88 M100 108 L114 116" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>`)}
+    ${done <= 0 ? q(100, 115) : ''}
+    ${P(1, done, fresh, '#ffd93d', ['<path d="M88 22 H112 L100 42 L112 62 H88 L100 42 Z" %A/>'])}
+    ${P(2, done, fresh, '#5ad1c8', ['<path d="M56 62 L44 30 L48 28 L60 62 Z" %A/>', '<circle cx="45" cy="27" r="7" %A/>'])}
+    ${P(3, done, fresh, '#5ad1c8', ['<path d="M144 62 L156 30 L152 28 L140 62 Z" %A/>', '<circle cx="155" cy="27" r="7" %A/>'])}
+    ${P(4, done, fresh, '#ff6b81', ['<path d="M158 120 L180 92 L184 96 L162 124 Z" %A/>', '<circle cx="182" cy="92" r="7" %A/>'])}
+    ${P(5, done, fresh, '#ff9f43', ['<circle cx="62" cy="160" r="9" %A/>'])}
+    ${P(6, done, fresh, '#5ad1c8', ['<circle cx="86" cy="160" r="9" %A/>'])}
+    ${P(7, done, fresh, '#13294b', ['<rect x="106" y="150" width="42" height="20" rx="4" %A/>'],
+        on ? '<text x="127" y="165" text-anchor="middle" font-size="12" fill="#5ad1c8" font-weight="700">2099</text>' : '')}`;
+}
+
+const ART = { licht, muziek, ijsjes, raket, robothond, onderzeeer, weer, trein, tijd };
 
 // Machine tekenen. on: de machine doet het. fresh: nummer van het onderdeel
 // dat er net in is gezet (dat valt op zijn plek).

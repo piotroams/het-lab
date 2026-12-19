@@ -43,6 +43,16 @@ function load() {
     if (!raw) return fresh();
     const saved = { ...fresh(), ...JSON.parse(raw) };
     saved.profile = { ...fresh().profile, ...saved.profile };
+    // Vijf nieuwe machines (dec. 2026). Wie alles al af had, begint met een lege
+    // balk: oude spaar-energie telt niet, anders gaat het weer te snel.
+    if (saved.mission && !saved.mission.bigLab) {
+      if (saved.mission.index >= 4) {
+        saved.mission.spent = saved.energyTotal;
+        saved.mission.parts = 0;
+        saved.mission.announce = true;
+      }
+      saved.mission.bigLab = true;
+    }
     // Oudere versie bewaarde één lijst voor Woordflits.
     if (saved.lastRound) {
       saved.lastRounds.woordflits ||= saved.lastRound;
@@ -131,8 +141,17 @@ export function practisedToday() {
 // hoeveel energie er al in onderdelen is gestopt. Alle energie die ooit
 // verdiend is telt mee; wat nog niet gebruikt is, gaat naar het volgende onderdeel.
 function mission() {
-  state.mission = { index: 0, parts: 0, spent: 0, ...state.mission };
+  state.mission = { index: 0, parts: 0, spent: 0, bigLab: true, ...state.mission };
   return state.mission;
+}
+
+// Eén keer vertellen dat er nieuwe machines zijn.
+export function takeAnnouncement() {
+  const m = mission();
+  if (!m.announce) return false;
+  delete m.announce;
+  save();
+  return true;
 }
 
 export function getMission() {
@@ -249,8 +268,11 @@ export function setLastRound(machine, words) {
 // ---------- Niveaus ----------
 // Het niveau volgt de missie: Lichtmachine 1, Muziekmachine 2, IJsjesmachine 3,
 // Raket 4 (en als alles af is blijft het 4).
+// Niveau per machine: zie MISSION_LEVEL in missions.js (hier herhaald om een kringetje te vermijden).
+const LEVEL_BY_MISSION = [1, 2, 3, 4, 5, 5, 6, 6, 6];
 export function missionLevel() {
-  return Math.min(4, mission().index + 1);
+  const i = mission().index;
+  return LEVEL_BY_MISSION[Math.min(i, LEVEL_BY_MISSION.length - 1)];
 }
 
 // Vangnet: ging een ronde moeizaam (minder dan de helft meteen goed), dan is de
