@@ -5,6 +5,7 @@
 //             op niveau 4 eerst alleen het plaatje, langere woorden)
 //   sleutel – plaatje + de klank die erin zit (zoals in zijn boek) (niveau 2+)
 //   zingat  – een zin met een gat: bouw het woord dat erin past    (niveau 3+)
+//   hak     – een lang woord bouwen met lettergreep-tegels (ko-nijn) (niveau 5+)
 import { availableWords, knownUnits, wordInfo } from './words.js';
 import { availableGaps } from './zinnen.js';
 import { pickMode } from './levels.js';
@@ -20,8 +21,8 @@ import {
 } from './storage.js';
 
 const ROUND_SIZE = 6;
-export const MODES = { bouw: 1, sleutel: 2, zingat: 3 };
-const TITLE = { bouw: 'Klankenlab', sleutel: 'Sleutelklank', zingat: 'Zin met een gat' };
+export const MODES = { bouw: 1, sleutel: 2, zingat: 3, hak: 5 };
+const TITLE = { bouw: 'Klankenlab', sleutel: 'Sleutelklank', zingat: 'Zin met een gat', hak: 'Hakken' };
 
 // Letters en klanken die kinderen vaak verwisselen.
 const LOOKALIKE = {
@@ -33,6 +34,25 @@ const LOOKALIKE = {
   ie: ['ee', 'ei'], oe: ['oo', 'ou'], eu: ['ui', 'uu'], ui: ['eu', 'uu'],
   ei: ['ij', 'ie'], ij: ['ei'], au: ['ou'], ou: ['au', 'oe'],
 };
+
+// Hak het woord: twee extra lettergrepen die op een echte lijken (ko → koo, nijn → nein).
+export function extraSyllables(syllables, n = 2) {
+  // Wat hetzelfde klinkt telt niet als fout (schild/schilt, ei/ij).
+  const norm = x => x.replace(/d$/, 't').replace(/b$/, 'p').replace(/ei/g, 'ij').replace(/au/g, 'ou');
+  const real = new Set(syllables.map(norm));
+  const out = [];
+  for (const syl of shuffle(syllables)) {
+    const us = splitUnits(syl);
+    for (const i of shuffle(us.map((_, k) => k))) {
+      const alt = LOOKALIKE[us[i]];
+      if (!alt) continue;
+      const v = [...us.slice(0, i), shuffle(alt)[0], ...us.slice(i + 1)].join('');
+      if (!real.has(norm(v)) && !out.includes(v)) { out.push(v); break; }
+    }
+    if (out.length >= n) break;
+  }
+  return out;
+}
 
 // Twee extra tegels die op de klanken van het woord lijken.
 // Alleen letters die hij al kent, en niet een klank die al in het woord zit.
@@ -60,7 +80,8 @@ export function startKlankenlab(root, { onExit, session = null }) {
   const timers = timerGroup();
   const later = timers.later;
   const extras = level >= 3 ? 3 : 2;
-  const listenFirst = mode === 'bouw' && level < 4; // anders eerst zelf proberen
+  const listenFirst = (mode === 'bouw' && level < 4) || mode === 'hak'; // anders eerst zelf proberen
+  const hak = mode === 'hak';
 
   // Woorden van zijn niveau en één lager (als dat er genoeg zijn).
   const near = list => {
@@ -70,13 +91,16 @@ export function startKlankenlab(root, { onExit, session = null }) {
   let round, gaps = null;
   const last = getLastRound('klankenlab');
   if (mode === 'zingat') {
-    const all = availableGaps(level);
+    const all = availableGaps(Math.min(level, 5)).filter(g => wordInfo(g.word).syllables.length === 1 || wordInfo(g.word).compound);
     const fresh = all.filter(g => !last.includes(g.word));
     gaps = shuffle(fresh.length >= 5 ? fresh : all)
       .slice(0, 5);
     round = gaps.map(g => wordInfo(g.word));
   } else {
-    let pool = availableWords(undefined, { maxLevel: level });
+    // Lange woorden (meer lettergrepen) alleen bij 'hak': met losse letters worden dat te veel tegels.
+    let pool = availableWords(undefined, { maxLevel: hak ? level : Math.min(level, 5) });
+    if (hak) pool = pool.filter(w => w.syllables.length >= 2);
+    else pool = pool.filter(w => w.compound || w.syllables.length === 1 || /je$/.test(w.word));
     if (mode === 'sleutel') pool = pool.filter(w => w.sounds.length);
     round = pickRound(near(pool), state.words, last, ROUND_SIZE);
   }
@@ -133,9 +157,10 @@ export function startKlankenlab(root, { onExit, session = null }) {
 
   function startWord() {
     target = round[index];
-    units = splitUnits(target.word);
+    units = hak ? target.syllables : splitUnits(target.word);
     // Elke tegel heeft een eigen id, ook als dezelfde letter twee keer voorkomt.
-    tiles = shuffle([...units, ...extraTiles(units, undefined, extras)]).map((unit, id) => ({ id, unit }));
+    const extra = hak ? extraSyllables(units, units.length > 2 ? 2 : 3) : extraTiles(units, undefined, extras);
+    tiles = shuffle([...units, ...extra]).map((unit, id) => ({ id, unit }));
     slots = units.map(() => null); // per vakje: id van de tegel, of null
     checks = 0;
     hintOn = false;
@@ -144,15 +169,17 @@ export function startKlankenlab(root, { onExit, session = null }) {
 
     drawProgress();
     $('#kl-emoji').textContent = target.emoji;
-    slotsEl.classList.toggle('many', units.length >= 6);
-    tilesEl.classList.toggle('many', tiles.length > 8);
+    slotsEl.classList.toggle('many', !hak && units.length >= 6);
+    tilesEl.classList.toggle('many', !hak && tiles.length > 8);
+    slotsEl.classList.toggle('syl', hak);
+    tilesEl.classList.toggle('syl', hak);
     if (mode === 'sleutel') {
       const key = shuffle(target.sounds)[0];
       $('#kl-key').hidden = false;
       $('#kl-key').innerHTML = `🔑 <span class="cl">${key}</span>`;
     }
     if (mode === 'zingat') drawSentence(false);
-    const intro = { bouw: listenFirst ? SAY.klIntro : SAY.klLookIntro, sleutel: SAY.klKeyIntro, zingat: SAY.klGapIntro }[mode];
+    const intro = { bouw: listenFirst ? SAY.klIntro : SAY.klLookIntro, sleutel: SAY.klKeyIntro, zingat: SAY.klGapIntro, hak: SAY.klHakIntro }[mode];
     if (index === 0) tell(message, intro);
     else if (listenFirst) tell(message, SAY.klListen);
     else message.textContent = mode === 'zingat' ? 'Welk woord past in de zin?' : 'Kijk naar het plaatje.';
@@ -175,9 +202,10 @@ export function startKlankenlab(root, { onExit, session = null }) {
   $('#kl-listen').addEventListener('click', () => speak(mode === 'zingat' ? gaps[index].full : target.word));
 
   function tileHTML(t, where) {
-    const cls = ['tile', isCluster(t.unit) ? 'cluster' : '', where === 'slot' ? 'placed' : ''];
+    const cls = ['tile', !hak && isCluster(t.unit) ? 'cluster' : '', where === 'slot' ? 'placed' : ''];
     if (hintOn && where === 'tray' && units.includes(t.unit) && neededCount(t.unit) > 0) cls.push('pulse');
-    return `<button class="${cls.join(' ')}" data-id="${t.id}" aria-label="${t.unit}">${t.unit}</button>`;
+    const label = hak ? wordHTML(t.unit) : t.unit; // lettergreep: klanken gekleurd zoals altijd
+    return `<button class="${cls.join(' ')}" data-id="${t.id}" aria-label="${t.unit}">${label}</button>`;
   }
 
   // Hoeveel van deze klank moet nog in een leeg vakje?
@@ -187,7 +215,7 @@ export function startKlankenlab(root, { onExit, session = null }) {
 
   function draw() {
     // Samengesteld woord: een klein gaatje tussen de twee delen (kerst | boom).
-    const join = target.compound ? splitUnits(target.parts[0]).length : -1;
+    const join = !target.compound ? -1 : hak ? target.partSyllables[0] : splitUnits(target.parts[0]).length;
     slotsEl.innerHTML = units.map((u, i) => {
       const t = slots[i] === null ? null : tiles[slots[i]];
       const part = i === join ? ' part2' : '';
@@ -264,7 +292,7 @@ export function startKlankenlab(root, { onExit, session = null }) {
       machine: 'klankenlab',
       firstTry: checks === 0,
       hint: hintOn,
-      units,
+      units: hak ? [] : units, // lettergrepen tellen niet mee als klank
       unitOk: firstUnitOk,
     });
 

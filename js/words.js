@@ -173,6 +173,7 @@ function makeWord(raw, group) {
   if (kern >= 7) level = Math.max(level, 5);                    // nieuwe klanken
   return {
     syllables,
+    partSyllables: m[1].split('+').map(x => x.split('-').length), // per deel: hoeveel lettergrepen
     word,
     emoji: m[2] || null,
     group: ['woord', 'naam'].includes(group) ? null : group,

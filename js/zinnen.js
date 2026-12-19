@@ -6,6 +6,22 @@ import { wordInfo, CURRENT_KERN } from './words.js';
 // ---------- Klankenlab: zin-gat ----------
 // Hij leest de zin en bouwt het woord dat in het gat past. [woord] = het gat.
 export const GAPS = [
+  // eind groep 3: nieuwe klanken
+  'het [schip] vaart op de zee.',
+  'saar doet haar [schoen] aan.',
+  'de [ring] van mam is mooi.',
+  'de [slang] kruipt door het gras.',
+  'de [haai] zwemt in de zee.',
+  'de [leeuw] is de koning van het bos.',
+  'er ligt [sneeuw] in de tuin.',
+  'in de [nacht] slaapt tim.',
+  'jet gaat naar [school].',
+  'juf knipt met een [schaar].',
+  'bas laat zijn [tong] zien.',
+  'het [schaap] eet gras.',
+  'de [kraai] zit in de boom.',
+  'op het strand ligt een [schelp].',
+  'het boek ligt op de [plank].',
   'ik zet het [wiel] aan de kar.',
   'de [kat] zit op het bed.',
   'de [hond] blaft naar de rat.',

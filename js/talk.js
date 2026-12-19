@@ -52,6 +52,7 @@ export const SAY = {
   klListen: 'Luister!',
   klLookIntro: 'Bouw het woord bij het plaatje. Lukt het zonder luisteren?',
   klKeyIntro: 'De sleutelklank zit in het woord. Bouw het woord!',
+  klHakIntro: 'Een lang woord! Luister, en bouw het met stukjes van het woord.',
   klGapIntro: 'Lees de zin. Welk woord past in het gat? Bouw het met de tegels!',
   klHint: 'Kijk, de letters staan er al een beetje. Maak het af!',
   tlChoose: 'Lees elk woord hardop en tik het aan. Kies een lijst!',
