@@ -23,6 +23,13 @@ const ENERGY_RECORD = 2;
 
 export const seconds = ms => Math.max(1, Math.round(ms / 1000));
 
+// De lijsten van zijn niveau; zijn het er minder dan vier, dan ook die van één niveau lager.
+function nearLists(level) {
+  const all = availableTurboLists(level);
+  const mine = all.filter(l => l.level === level);
+  return mine.length >= 4 ? mine : all.filter(l => l.level >= level - 1);
+}
+
 export function startTurbolijst(root, { onExit, session = null }) {
   const timers = timerGroup();
   const later = timers.later;
@@ -37,8 +44,7 @@ export function startTurbolijst(root, { onExit, session = null }) {
   function chooseList() {
     // De lijsten van zijn niveau en één lager; de nieuwste bovenaan.
     const level = missionLevel();
-    const lists = availableTurboLists(level)
-      .filter(l => l.level >= level - 1)
+    const lists = nearLists(level)
       .sort((a, b) => b.level - a.level);
     root.innerHTML = `
       <header class="topbar">
@@ -104,7 +110,7 @@ export function startTurbolijst(root, { onExit, session = null }) {
         <span class="energy-chip">${list.name}</span>
       </header>
       <div class="tl-track"><span class="tl-rocket" id="tl-rocket">🚀</span><span class="tl-flag">🏁</span></div>
-      <div class="tl-words ${words.length > 10 ? 'many' : ''}" id="tl-words">
+      <div class="tl-words ${words.length > 10 ? 'many' : ''} ${Math.max(...words.map(w => w.length)) > 9 && !words[0].includes(' ') ? 'xlong' : ''} ${words.some(w => w.length > 24) ? 'long-sent' : ''}" id="tl-words">
         ${words.map((w, i) => `<button class="tl-word ${w.includes(' ') ? 'sentence' : ''}" data-i="${i}" disabled>${itemHTML(w)}</button>`).join('')}
       </div>
       <div class="wf-actions"><button class="btn secondary" id="tl-help">🔊 ${words[0].includes(" ") ? "Lees voor" : "Welk woord is dit?"}</button></div>`;
@@ -202,7 +208,7 @@ export function startTurbolijst(root, { onExit, session = null }) {
   // In de missie kiest Bliep: een lijst van zijn niveau die hij het minst gedaan heeft.
   function pickList() {
     const level = missionLevel();
-    const lists = availableTurboLists(level).filter(l => l.level >= level - 1);
+    const lists = nearLists(level);
     const top = lists.filter(l => l.level === Math.max(...lists.map(x => x.level)));
     const pool = Math.random() < 0.7 ? top : lists;
     const least = Math.min(...pool.map(l => turboPlays(l.id)));

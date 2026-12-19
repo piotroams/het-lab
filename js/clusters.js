@@ -11,7 +11,29 @@ export const CLUSTERS = [
   'uw', 'ch', 'ng', 'nk',
 ];
 
+// Woorden met lettergrepen (uit de woordenbank): een klank loopt nooit over de
+// grens van een lettergreep heen (pan-nen-koek: n + k, niet nk).
+const SYLLABLES = new Map();
+export function registerSyllables(word, syllables) {
+  if (syllables.length > 1) SYLLABLES.set(word, syllables);
+}
+
 export function splitUnits(word) {
+  const bare = word.toLowerCase().replace(/[^a-zë]+$/, ''); // 'pannenkoek.' → 'pannenkoek'
+  const syl = SYLLABLES.get(bare);
+  if (syl) {
+    let at = 0;
+    const units = syl.flatMap(s => {
+      const part = word.slice(at, at + s.length);
+      at += s.length;
+      return splitPart(part);
+    });
+    return at < word.length ? [...units, ...splitPart(word.slice(at))] : units;
+  }
+  return splitPart(word);
+}
+
+function splitPart(word) {
   const units = [];
   let i = 0;
   const w = word.toLowerCase();

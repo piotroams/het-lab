@@ -644,3 +644,5 @@ button {
 .slots.syl .slot.part2 { margin-left: 10px; }
 .tiles.syl { gap: 10px; }
 .tiles.syl .tile-space { width: 78px; }
+.tl-words.xlong .tl-word, .tl-words.xlong .tl-word .word { font-size: 1.2rem; letter-spacing: 0; }
+.tl-words.long-sent { gap: 8px; } .tl-words.long-sent .tl-word.sentence, .tl-words.long-sent .tl-word.sentence .word { font-size: 1.2rem; letter-spacing: 0; } .tl-words.long-sent .tl-word.sentence { min-height: 46px; padding: 4px 8px; gap: 0.25em; }

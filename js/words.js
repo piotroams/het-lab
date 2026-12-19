@@ -7,7 +7,7 @@
 //   level  – hoe moeilijk: 1 = kort (vis, muis), 2 = 4 klanken (fiets, slak),
 //            3 = 5+ klanken (plant, strik), 4 = samengesteld (zee+hond)
 // Zo kunnen de tags nooit verkeerd zijn.
-import { splitUnits } from './clusters.js';
+import { splitUnits, registerSyllables } from './clusters.js';
 
 // In welke kern zit hij nu op school? De machines gebruiken alleen
 // woorden tot en met deze kern. (Komt later in het oudergedeelte.)
@@ -164,6 +164,7 @@ function makeWord(raw, group) {
   const parts = m[1].split('+').map(p => p.replace(/-/g, ''));
   const word = parts.join('');
   const syllables = m[1].split(/[+-]/);
+  registerSyllables(word, syllables);
   const units = splitUnits(word);
   const kern = Math.max(...units.map(u => UNIT_KERN[u] ?? 99));
   const compound = parts.length > 1;
@@ -232,6 +233,24 @@ export const TURBO_LISTS = [
     words: ['brandweer', 'vuurwerk', 'kerstman', 'voetstap', 'melkfles', 'eekhoorn', 'hamster', 'zeehond', 'strand', 'kreeft', 'vliegtuig', 'struik', 'deurbel', 'twaalf', 'speeltuin'] },
   { id: 'zinnen1', name: 'Zinnen', level: 4,
     words: ['de kat zit op het bed.', 'wim eet een koek.', 'het vuur is heet.', 'de zeehond zwemt in de zee.', 'saar bouwt een hut.', 'bliep wil een ijs.'] },
+  // niveau 5: nieuwe klanken (sch, ng, nk, aai, eeuw, ...) en verkleinwoorden
+  { id: 'lijst13', name: 'Lijst 13', level: 5,
+    words: ['schip', 'schoen', 'school', 'schaap', 'schaar', 'schelp', 'ring', 'slang', 'tong', 'bang', 'lang', 'ding', 'plank', 'drinkt', 'pink'] },
+  { id: 'lijst14', name: 'Lijst 14', level: 5,
+    words: ['haai', 'kraai', 'draait', 'waait', 'mooi', 'nooit', 'gooit', 'groeit', 'bloeit', 'leeuw', 'sneeuw', 'nieuw', 'meeuw', 'lacht', 'nacht'] },
+  { id: 'lijst15', name: 'Lijst 15', level: 5,
+    words: ['licht', 'acht', 'zacht', 'echt', 'bocht', 'kracht', 'springt', 'zingt', 'klinkt', 'stinkt', 'huisje', 'boompje', 'katje', 'visje', 'meisje'] },
+  { id: 'zinnen2', name: 'Zinnen 2', level: 5,
+    words: ['het schip vaart op zee.', 'de haai zwemt in de zee.', 'jet gaat naar school.', 'er ligt sneeuw in de tuin.', 'de slang is lang.', 'de leeuw is de koning van het bos.'] },
+  // niveau 6: woorden met meer lettergrepen
+  { id: 'lijst16', name: 'Lijst 16', level: 6,
+    words: ['tomaat', 'konijn', 'banaan', 'appel', 'boter', 'wortel', 'kikker', 'ezel', 'varken', 'tijger', 'zebra', 'panda', 'dolfijn', 'kuiken', 'vlinder'] },
+  { id: 'lijst17', name: 'Lijst 17', level: 6,
+    words: ['lopen', 'spelen', 'maken', 'komen', 'eten', 'slapen', 'lezen', 'zwemmen', 'fietsen', 'schrijven', 'tekenen', 'zingen', 'springen', 'dansen', 'vallen'] },
+  { id: 'lijst18', name: 'Lijst 18', level: 6,
+    words: ['olifant', 'krokodil', 'papegaai', 'pannenkoek', 'ananas', 'komkommer', 'telefoon', 'paraplu', 'helikopter', 'kinderen', 'iedereen', 'kangaroe', 'piano', 'camera', 'flamingo'] },
+  { id: 'zinnen3', name: 'Zinnen 3', level: 6,
+    words: ['de kikker springt in het water.', 'opa en oma komen vandaag.', 'wij gaan samen naar buiten.', 'de olifant is groot en grijs.', 'mama bakt een pannenkoek.', 'het konijn eet een wortel.'] },
 ];
 
 export function availableTurboLists(level = 1, kern = CURRENT_KERN) {
