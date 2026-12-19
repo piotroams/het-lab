@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { allSpoken } from '../js/talk.js';
 import { WORDS } from '../js/words.js';
-import { STORIES, tokens, isWord } from '../js/stories.js';
+import { STORIES, LONG_STORIES, tokens, isWord } from '../js/stories.js';
 import { allSentences } from '../js/zinnen.js';
 import { TURBO_LISTS } from '../js/words.js';
 import { NAME, NUM, splitName, speechKey, spokenPart } from '../js/speechkey.js';
@@ -36,6 +36,8 @@ for (const s of STORIES) {                               // verhaaltjes
     if (isWord(t)) addPart(t.toLowerCase());
   }
 }
+
+for (const s of LONG_STORIES) [s.title, ...s.lines].forEach(addPart); // lange verhalen (hint leest de zin voor)
 
 allSentences().forEach(addPart);                         // zinnen (zin-gat, klopt, ...)
 for (const l of TURBO_LISTS) l.words.filter(w => w.includes(' ')).forEach(addPart);

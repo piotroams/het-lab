@@ -46,6 +46,16 @@
    "since": "2026-12-14"
   },
   {
+   "key": "welk woord hoort bij het plaatje? lees heel precies!",
+   "text": "Welk woord hoort bij het plaatje? Lees heel precies!",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "luister maar. welk woord hoort bij wat ik zeg?",
+   "text": "Luister maar. Welk woord hoort bij wat ik zeg?",
+   "since": "2026-12-19"
+  },
+  {
    "key": "luister goed en bouw het woord met de tegels!",
    "text": "Luister goed en bouw het woord met de tegels!",
    "since": "eerder"
@@ -64,6 +74,11 @@
    "key": "de sleutelklank zit in het woord. bouw het woord!",
    "text": "De sleutelklank zit in het woord. Bouw het woord!",
    "since": "2026-12-14"
+  },
+  {
+   "key": "een lang woord! luister, en bouw het met stukjes van het woord.",
+   "text": "Een lang woord! Luister, en bouw het met stukjes van het woord.",
+   "since": "2026-12-19"
   },
   {
    "key": "lees de zin. welk woord past in het gat? bouw het met de tegels!",
@@ -104,6 +119,21 @@
    "key": "lees het verhaal. weet je een woord niet? tik erop!",
    "text": "Lees het verhaal. Weet je een woord niet? Tik erop!",
    "since": "eerder"
+  },
+  {
+   "key": "lees goed. daarna komen er vragen!",
+   "text": "Lees goed. Daarna komen er vragen!",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "nu de vragen! kijk gerust nog eens in het verhaal.",
+   "text": "Nu de vragen! Kijk gerust nog eens in het verhaal.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "kijk, dit staat er in het verhaal.",
+   "text": "Kijk, dit staat er in het verhaal.",
+   "since": "2026-12-19"
   },
   {
    "key": "kijk naar de gele zin. welk plaatje past erbij?",
@@ -216,6 +246,31 @@
    "since": "eerder"
   },
   {
+   "key": "de robothond is kapot! help je mee om hem te maken?",
+   "text": "De Robothond is kapot! Help je mee om hem te maken?",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "de duikboot is kapot! help je mee om hem te maken?",
+   "text": "De Duikboot is kapot! Help je mee om hem te maken?",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "de weermachine is kapot! help je mee om hem te maken?",
+   "text": "De Weermachine is kapot! Help je mee om hem te maken?",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "de treinbaan is kapot! help je mee om hem te maken?",
+   "text": "De Treinbaan is kapot! Help je mee om hem te maken?",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "de tijdmachine is kapot! help je mee om hem te maken?",
+   "text": "De Tijdmachine is kapot! Help je mee om hem te maken?",
+   "since": "2026-12-19"
+  },
+  {
    "key": "op naar de volgende missie: de lichtmachine!",
    "text": "Op naar de volgende missie: de Lichtmachine!",
    "since": "eerder"
@@ -234,6 +289,31 @@
    "key": "op naar de volgende missie: de raket!",
    "text": "Op naar de volgende missie: de Raket!",
    "since": "eerder"
+  },
+  {
+   "key": "op naar de volgende missie: de robothond!",
+   "text": "Op naar de volgende missie: de Robothond!",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "op naar de volgende missie: de duikboot!",
+   "text": "Op naar de volgende missie: de Duikboot!",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "op naar de volgende missie: de weermachine!",
+   "text": "Op naar de volgende missie: de Weermachine!",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "op naar de volgende missie: de treinbaan!",
+   "text": "Op naar de volgende missie: de Treinbaan!",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "op naar de volgende missie: de tijdmachine!",
+   "text": "Op naar de volgende missie: de Tijdmachine!",
+   "since": "2026-12-19"
   },
   {
    "key": "die energie gaat naar de lichtmachine!",
@@ -256,9 +336,39 @@
    "since": "eerder"
   },
   {
+   "key": "die energie gaat naar de robothond!",
+   "text": "Die energie gaat naar de Robothond!",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "die energie gaat naar de duikboot!",
+   "text": "Die energie gaat naar de Duikboot!",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "die energie gaat naar de weermachine!",
+   "text": "Die energie gaat naar de Weermachine!",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "die energie gaat naar de treinbaan!",
+   "text": "Die energie gaat naar de Treinbaan!",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "die energie gaat naar de tijdmachine!",
+   "text": "Die energie gaat naar de Tijdmachine!",
+   "since": "2026-12-19"
+  },
+  {
    "key": "er is een onderdeel klaar! na de missie zet je het erin.",
    "text": "Er is een onderdeel klaar! Na de missie zet je het erin.",
    "since": "2026-12-14"
+  },
+  {
+   "key": "nieuws! er staan vijf nieuwe kapotte machines in het lab. ze zijn groter en moeilijker. de eerste is de robothond!",
+   "text": "Nieuws! Er staan vijf nieuwe kapotte machines in het lab. Ze zijn groter en moeilijker. De eerste is de Robothond!",
+   "since": "2026-12-19"
   },
   {
    "key": "zullen we beginnen? tik op start de missie!",
@@ -436,6 +546,56 @@
    "since": "eerder"
   },
   {
+   "key": "nog 16 energie, dan is het volgende onderdeel klaar!",
+   "text": "Nog 16 energie, dan is het volgende onderdeel klaar!",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "nog 17 energie, dan is het volgende onderdeel klaar!",
+   "text": "Nog 17 energie, dan is het volgende onderdeel klaar!",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "nog 18 energie, dan is het volgende onderdeel klaar!",
+   "text": "Nog 18 energie, dan is het volgende onderdeel klaar!",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "nog 19 energie, dan is het volgende onderdeel klaar!",
+   "text": "Nog 19 energie, dan is het volgende onderdeel klaar!",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "nog 20 energie, dan is het volgende onderdeel klaar!",
+   "text": "Nog 20 energie, dan is het volgende onderdeel klaar!",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "nog 21 energie, dan is het volgende onderdeel klaar!",
+   "text": "Nog 21 energie, dan is het volgende onderdeel klaar!",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "nog 22 energie, dan is het volgende onderdeel klaar!",
+   "text": "Nog 22 energie, dan is het volgende onderdeel klaar!",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "nog 23 energie, dan is het volgende onderdeel klaar!",
+   "text": "Nog 23 energie, dan is het volgende onderdeel klaar!",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "nog 24 energie, dan is het volgende onderdeel klaar!",
+   "text": "Nog 24 energie, dan is het volgende onderdeel klaar!",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "nog 25 energie, dan is het volgende onderdeel klaar!",
+   "text": "Nog 25 energie, dan is het volgende onderdeel klaar!",
+   "since": "2026-12-19"
+  },
+  {
    "key": "klik! het onderdeel zit erin. nog één te gaan!",
    "text": "Klik! Het onderdeel zit erin. Nog één te gaan!",
    "since": "eerder"
@@ -491,6 +651,31 @@
    "since": "eerder"
   },
   {
+   "key": "de robothond is klaar. wat knap van jou!",
+   "text": "De Robothond is klaar. Wat knap van jou!",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "de duikboot is klaar. wat knap van jou!",
+   "text": "De Duikboot is klaar. Wat knap van jou!",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "de weermachine is klaar. wat knap van jou!",
+   "text": "De Weermachine is klaar. Wat knap van jou!",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "de treinbaan is klaar. wat knap van jou!",
+   "text": "De Treinbaan is klaar. Wat knap van jou!",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "de tijdmachine is klaar. wat knap van jou!",
+   "text": "De Tijdmachine is klaar. Wat knap van jou!",
+   "since": "2026-12-19"
+  },
+  {
    "key": "hij doet het! de lichtmachine is klaar. wat knap van jou!",
    "text": "Hij doet het! De Lichtmachine is klaar. Wat knap van jou!",
    "since": "eerder"
@@ -509,6 +694,31 @@
    "key": "hij doet het! de raket is klaar. wat knap van jou!",
    "text": "Hij doet het! De Raket is klaar. Wat knap van jou!",
    "since": "eerder"
+  },
+  {
+   "key": "hij doet het! de robothond is klaar. wat knap van jou!",
+   "text": "Hij doet het! De Robothond is klaar. Wat knap van jou!",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "hij doet het! de duikboot is klaar. wat knap van jou!",
+   "text": "Hij doet het! De Duikboot is klaar. Wat knap van jou!",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "hij doet het! de weermachine is klaar. wat knap van jou!",
+   "text": "Hij doet het! De Weermachine is klaar. Wat knap van jou!",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "hij doet het! de treinbaan is klaar. wat knap van jou!",
+   "text": "Hij doet het! De Treinbaan is klaar. Wat knap van jou!",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "hij doet het! de tijdmachine is klaar. wat knap van jou!",
+   "text": "Hij doet het! De Tijdmachine is klaar. Wat knap van jou!",
+   "since": "2026-12-19"
   },
   {
    "key": "bliep bliep! dat kietelt!",
@@ -3741,6 +3951,126 @@
    "since": "2026-12-14"
   },
   {
+   "key": "slang",
+   "text": "slang",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "haai",
+   "text": "haai",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "leeuw",
+   "text": "leeuw",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "schaap",
+   "text": "schaap",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "kraai",
+   "text": "kraai",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "konijn",
+   "text": "konijn",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "kameel",
+   "text": "kameel",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "tijger",
+   "text": "tijger",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "olifant",
+   "text": "olifant",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "krokodil",
+   "text": "krokodil",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "papegaai",
+   "text": "papegaai",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "zebra",
+   "text": "zebra",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "panda",
+   "text": "panda",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "dolfijn",
+   "text": "dolfijn",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "kuiken",
+   "text": "kuiken",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "kikker",
+   "text": "kikker",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "ezel",
+   "text": "ezel",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "varken",
+   "text": "varken",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "kangaroe",
+   "text": "kangaroe",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "flamingo",
+   "text": "flamingo",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "vlinder",
+   "text": "vlinder",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "schildpad",
+   "text": "schildpad",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "meeuw",
+   "text": "meeuw",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "vogel",
+   "text": "vogel",
+   "since": "2026-12-19"
+  },
+  {
    "key": "kaas",
    "text": "kaas",
    "since": "eerder"
@@ -3876,6 +4206,76 @@
    "since": "2026-12-14"
   },
   {
+   "key": "tomaat",
+   "text": "tomaat",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "banaan",
+   "text": "banaan",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "appel",
+   "text": "appel",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "boter",
+   "text": "boter",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "wortel",
+   "text": "wortel",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "citroen",
+   "text": "citroen",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "popcorn",
+   "text": "popcorn",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "pannenkoek",
+   "text": "pannenkoek",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "ananas",
+   "text": "ananas",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "kiwi",
+   "text": "kiwi",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "meloen",
+   "text": "meloen",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "paprika",
+   "text": "paprika",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "komkommer",
+   "text": "komkommer",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "aardbei",
+   "text": "aardbei",
+   "since": "2026-12-19"
+  },
+  {
    "key": "oor",
    "text": "oor",
    "since": "eerder"
@@ -3966,6 +4366,11 @@
    "since": "2026-12-14"
   },
   {
+   "key": "tong",
+   "text": "tong",
+   "since": "2026-12-19"
+  },
+  {
    "key": "pet",
    "text": "pet",
    "since": "eerder"
@@ -4054,6 +4459,16 @@
    "key": "riem",
    "text": "riem",
    "since": "2026-12-14"
+  },
+  {
+   "key": "schoen",
+   "text": "schoen",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "ring",
+   "text": "ring",
+   "since": "2026-12-19"
   },
   {
    "key": "bed",
@@ -4266,6 +4681,91 @@
    "since": "2026-12-14"
   },
   {
+   "key": "schaar",
+   "text": "schaar",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "plank",
+   "text": "plank",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "boei",
+   "text": "boei",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "school",
+   "text": "school",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "ballon",
+   "text": "ballon",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "lepel",
+   "text": "lepel",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "hamer",
+   "text": "hamer",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "koffer",
+   "text": "koffer",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "sleutel",
+   "text": "sleutel",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "piano",
+   "text": "piano",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "gitaar",
+   "text": "gitaar",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "telefoon",
+   "text": "telefoon",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "camera",
+   "text": "camera",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "paraplu",
+   "text": "paraplu",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "robot",
+   "text": "robot",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "kooi",
+   "text": "kooi",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "bank",
+   "text": "bank",
+   "since": "2026-12-19"
+  },
+  {
    "key": "bus",
    "text": "bus",
    "since": "eerder"
@@ -4319,6 +4819,36 @@
    "key": "brandweer",
    "text": "brandweer",
    "since": "2026-12-14"
+  },
+  {
+   "key": "schip",
+   "text": "schip",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "raket",
+   "text": "raket",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "motor",
+   "text": "motor",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "tractor",
+   "text": "tractor",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "taxi",
+   "text": "taxi",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "helikopter",
+   "text": "helikopter",
+   "since": "2026-12-19"
   },
   {
    "key": "maan",
@@ -4441,6 +4971,51 @@
    "since": "2026-12-14"
   },
   {
+   "key": "nacht",
+   "text": "nacht",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "sneeuw",
+   "text": "sneeuw",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "schelp",
+   "text": "schelp",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "regen",
+   "text": "regen",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "onweer",
+   "text": "onweer",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "regenboog",
+   "text": "regenboog",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "eiland",
+   "text": "eiland",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "lucht",
+   "text": "lucht",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "hooi",
+   "text": "hooi",
+   "since": "2026-12-19"
+  },
+  {
    "key": "feest",
    "text": "feest",
    "since": "2026-12-14"
@@ -4459,6 +5034,41 @@
    "key": "speeltuin",
    "text": "speeltuin",
    "since": "2026-12-14"
+  },
+  {
+   "key": "sneeuwpop",
+   "text": "sneeuwpop",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "kasteel",
+   "text": "kasteel",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "koning",
+   "text": "koning",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "prinses",
+   "text": "prinses",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "oma",
+   "text": "oma",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "opa",
+   "text": "opa",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "meisje",
+   "text": "meisje",
+   "since": "2026-12-19"
   },
   {
    "key": "rood",
@@ -5826,6 +6436,786 @@
    "since": "2026-12-14"
   },
   {
+   "key": "lach",
+   "text": "lach",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "lacht",
+   "text": "lacht",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "licht",
+   "text": "licht",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "acht",
+   "text": "acht",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "zacht",
+   "text": "zacht",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "echt",
+   "text": "echt",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "recht",
+   "text": "recht",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "bocht",
+   "text": "bocht",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "pech",
+   "text": "pech",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "kracht",
+   "text": "kracht",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "toch",
+   "text": "toch",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "dicht",
+   "text": "dicht",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "bang",
+   "text": "bang",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "lang",
+   "text": "lang",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "ding",
+   "text": "ding",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "zingt",
+   "text": "zingt",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "zing",
+   "text": "zing",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "jong",
+   "text": "jong",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "eng",
+   "text": "eng",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "gang",
+   "text": "gang",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "hangt",
+   "text": "hangt",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "springt",
+   "text": "springt",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "ging",
+   "text": "ging",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "dank",
+   "text": "dank",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "drinkt",
+   "text": "drinkt",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "drink",
+   "text": "drink",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "denk",
+   "text": "denk",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "pink",
+   "text": "pink",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "stinkt",
+   "text": "stinkt",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "zinkt",
+   "text": "zinkt",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "vonk",
+   "text": "vonk",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "inkt",
+   "text": "inkt",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "klinkt",
+   "text": "klinkt",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "schep",
+   "text": "schep",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "schrijft",
+   "text": "schrijft",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "schat",
+   "text": "schat",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "schuur",
+   "text": "schuur",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "schudt",
+   "text": "schudt",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "duwt",
+   "text": "duwt",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "ruw",
+   "text": "ruw",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "nieuw",
+   "text": "nieuw",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "schreeuwt",
+   "text": "schreeuwt",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "draait",
+   "text": "draait",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "waait",
+   "text": "waait",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "zaait",
+   "text": "zaait",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "saai",
+   "text": "saai",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "taai",
+   "text": "taai",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "maait",
+   "text": "maait",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "mooi",
+   "text": "mooi",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "nooit",
+   "text": "nooit",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "gooit",
+   "text": "gooit",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "groeit",
+   "text": "groeit",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "bloeit",
+   "text": "bloeit",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "roeit",
+   "text": "roeit",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "gloeit",
+   "text": "gloeit",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "zei",
+   "text": "zei",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "vriend",
+   "text": "vriend",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "broer",
+   "text": "broer",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "zus",
+   "text": "zus",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "juf",
+   "text": "juf",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "klas",
+   "text": "klas",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "eens",
+   "text": "eens",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "lopen",
+   "text": "lopen",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "spelen",
+   "text": "spelen",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "maken",
+   "text": "maken",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "komen",
+   "text": "komen",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "eten",
+   "text": "eten",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "slapen",
+   "text": "slapen",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "lezen",
+   "text": "lezen",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "zwemmen",
+   "text": "zwemmen",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "fietsen",
+   "text": "fietsen",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "schrijven",
+   "text": "schrijven",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "tekenen",
+   "text": "tekenen",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "zingen",
+   "text": "zingen",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "springen",
+   "text": "springen",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "dansen",
+   "text": "dansen",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "rijden",
+   "text": "rijden",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "vallen",
+   "text": "vallen",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "kijken",
+   "text": "kijken",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "gingen",
+   "text": "gingen",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "hebben",
+   "text": "hebben",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "willen",
+   "text": "willen",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "kunnen",
+   "text": "kunnen",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "moeten",
+   "text": "moeten",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "waren",
+   "text": "waren",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "zaten",
+   "text": "zaten",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "begint",
+   "text": "begint",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "vertelt",
+   "text": "vertelt",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "water",
+   "text": "water",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "boven",
+   "text": "boven",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "onder",
+   "text": "onder",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "achter",
+   "text": "achter",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "alles",
+   "text": "alles",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "samen",
+   "text": "samen",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "morgen",
+   "text": "morgen",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "vandaag",
+   "text": "vandaag",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "later",
+   "text": "later",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "anders",
+   "text": "anders",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "zonnig",
+   "text": "zonnig",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "vrolijk",
+   "text": "vrolijk",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "buiten",
+   "text": "buiten",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "binnen",
+   "text": "binnen",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "zeven",
+   "text": "zeven",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "negen",
+   "text": "negen",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "ochtend",
+   "text": "ochtend",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "avond",
+   "text": "avond",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "vader",
+   "text": "vader",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "moeder",
+   "text": "moeder",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "meester",
+   "text": "meester",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "mama",
+   "text": "mama",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "papa",
+   "text": "papa",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "vrienden",
+   "text": "vrienden",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "kinderen",
+   "text": "kinderen",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "iedereen",
+   "text": "iedereen",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "iemand",
+   "text": "iemand",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "waarom",
+   "text": "waarom",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "omdat",
+   "text": "omdat",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "wanneer",
+   "text": "wanneer",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "eerste",
+   "text": "eerste",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "geluk",
+   "text": "geluk",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "huisje",
+   "text": "huisje",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "boompje",
+   "text": "boompje",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "katje",
+   "text": "katje",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "visje",
+   "text": "visje",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "boekje",
+   "text": "boekje",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "beertje",
+   "text": "beertje",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "balletje",
+   "text": "balletje",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "als",
+   "text": "als",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "wees",
+   "text": "wees",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "nest",
+   "text": "nest",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "eerst",
+   "text": "eerst",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "slurf",
+   "text": "slurf",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "moet",
+   "text": "moet",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "jaar",
+   "text": "jaar",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "oud",
+   "text": "oud",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "wordt",
+   "text": "wordt",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "niets",
+   "text": "niets",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "schrikt",
+   "text": "schrikt",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "help",
+   "text": "help",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "blijven",
+   "text": "blijven",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "haven",
+   "text": "haven",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "terug",
+   "text": "terug",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "daarna",
+   "text": "daarna",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "tekent",
+   "text": "tekent",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "dieren",
+   "text": "dieren",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "hallo",
+   "text": "hallo",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "lachen",
+   "text": "lachen",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "laatste",
+   "text": "laatste",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "ijsje",
+   "text": "ijsje",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "jarig",
+   "text": "jarig",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "aardbeien",
+   "text": "aardbeien",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "over",
+   "text": "over",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "zaterdag",
+   "text": "zaterdag",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "regent",
+   "text": "regent",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "lampje",
+   "text": "lampje",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "draadje",
+   "text": "draadje",
+   "since": "2026-12-19"
+  },
+  {
    "key": "bliep wil een ei",
    "text": "bliep wil een ei",
    "since": "eerder"
@@ -6264,6 +7654,446 @@
    "key": "dan gaan zij de tent in.",
    "text": "dan gaan zij de tent in.",
    "since": "2026-12-14"
+  },
+  {
+   "key": "sneeuw!",
+   "text": "sneeuw!",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "het is nacht.",
+   "text": "het is nacht.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "bliep kijkt uit het raam.",
+   "text": "bliep kijkt uit het raam.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "er valt sneeuw!",
+   "text": "er valt sneeuw!",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "in de ochtend is de tuin wit.",
+   "text": "in de ochtend is de tuin wit.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "tim en bliep gaan naar buiten.",
+   "text": "tim en bliep gaan naar buiten.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "ze maken een sneeuwpop.",
+   "text": "ze maken een sneeuwpop.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "de sneeuwpop krijgt een wortel als neus.",
+   "text": "de sneeuwpop krijgt een wortel als neus.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "bliep vindt het koud, maar ook leuk.",
+   "text": "bliep vindt het koud, maar ook leuk.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "het schip van opa",
+   "text": "het schip van opa",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "opa heeft een groot schip.",
+   "text": "opa heeft een groot schip.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "het schip ligt in de haven.",
+   "text": "het schip ligt in de haven.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "jet en bliep gaan mee op het schip.",
+   "text": "jet en bliep gaan mee op het schip.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "het waait hard op zee.",
+   "text": "het waait hard op zee.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "jet ziet een meeuw en een haai!",
+   "text": "jet ziet een meeuw en een haai!",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "de haai zwemt snel weg.",
+   "text": "de haai zwemt snel weg.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "opa lacht en zegt: wees maar niet bang.",
+   "text": "opa lacht en zegt: wees maar niet bang.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "dan gaan ze terug naar huis.",
+   "text": "dan gaan ze terug naar huis.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "bliep gaat naar school",
+   "text": "bliep gaat naar school",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "vandaag gaat bliep mee naar school.",
+   "text": "vandaag gaat bliep mee naar school.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "hij zit naast jip in de klas.",
+   "text": "hij zit naast jip in de klas.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "de juf leest een boek voor.",
+   "text": "de juf leest een boek voor.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "daarna gaan ze tekenen.",
+   "text": "daarna gaan ze tekenen.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "jip tekent een slang.",
+   "text": "jip tekent een slang.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "bliep tekent een robot met een lamp.",
+   "text": "bliep tekent een robot met een lamp.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "de juf zegt: wat mooi!",
+   "text": "de juf zegt: wat mooi!",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "bliep is zo blij dat hij piept.",
+   "text": "bliep is zo blij dat hij piept.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "de kraai en de ring",
+   "text": "de kraai en de ring",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "loes legt haar ring op de bank.",
+   "text": "loes legt haar ring op de bank.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "dan komt er een kraai.",
+   "text": "dan komt er een kraai.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "de kraai pakt de ring en vliegt weg!",
+   "text": "de kraai pakt de ring en vliegt weg!",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "loes is boos.",
+   "text": "loes is boos.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "bliep zoekt de ring in de tuin.",
+   "text": "bliep zoekt de ring in de tuin.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "hij kijkt in de boom.",
+   "text": "hij kijkt in de boom.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "daar ligt de ring, in een nest.",
+   "text": "daar ligt de ring, in een nest.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "loes krijgt haar ring weer terug.",
+   "text": "loes krijgt haar ring weer terug.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "naar de dieren",
+   "text": "naar de dieren",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "opa en oma gaan met de kinderen naar de dieren.",
+   "text": "opa en oma gaan met de kinderen naar de dieren.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "eerst zien ze een olifant.",
+   "text": "eerst zien ze een olifant.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "de olifant drinkt water met zijn slurf.",
+   "text": "de olifant drinkt water met zijn slurf.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "dan zien ze een tijger.",
+   "text": "dan zien ze een tijger.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "de tijger slaapt.",
+   "text": "de tijger slaapt.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "bij het water ligt een krokodil.",
+   "text": "bij het water ligt een krokodil.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "de papegaai roept: hallo!",
+   "text": "de papegaai roept: hallo!",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "iedereen moet lachen.",
+   "text": "iedereen moet lachen.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "als laatste eten ze een ijsje.",
+   "text": "als laatste eten ze een ijsje.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "het feest van saar",
+   "text": "het feest van saar",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "saar is jarig.",
+   "text": "saar is jarig.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "ze wordt zeven jaar.",
+   "text": "ze wordt zeven jaar.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "mama bakt een taart met aardbeien.",
+   "text": "mama bakt een taart met aardbeien.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "er komen tien kinderen op het feest.",
+   "text": "er komen tien kinderen op het feest.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "ze spelen buiten in de tuin.",
+   "text": "ze spelen buiten in de tuin.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "bas geeft saar een ballon.",
+   "text": "bas geeft saar een ballon.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "fien geeft haar een boek over dieren.",
+   "text": "fien geeft haar een boek over dieren.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "saar zegt: dank je wel!",
+   "text": "saar zegt: dank je wel!",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "de regenboog",
+   "text": "de regenboog",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "het is zaterdag.",
+   "text": "het is zaterdag.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "tim wil fietsen, maar het regent.",
+   "text": "tim wil fietsen, maar het regent.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "hij kijkt boos naar buiten.",
+   "text": "hij kijkt boos naar buiten.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "dan komt de zon weer.",
+   "text": "dan komt de zon weer.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "kijk! roept tim. een regenboog!",
+   "text": "kijk! roept tim. een regenboog!",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "hij is rood, geel, groen en blauw.",
+   "text": "hij is rood, geel, groen en blauw.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "tim pakt snel zijn fiets.",
+   "text": "tim pakt snel zijn fiets.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "nu kan hij toch nog fietsen.",
+   "text": "nu kan hij toch nog fietsen.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "bliep doet het niet",
+   "text": "bliep doet het niet",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "op een ochtend doet bliep niets.",
+   "text": "op een ochtend doet bliep niets.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "zijn lampje is uit.",
+   "text": "zijn lampje is uit.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "wim schrikt.",
+   "text": "wim schrikt.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "hij pakt een hamer en een sleutel.",
+   "text": "hij pakt een hamer en een sleutel.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "hij kijkt in de buik van bliep.",
+   "text": "hij kijkt in de buik van bliep.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "daar zit een los draadje!",
+   "text": "daar zit een los draadje!",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "wim zet het draadje vast.",
+   "text": "wim zet het draadje vast.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "piep! zegt bliep. ik doe het weer!",
+   "text": "piep! zegt bliep. ik doe het weer!",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "het schip vaart op de zee.",
+   "text": "het schip vaart op de zee.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "saar doet haar schoen aan.",
+   "text": "saar doet haar schoen aan.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "de ring van mam is mooi.",
+   "text": "de ring van mam is mooi.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "de slang kruipt door het gras.",
+   "text": "de slang kruipt door het gras.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "de haai zwemt in de zee.",
+   "text": "de haai zwemt in de zee.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "de leeuw is de koning van het bos.",
+   "text": "de leeuw is de koning van het bos.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "er ligt sneeuw in de tuin.",
+   "text": "er ligt sneeuw in de tuin.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "in de nacht slaapt tim.",
+   "text": "in de nacht slaapt tim.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "jet gaat naar school.",
+   "text": "jet gaat naar school.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "juf knipt met een schaar.",
+   "text": "juf knipt met een schaar.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "bas laat zijn tong zien.",
+   "text": "bas laat zijn tong zien.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "het schaap eet gras.",
+   "text": "het schaap eet gras.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "de kraai zit in de boom.",
+   "text": "de kraai zit in de boom.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "op het strand ligt een schelp.",
+   "text": "op het strand ligt een schelp.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "het boek ligt op de plank.",
+   "text": "het boek ligt op de plank.",
+   "since": "2026-12-19"
   },
   {
    "key": "ik zet het wiel aan de kar.",
@@ -7154,6 +8984,46 @@
    "key": "bliep wil een ijs.",
    "text": "bliep wil een ijs.",
    "since": "2026-12-14"
+  },
+  {
+   "key": "het schip vaart op zee.",
+   "text": "het schip vaart op zee.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "de slang is lang.",
+   "text": "de slang is lang.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "de kikker springt in het water.",
+   "text": "de kikker springt in het water.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "opa en oma komen vandaag.",
+   "text": "opa en oma komen vandaag.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "wij gaan samen naar buiten.",
+   "text": "wij gaan samen naar buiten.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "de olifant is groot en grijs.",
+   "text": "de olifant is groot en grijs.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "mama bakt een pannenkoek.",
+   "text": "mama bakt een pannenkoek.",
+   "since": "2026-12-19"
+  },
+  {
+   "key": "het konijn eet een wortel.",
+   "text": "het konijn eet een wortel.",
+   "since": "2026-12-19"
   }
  ],
  "names": [
